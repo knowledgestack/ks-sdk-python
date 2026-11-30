@@ -68,6 +68,20 @@ class TestThreadsApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_list_thread_documents(self) -> None:
+        """Test case for list_thread_documents
+
+        List Thread Documents Handler
+        """
+        pass
+
+    def test_list_thread_documents_sync(self) -> None:
+        """Test case for list_thread_documents (synchronous)
+
+        List Thread Documents Handler
+        """
+        pass
+
     async def test_list_threads(self) -> None:
         """Test case for list_threads
 

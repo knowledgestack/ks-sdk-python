@@ -300,6 +300,7 @@ docs/PaginatedResponseSkillResponse.md
 docs/PaginatedResponseTagResponse.md
 docs/PaginatedResponseTenantResponse.md
 docs/PaginatedResponseTenantUserResponse.md
+docs/PaginatedResponseThreadDocumentResponse.md
 docs/PaginatedResponseThreadMessageResponse.md
 docs/PaginatedResponseThreadResponse.md
 docs/PaginatedResponseTrashItemResponse.md
@@ -439,6 +440,8 @@ docs/TestConnectionResponse.md
 docs/TextDiff.md
 docs/TextPart.md
 docs/TextPartOrReasoningPartOrToolPartOrDocEditPart.md
+docs/ThreadDocumentResponse.md
+docs/ThreadDocumentRole.md
 docs/ThreadMessageContent.md
 docs/ThreadMessageDetails.md
 docs/ThreadMessageResponse.md
@@ -852,6 +855,7 @@ ksapi/models/paginated_response_skill_response.py
 ksapi/models/paginated_response_tag_response.py
 ksapi/models/paginated_response_tenant_response.py
 ksapi/models/paginated_response_tenant_user_response.py
+ksapi/models/paginated_response_thread_document_response.py
 ksapi/models/paginated_response_thread_message_response.py
 ksapi/models/paginated_response_thread_response.py
 ksapi/models/paginated_response_trash_item_response.py
@@ -983,6 +987,8 @@ ksapi/models/test_connection_response.py
 ksapi/models/text_diff.py
 ksapi/models/text_part.py
 ksapi/models/text_part_or_reasoning_part_or_tool_part_or_doc_edit_part.py
+ksapi/models/thread_document_response.py
+ksapi/models/thread_document_role.py
 ksapi/models/thread_message_content.py
 ksapi/models/thread_message_details.py
 ksapi/models/thread_message_response.py
@@ -1369,6 +1375,7 @@ test/test_paginated_response_skill_response.py
 test/test_paginated_response_tag_response.py
 test/test_paginated_response_tenant_response.py
 test/test_paginated_response_tenant_user_response.py
+test/test_paginated_response_thread_document_response.py
 test/test_paginated_response_thread_message_response.py
 test/test_paginated_response_thread_response.py
 test/test_paginated_response_trash_item_response.py
@@ -1508,6 +1515,8 @@ test/test_test_connection_response.py
 test/test_text_diff.py
 test/test_text_part.py
 test/test_text_part_or_reasoning_part_or_tool_part_or_doc_edit_part.py
+test/test_thread_document_response.py
+test/test_thread_document_role.py
 test/test_thread_message_content.py
 test/test_thread_message_details.py
 test/test_thread_message_response.py

@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.39.2"
+__version__ = "3.40.0"
 
 # Define package exports
 __all__ = [
@@ -341,6 +341,7 @@ __all__ = [
     "PaginatedResponseTagResponse",
     "PaginatedResponseTenantResponse",
     "PaginatedResponseTenantUserResponse",
+    "PaginatedResponseThreadDocumentResponse",
     "PaginatedResponseThreadMessageResponse",
     "PaginatedResponseThreadResponse",
     "PaginatedResponseTrashItemResponse",
@@ -472,6 +473,8 @@ __all__ = [
     "TextDiff",
     "TextPart",
     "TextPartOrReasoningPartOrToolPartOrDocEditPart",
+    "ThreadDocumentResponse",
+    "ThreadDocumentRole",
     "ThreadMessageContent",
     "ThreadMessageDetails",
     "ThreadMessageResponse",
@@ -883,6 +886,7 @@ from ksapi.models.paginated_response_skill_response import PaginatedResponseSkil
 from ksapi.models.paginated_response_tag_response import PaginatedResponseTagResponse as PaginatedResponseTagResponse
 from ksapi.models.paginated_response_tenant_response import PaginatedResponseTenantResponse as PaginatedResponseTenantResponse
 from ksapi.models.paginated_response_tenant_user_response import PaginatedResponseTenantUserResponse as PaginatedResponseTenantUserResponse
+from ksapi.models.paginated_response_thread_document_response import PaginatedResponseThreadDocumentResponse as PaginatedResponseThreadDocumentResponse
 from ksapi.models.paginated_response_thread_message_response import PaginatedResponseThreadMessageResponse as PaginatedResponseThreadMessageResponse
 from ksapi.models.paginated_response_thread_response import PaginatedResponseThreadResponse as PaginatedResponseThreadResponse
 from ksapi.models.paginated_response_trash_item_response import PaginatedResponseTrashItemResponse as PaginatedResponseTrashItemResponse
@@ -1014,6 +1018,8 @@ from ksapi.models.test_connection_response import TestConnectionResponse as Test
 from ksapi.models.text_diff import TextDiff as TextDiff
 from ksapi.models.text_part import TextPart as TextPart
 from ksapi.models.text_part_or_reasoning_part_or_tool_part_or_doc_edit_part import TextPartOrReasoningPartOrToolPartOrDocEditPart as TextPartOrReasoningPartOrToolPartOrDocEditPart
+from ksapi.models.thread_document_response import ThreadDocumentResponse as ThreadDocumentResponse
+from ksapi.models.thread_document_role import ThreadDocumentRole as ThreadDocumentRole
 from ksapi.models.thread_message_content import ThreadMessageContent as ThreadMessageContent
 from ksapi.models.thread_message_details import ThreadMessageDetails as ThreadMessageDetails
 from ksapi.models.thread_message_response import ThreadMessageResponse as ThreadMessageResponse
