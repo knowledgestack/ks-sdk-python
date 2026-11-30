@@ -3361,6 +3361,7 @@ class PathPartsApi:
         parent_path_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID (defaults to root)")] = None,
         max_depth: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum depth to traverse (1 = direct children, default: 1)")] = None,
         sort_order: Annotated[Optional[PathOrder], Field(description="Sort order for results (default: LOGICAL)")] = None,
+        pdo_id: Annotated[Optional[UUID], Field(description="Look up one path part by its PDO ID")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -3383,7 +3384,7 @@ class PathPartsApi:
     ) -> PaginatedResponsePathPartResponse:
         """List Path Parts Handler
 
-        List path parts under a parent with traversal.  This is a generic endpoint for traversing the path hierarchy. It returns the navigable, container-like nodes of the tree: FOLDER, WORKFLOW_DEFINITION, and WORKFLOW_RUN path parts.  - If parent_path_id is not provided, lists contents of the root folder. - max_depth controls how deep to traverse (1 = direct children only). - sort_order controls the ordering: LOGICAL (linked-list), NAME, UPDATED_AT, CREATED_AT.  For listing folder contents that includes documents with enriched metadata, use GET /folders/{folder_id}/contents instead.  Timestamp filters restrict discovery to readable /shared and personal paths for every role. Unfiltered browsing retains ordinary read access.
+        List path parts under a parent with traversal.  This is a generic endpoint for traversing the path hierarchy. It returns the navigable, container-like nodes of the tree: FOLDER, WORKFLOW_DEFINITION, and WORKFLOW_RUN path parts.  - If parent_path_id is not provided, lists contents of the root folder. - max_depth controls how deep to traverse (1 = direct children only). - sort_order controls the ordering: LOGICAL (linked-list), NAME, UPDATED_AT, CREATED_AT.  For listing folder contents that includes documents with enriched metadata, use GET /folders/{folder_id}/contents instead.  Timestamp filters restrict discovery to readable /shared and personal paths for every role. Unfiltered browsing retains ordinary read access.  A PDO ID selects one path part across the tenant, including document and version nodes. This exact lookup cannot be combined with a parent or timestamp filter. The response remains paginated.
 
         :param parent_path_id: Parent PathPart ID (defaults to root)
         :type parent_path_id: UUID
@@ -3391,6 +3392,8 @@ class PathPartsApi:
         :type max_depth: int
         :param sort_order: Sort order for results (default: LOGICAL)
         :type sort_order: PathOrder
+        :param pdo_id: Look up one path part by its PDO ID
+        :type pdo_id: UUID
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -3431,6 +3434,7 @@ class PathPartsApi:
             parent_path_id=parent_path_id,
             max_depth=max_depth,
             sort_order=sort_order,
+            pdo_id=pdo_id,
             limit=limit,
             offset=offset,
             created_after=created_after,
@@ -3466,6 +3470,7 @@ class PathPartsApi:
         parent_path_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID (defaults to root)")] = None,
         max_depth: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum depth to traverse (1 = direct children, default: 1)")] = None,
         sort_order: Annotated[Optional[PathOrder], Field(description="Sort order for results (default: LOGICAL)")] = None,
+        pdo_id: Annotated[Optional[UUID], Field(description="Look up one path part by its PDO ID")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -3488,7 +3493,7 @@ class PathPartsApi:
     ) -> ApiResponse[PaginatedResponsePathPartResponse]:
         """List Path Parts Handler
 
-        List path parts under a parent with traversal.  This is a generic endpoint for traversing the path hierarchy. It returns the navigable, container-like nodes of the tree: FOLDER, WORKFLOW_DEFINITION, and WORKFLOW_RUN path parts.  - If parent_path_id is not provided, lists contents of the root folder. - max_depth controls how deep to traverse (1 = direct children only). - sort_order controls the ordering: LOGICAL (linked-list), NAME, UPDATED_AT, CREATED_AT.  For listing folder contents that includes documents with enriched metadata, use GET /folders/{folder_id}/contents instead.  Timestamp filters restrict discovery to readable /shared and personal paths for every role. Unfiltered browsing retains ordinary read access.
+        List path parts under a parent with traversal.  This is a generic endpoint for traversing the path hierarchy. It returns the navigable, container-like nodes of the tree: FOLDER, WORKFLOW_DEFINITION, and WORKFLOW_RUN path parts.  - If parent_path_id is not provided, lists contents of the root folder. - max_depth controls how deep to traverse (1 = direct children only). - sort_order controls the ordering: LOGICAL (linked-list), NAME, UPDATED_AT, CREATED_AT.  For listing folder contents that includes documents with enriched metadata, use GET /folders/{folder_id}/contents instead.  Timestamp filters restrict discovery to readable /shared and personal paths for every role. Unfiltered browsing retains ordinary read access.  A PDO ID selects one path part across the tenant, including document and version nodes. This exact lookup cannot be combined with a parent or timestamp filter. The response remains paginated.
 
         :param parent_path_id: Parent PathPart ID (defaults to root)
         :type parent_path_id: UUID
@@ -3496,6 +3501,8 @@ class PathPartsApi:
         :type max_depth: int
         :param sort_order: Sort order for results (default: LOGICAL)
         :type sort_order: PathOrder
+        :param pdo_id: Look up one path part by its PDO ID
+        :type pdo_id: UUID
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -3536,6 +3543,7 @@ class PathPartsApi:
             parent_path_id=parent_path_id,
             max_depth=max_depth,
             sort_order=sort_order,
+            pdo_id=pdo_id,
             limit=limit,
             offset=offset,
             created_after=created_after,
@@ -3571,6 +3579,7 @@ class PathPartsApi:
         parent_path_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID (defaults to root)")] = None,
         max_depth: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum depth to traverse (1 = direct children, default: 1)")] = None,
         sort_order: Annotated[Optional[PathOrder], Field(description="Sort order for results (default: LOGICAL)")] = None,
+        pdo_id: Annotated[Optional[UUID], Field(description="Look up one path part by its PDO ID")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -3593,7 +3602,7 @@ class PathPartsApi:
     ) -> RESTResponseType:
         """List Path Parts Handler
 
-        List path parts under a parent with traversal.  This is a generic endpoint for traversing the path hierarchy. It returns the navigable, container-like nodes of the tree: FOLDER, WORKFLOW_DEFINITION, and WORKFLOW_RUN path parts.  - If parent_path_id is not provided, lists contents of the root folder. - max_depth controls how deep to traverse (1 = direct children only). - sort_order controls the ordering: LOGICAL (linked-list), NAME, UPDATED_AT, CREATED_AT.  For listing folder contents that includes documents with enriched metadata, use GET /folders/{folder_id}/contents instead.  Timestamp filters restrict discovery to readable /shared and personal paths for every role. Unfiltered browsing retains ordinary read access.
+        List path parts under a parent with traversal.  This is a generic endpoint for traversing the path hierarchy. It returns the navigable, container-like nodes of the tree: FOLDER, WORKFLOW_DEFINITION, and WORKFLOW_RUN path parts.  - If parent_path_id is not provided, lists contents of the root folder. - max_depth controls how deep to traverse (1 = direct children only). - sort_order controls the ordering: LOGICAL (linked-list), NAME, UPDATED_AT, CREATED_AT.  For listing folder contents that includes documents with enriched metadata, use GET /folders/{folder_id}/contents instead.  Timestamp filters restrict discovery to readable /shared and personal paths for every role. Unfiltered browsing retains ordinary read access.  A PDO ID selects one path part across the tenant, including document and version nodes. This exact lookup cannot be combined with a parent or timestamp filter. The response remains paginated.
 
         :param parent_path_id: Parent PathPart ID (defaults to root)
         :type parent_path_id: UUID
@@ -3601,6 +3610,8 @@ class PathPartsApi:
         :type max_depth: int
         :param sort_order: Sort order for results (default: LOGICAL)
         :type sort_order: PathOrder
+        :param pdo_id: Look up one path part by its PDO ID
+        :type pdo_id: UUID
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -3641,6 +3652,7 @@ class PathPartsApi:
             parent_path_id=parent_path_id,
             max_depth=max_depth,
             sort_order=sort_order,
+            pdo_id=pdo_id,
             limit=limit,
             offset=offset,
             created_after=created_after,
@@ -3672,6 +3684,7 @@ class PathPartsApi:
         parent_path_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID (defaults to root)")] = None,
         max_depth: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum depth to traverse (1 = direct children, default: 1)")] = None,
         sort_order: Annotated[Optional[PathOrder], Field(description="Sort order for results (default: LOGICAL)")] = None,
+        pdo_id: Annotated[Optional[UUID], Field(description="Look up one path part by its PDO ID")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -3702,6 +3715,7 @@ class PathPartsApi:
                 parent_path_id=parent_path_id,
                 max_depth=max_depth,
                 sort_order=sort_order,
+                pdo_id=pdo_id,
                 limit=limit,
                 offset=offset,
                 created_after=created_after,
@@ -3724,6 +3738,7 @@ class PathPartsApi:
         parent_path_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID (defaults to root)")] = None,
         max_depth: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum depth to traverse (1 = direct children, default: 1)")] = None,
         sort_order: Annotated[Optional[PathOrder], Field(description="Sort order for results (default: LOGICAL)")] = None,
+        pdo_id: Annotated[Optional[UUID], Field(description="Look up one path part by its PDO ID")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -3754,6 +3769,7 @@ class PathPartsApi:
                 parent_path_id=parent_path_id,
                 max_depth=max_depth,
                 sort_order=sort_order,
+                pdo_id=pdo_id,
                 limit=limit,
                 offset=offset,
                 created_after=created_after,
@@ -3776,6 +3792,7 @@ class PathPartsApi:
         parent_path_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID (defaults to root)")] = None,
         max_depth: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Maximum depth to traverse (1 = direct children, default: 1)")] = None,
         sort_order: Annotated[Optional[PathOrder], Field(description="Sort order for results (default: LOGICAL)")] = None,
+        pdo_id: Annotated[Optional[UUID], Field(description="Look up one path part by its PDO ID")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -3806,6 +3823,7 @@ class PathPartsApi:
                 parent_path_id=parent_path_id,
                 max_depth=max_depth,
                 sort_order=sort_order,
+                pdo_id=pdo_id,
                 limit=limit,
                 offset=offset,
                 created_after=created_after,
@@ -3827,6 +3845,7 @@ class PathPartsApi:
         parent_path_id,
         max_depth,
         sort_order,
+        pdo_id,
         limit,
         offset,
         created_after,
@@ -3867,6 +3886,10 @@ class PathPartsApi:
         if sort_order is not None:
             
             _query_params.append(('sort_order', sort_order.value))
+            
+        if pdo_id is not None:
+            
+            _query_params.append(('pdo_id', pdo_id))
             
         if limit is not None:
             
