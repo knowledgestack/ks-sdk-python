@@ -5524,7 +5524,7 @@ class AuthApi:
     ) -> ResponseSendPwResetEmail:
         """Send Pw Reset Email Handler
 
-        Initiate a password reset via the requested ``method``.  ``method=EMAIL`` (default) mints a ``PasswordResetToken`` and sends the existing reset email. ``method=SMS`` looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with ``/validate_reset_code``.
+        Initiate a password reset via the requested ``method``.  ``method=EMAIL`` (default) mints a ``PasswordResetToken`` and sends the existing reset email. ``method=SMS`` looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with ``/validate_reset_code``. An SSO account is refused with 400 ``sso_user_cannot_set_password``.
 
         :param send_password_reset_request: (required)
         :type send_password_reset_request: SendPasswordResetRequest
@@ -5593,7 +5593,7 @@ class AuthApi:
     ) -> ApiResponse[ResponseSendPwResetEmail]:
         """Send Pw Reset Email Handler
 
-        Initiate a password reset via the requested ``method``.  ``method=EMAIL`` (default) mints a ``PasswordResetToken`` and sends the existing reset email. ``method=SMS`` looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with ``/validate_reset_code``.
+        Initiate a password reset via the requested ``method``.  ``method=EMAIL`` (default) mints a ``PasswordResetToken`` and sends the existing reset email. ``method=SMS`` looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with ``/validate_reset_code``. An SSO account is refused with 400 ``sso_user_cannot_set_password``.
 
         :param send_password_reset_request: (required)
         :type send_password_reset_request: SendPasswordResetRequest
@@ -5662,7 +5662,7 @@ class AuthApi:
     ) -> RESTResponseType:
         """Send Pw Reset Email Handler
 
-        Initiate a password reset via the requested ``method``.  ``method=EMAIL`` (default) mints a ``PasswordResetToken`` and sends the existing reset email. ``method=SMS`` looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with ``/validate_reset_code``.
+        Initiate a password reset via the requested ``method``.  ``method=EMAIL`` (default) mints a ``PasswordResetToken`` and sends the existing reset email. ``method=SMS`` looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with ``/validate_reset_code``. An SSO account is refused with 400 ``sso_user_cannot_set_password``.
 
         :param send_password_reset_request: (required)
         :type send_password_reset_request: SendPasswordResetRequest

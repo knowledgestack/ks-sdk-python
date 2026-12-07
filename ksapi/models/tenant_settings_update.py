@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from ksapi.models.display_name_format import DisplayNameFormat
@@ -40,7 +40,8 @@ class TenantSettingsUpdate(BaseModel):
     brand_color: Optional[StrictStr] = Field(default=None, description="Primary brand hex color (e.g. '#2563eb')")
     theme_overrides: Optional[Dict[str, StrictStr]] = Field(default=None, description="Custom CSS variable overrides")
     invite_link: Optional[InviteLinkSettingsRequest] = Field(default=None, description="Tenant-wide invite-link configuration")
-    __properties: ClassVar[List[str]] = ["language", "description", "industry", "timezone", "display_name", "brand_name", "brand_color", "theme_overrides", "invite_link"]
+    idle_sign_out_seconds: Optional[StrictInt] = Field(default=None, description="Idle time in seconds before the web app signs a member out, over 60; null turns it off")
+    __properties: ClassVar[List[str]] = ["language", "description", "industry", "timezone", "display_name", "brand_name", "brand_color", "theme_overrides", "invite_link", "idle_sign_out_seconds"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -119,6 +120,11 @@ class TenantSettingsUpdate(BaseModel):
         if self.invite_link is None and "invite_link" in self.model_fields_set:
             _dict['invite_link'] = None
 
+        # set to None if idle_sign_out_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.idle_sign_out_seconds is None and "idle_sign_out_seconds" in self.model_fields_set:
+            _dict['idle_sign_out_seconds'] = None
+
         return _dict
 
     @classmethod
@@ -139,7 +145,8 @@ class TenantSettingsUpdate(BaseModel):
             "brand_name": obj.get("brand_name"),
             "brand_color": obj.get("brand_color"),
             "theme_overrides": obj.get("theme_overrides"),
-            "invite_link": InviteLinkSettingsRequest.from_dict(obj["invite_link"]) if obj.get("invite_link") is not None else None
+            "invite_link": InviteLinkSettingsRequest.from_dict(obj["invite_link"]) if obj.get("invite_link") is not None else None,
+            "idle_sign_out_seconds": obj.get("idle_sign_out_seconds")
         })
         return _obj
 

@@ -53,7 +53,8 @@ class TestTenantResponse(unittest.TestCase):
                         role = 'USER', 
                         groups = [
                             ''
-                            ], ), ),
+                            ], ), 
+                    idle_sign_out_seconds = 56, ),
                 branding = ksapi.models.tenant_branding_response.TenantBrandingResponse(
                     brand_name = '', 
                     brand_color = '', 
@@ -85,7 +86,8 @@ class TestTenantResponse(unittest.TestCase):
                         role = 'USER', 
                         groups = [
                             ''
-                            ], ), ),
+                            ], ), 
+                    idle_sign_out_seconds = 56, ),
                 num_seats = 1.0,
                 plan_id = '',
         )

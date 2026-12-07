@@ -52,7 +52,8 @@ class TestPaginatedResponseTenantResponse(unittest.TestCase):
                                 role = 'USER', 
                                 groups = [
                                     ''
-                                    ], ), ), 
+                                    ], ), 
+                            idle_sign_out_seconds = 56, ), 
                         branding = ksapi.models.tenant_branding_response.TenantBrandingResponse(
                             brand_name = '', 
                             brand_color = '', 
@@ -88,7 +89,8 @@ class TestPaginatedResponseTenantResponse(unittest.TestCase):
                                 role = 'USER', 
                                 groups = [
                                     ''
-                                    ], ), ), 
+                                    ], ), 
+                            idle_sign_out_seconds = 56, ), 
                         branding = ksapi.models.tenant_branding_response.TenantBrandingResponse(
                             brand_name = '', 
                             brand_color = '', 

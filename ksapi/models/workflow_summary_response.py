@@ -36,6 +36,7 @@ class WorkflowSummaryResponse(BaseModel):
     document_id: UUID
     document_name: StrictStr
     materialized_path: StrictStr = Field(description="The document's path")
+    parent_folder_id: Optional[UUID] = Field(description="The folder the document sits in; null when it sits in a workflow, an email or a skill rather than a folder")
     document_version_id: UUID
     is_active_version: StrictBool = Field(description="Whether this version is the document's active one; false for an unfinished newer upload and for a superseded older version")
     uploader: UserInfo
@@ -46,7 +47,7 @@ class WorkflowSummaryResponse(BaseModel):
     last_run_timestamp: datetime = Field(description="When the last run started; the upload time until a run has started")
     last_state_update_timestamp: Optional[datetime] = None
     created_at: datetime
-    __properties: ClassVar[List[str]] = ["workflow_id", "document_id", "document_name", "materialized_path", "document_version_id", "is_active_version", "uploader", "status", "last_activity", "last_stage_retry_attempt", "error", "last_run_timestamp", "last_state_update_timestamp", "created_at"]
+    __properties: ClassVar[List[str]] = ["workflow_id", "document_id", "document_name", "materialized_path", "parent_folder_id", "document_version_id", "is_active_version", "uploader", "status", "last_activity", "last_stage_retry_attempt", "error", "last_run_timestamp", "last_state_update_timestamp", "created_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,11 @@ class WorkflowSummaryResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of uploader
         if self.uploader:
             _dict['uploader'] = self.uploader.to_dict()
+        # set to None if parent_folder_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_folder_id is None and "parent_folder_id" in self.model_fields_set:
+            _dict['parent_folder_id'] = None
+
         # set to None if last_activity (nullable) is None
         # and model_fields_set contains the field
         if self.last_activity is None and "last_activity" in self.model_fields_set:
@@ -121,6 +127,7 @@ class WorkflowSummaryResponse(BaseModel):
             "document_id": obj.get("document_id"),
             "document_name": obj.get("document_name"),
             "materialized_path": obj.get("materialized_path"),
+            "parent_folder_id": obj.get("parent_folder_id"),
             "document_version_id": obj.get("document_version_id"),
             "is_active_version": obj.get("is_active_version"),
             "uploader": UserInfo.from_dict(obj["uploader"]) if obj.get("uploader") is not None else None,

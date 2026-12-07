@@ -45,7 +45,8 @@ class TestTenantSettingsResponse(unittest.TestCase):
                     role = 'USER', 
                     groups = [
                         ''
-                        ], )
+                        ], ),
+                idle_sign_out_seconds = 56
             )
         else:
             return TenantSettingsResponse(
@@ -59,6 +60,7 @@ class TestTenantSettingsResponse(unittest.TestCase):
                     groups = [
                         ''
                         ], ),
+                idle_sign_out_seconds = 56,
         )
         """
 

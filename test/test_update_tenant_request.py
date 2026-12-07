@@ -51,7 +51,8 @@ class TestUpdateTenantRequest(unittest.TestCase):
                     theme_overrides = {
                         'key' : ''
                         }, 
-                    invite_link = null, )
+                    invite_link = null, 
+                    idle_sign_out_seconds = 56, )
             )
         else:
             return UpdateTenantRequest(

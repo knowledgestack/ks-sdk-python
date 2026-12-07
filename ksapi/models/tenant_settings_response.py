@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from ksapi.models.display_name_format import DisplayNameFormat
 from ksapi.models.invite_link_settings_response import InviteLinkSettingsResponse
@@ -36,7 +36,8 @@ class TenantSettingsResponse(BaseModel):
     timezone: StrictStr = Field(description="IANA timezone (e.g. 'America/New_York')")
     display_name: DisplayNameFormat
     invite_link: InviteLinkSettingsResponse
-    __properties: ClassVar[List[str]] = ["language", "description", "industry", "timezone", "display_name", "invite_link"]
+    idle_sign_out_seconds: Optional[StrictInt] = Field(description="Idle time in seconds before the web app signs a member out; null is off")
+    __properties: ClassVar[List[str]] = ["language", "description", "industry", "timezone", "display_name", "invite_link", "idle_sign_out_seconds"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +86,11 @@ class TenantSettingsResponse(BaseModel):
         if self.industry is None and "industry" in self.model_fields_set:
             _dict['industry'] = None
 
+        # set to None if idle_sign_out_seconds (nullable) is None
+        # and model_fields_set contains the field
+        if self.idle_sign_out_seconds is None and "idle_sign_out_seconds" in self.model_fields_set:
+            _dict['idle_sign_out_seconds'] = None
+
         return _dict
 
     @classmethod
@@ -102,7 +108,8 @@ class TenantSettingsResponse(BaseModel):
             "industry": obj.get("industry"),
             "timezone": obj.get("timezone"),
             "display_name": obj.get("display_name"),
-            "invite_link": InviteLinkSettingsResponse.from_dict(obj["invite_link"]) if obj.get("invite_link") is not None else None
+            "invite_link": InviteLinkSettingsResponse.from_dict(obj["invite_link"]) if obj.get("invite_link") is not None else None,
+            "idle_sign_out_seconds": obj.get("idle_sign_out_seconds")
         })
         return _obj
 

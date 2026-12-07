@@ -19,7 +19,7 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from ksapi.models.entitlement_definition_response import EntitlementDefinitionResponse
 from ksapi.models.plan_entitlement_response import PlanEntitlementResponse
@@ -38,8 +38,10 @@ class TenantPlanResponse(BaseModel):
     num_seats: StrictInt = Field(description="Seats held under the plan in force, one once a lapsed plan's grace ran out: the most active members, and the multiplier of seat-scaled allowances. Bounded by the plan's seat limit when bought; at most 10000.")
     valid_from: datetime = Field(description="When the current plan's window began.")
     valid_until: datetime = Field(description="When the current plan's window ends.")
+    next_plan_id: Optional[UUID] = Field(default=None, description="The plan that takes over after `valid_until`: the same plan when nothing changes, another for a scheduled change (in force once its period is billed), free when the subscription or trial ends.")
+    next_plan_name: Optional[StrictStr] = Field(default=None, description="The next plan's name.")
     billed: StrictBool = Field(description="True when a billing subscription sets this plan: change it with the provider, not here.")
-    __properties: ClassVar[List[str]] = ["plan_id", "plan_name", "entitlements", "features_not_included", "num_seats", "valid_from", "valid_until", "billed"]
+    __properties: ClassVar[List[str]] = ["plan_id", "plan_name", "entitlements", "features_not_included", "num_seats", "valid_from", "valid_until", "next_plan_id", "next_plan_name", "billed"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +94,16 @@ class TenantPlanResponse(BaseModel):
             for _item_features_not_included in self.features_not_included:
                 _items.append(_item_features_not_included.to_dict() if _item_features_not_included is not None else None)
             _dict['features_not_included'] = _items
+        # set to None if next_plan_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_plan_id is None and "next_plan_id" in self.model_fields_set:
+            _dict['next_plan_id'] = None
+
+        # set to None if next_plan_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_plan_name is None and "next_plan_name" in self.model_fields_set:
+            _dict['next_plan_name'] = None
+
         return _dict
 
     @classmethod
@@ -111,6 +123,8 @@ class TenantPlanResponse(BaseModel):
             "num_seats": obj.get("num_seats"),
             "valid_from": obj.get("valid_from"),
             "valid_until": obj.get("valid_until"),
+            "next_plan_id": obj.get("next_plan_id"),
+            "next_plan_name": obj.get("next_plan_name"),
             "billed": obj.get("billed")
         })
         return _obj

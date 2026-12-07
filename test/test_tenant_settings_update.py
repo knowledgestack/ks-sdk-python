@@ -50,7 +50,8 @@ class TestTenantSettingsUpdate(unittest.TestCase):
                     role = 'USER', 
                     groups = [
                         ''
-                        ], )
+                        ], ),
+                idle_sign_out_seconds = 56
             )
         else:
             return TenantSettingsUpdate(

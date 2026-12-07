@@ -62,6 +62,8 @@ class TestTenantPlanResponse(unittest.TestCase):
                 num_seats = 56,
                 valid_from = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 valid_until = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                next_plan_id = '',
+                next_plan_name = '',
                 billed = True
             )
         else:

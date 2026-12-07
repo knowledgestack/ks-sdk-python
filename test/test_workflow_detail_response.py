@@ -39,6 +39,7 @@ class TestWorkflowDetailResponse(unittest.TestCase):
                 document_id = '',
                 document_name = '',
                 materialized_path = '',
+                parent_folder_id = '',
                 document_version_id = '',
                 is_active_version = True,
                 uploader = ksapi.models.user_info.UserInfo(
@@ -66,6 +67,7 @@ class TestWorkflowDetailResponse(unittest.TestCase):
                 document_id = '',
                 document_name = '',
                 materialized_path = '',
+                parent_folder_id = '',
                 document_version_id = '',
                 is_active_version = True,
                 uploader = ksapi.models.user_info.UserInfo(
