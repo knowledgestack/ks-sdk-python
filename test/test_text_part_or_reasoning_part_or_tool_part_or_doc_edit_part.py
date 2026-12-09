@@ -65,6 +65,7 @@ class TestTextPartOrReasoningPartOrToolPartOrDocEditPart(unittest.TestCase):
                 input = None,
                 status = 'running',
                 result = ksapi.models.result.Result(),
+                outcome = 'success',
                 is_error = True,
                 duration_ms = 56,
                 extras = { },

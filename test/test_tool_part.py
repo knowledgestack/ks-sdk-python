@@ -45,6 +45,7 @@ class TestToolPart(unittest.TestCase):
                 input = None,
                 status = 'running',
                 result = None,
+                outcome = 'success',
                 is_error = True,
                 duration_ms = 56,
                 extras = { },

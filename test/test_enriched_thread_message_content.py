@@ -36,6 +36,7 @@ class TestEnrichedThreadMessageContent(unittest.TestCase):
         if include_optional:
             return EnrichedThreadMessageContent(
                 text = '',
+                is_interrupted = True,
                 is_error = True,
                 citations = [
                     ksapi.models.enriched_citation.EnrichedCitation(

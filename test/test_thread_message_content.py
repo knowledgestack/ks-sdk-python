@@ -37,6 +37,8 @@ class TestThreadMessageContent(unittest.TestCase):
             return ThreadMessageContent(
                 text = '',
                 is_error = True,
+                turn_id = '',
+                is_interrupted = True,
                 citations = [
                     ksapi.models.citation.Citation(
                         chunk_id = '', 

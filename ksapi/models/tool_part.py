@@ -42,11 +42,12 @@ class ToolPart(BaseModel):
     input: Optional[Input] = None
     status: Optional[ToolStatus] = None
     result: Optional[Any] = None
+    outcome: Optional[StrictStr] = None
     is_error: Optional[StrictBool] = False
     duration_ms: Optional[StrictInt] = None
     extras: Optional[Dict[str, Any]] = None
     display_type: Optional[ToolDisplayType] = None
-    __properties: ClassVar[List[str]] = ["id", "seq", "start_time", "end_time", "kind", "tool_call_id", "tool_name", "input", "status", "result", "is_error", "duration_ms", "extras", "display_type"]
+    __properties: ClassVar[List[str]] = ["id", "seq", "start_time", "end_time", "kind", "tool_call_id", "tool_name", "input", "status", "result", "outcome", "is_error", "duration_ms", "extras", "display_type"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -56,6 +57,16 @@ class ToolPart(BaseModel):
 
         if value not in set(['tool']):
             raise ValueError("must be one of enum values ('tool')")
+        return value
+
+    @field_validator('outcome')
+    def outcome_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['success', 'failed', 'denied', 'interrupted', 'retried']):
+            raise ValueError("must be one of enum values ('success', 'failed', 'denied', 'interrupted', 'retried')")
         return value
 
     model_config = ConfigDict(
@@ -115,6 +126,11 @@ class ToolPart(BaseModel):
         if self.result is None and "result" in self.model_fields_set:
             _dict['result'] = None
 
+        # set to None if outcome (nullable) is None
+        # and model_fields_set contains the field
+        if self.outcome is None and "outcome" in self.model_fields_set:
+            _dict['outcome'] = None
+
         # set to None if duration_ms (nullable) is None
         # and model_fields_set contains the field
         if self.duration_ms is None and "duration_ms" in self.model_fields_set:
@@ -147,6 +163,7 @@ class ToolPart(BaseModel):
             "input": Input.from_dict(obj["input"]) if obj.get("input") is not None else None,
             "status": obj.get("status"),
             "result": obj.get("result"),
+            "outcome": obj.get("outcome"),
             "is_error": obj.get("is_error") if obj.get("is_error") is not None else False,
             "duration_ms": obj.get("duration_ms"),
             "extras": obj.get("extras"),

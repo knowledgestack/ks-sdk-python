@@ -36,6 +36,7 @@ class TestWorkflowRunCallbackRequest(unittest.TestCase):
         if include_optional:
             return WorkflowRunCallbackRequest(
                 status = 'COMPLETED',
+                expected_user_message_id = '',
                 error = '',
                 failure_code = 'TIMED_OUT'
             )

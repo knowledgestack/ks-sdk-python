@@ -35,6 +35,8 @@ class TestThreadResponse(unittest.TestCase):
         model = ThreadResponse()
         if include_optional:
             return ThreadResponse(
+                active_turn = ksapi.models.active_turn.ActiveTurn(
+                    id = '', ),
                 id = '',
                 path_part_id = '',
                 title = '',

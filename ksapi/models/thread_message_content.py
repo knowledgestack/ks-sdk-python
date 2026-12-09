@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from ksapi.models.citation import Citation
 from ksapi.models.resolved_reference_input import ResolvedReferenceInput
 from typing import Optional, Set
@@ -31,9 +32,11 @@ class ThreadMessageContent(BaseModel):
     """ # noqa: E501
     text: StrictStr = Field(description="The text content of the message")
     is_error: Optional[StrictBool] = Field(default=None, description="Whether this message represents a terminal assistant error")
+    turn_id: Optional[UUID] = Field(default=None, description="Execution owning this model response")
+    is_interrupted: Optional[StrictBool] = Field(default=None, description="Whether the reply contains saved output from an interrupted turn")
     citations: Optional[List[Citation]] = Field(default=None, description="A list of citations from the message")
     references: Optional[List[ResolvedReferenceInput]] = Field(default=None, description="Resolved inline references attached to this message")
-    __properties: ClassVar[List[str]] = ["text", "is_error", "citations", "references"]
+    __properties: ClassVar[List[str]] = ["text", "is_error", "turn_id", "is_interrupted", "citations", "references"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +94,16 @@ class ThreadMessageContent(BaseModel):
         if self.is_error is None and "is_error" in self.model_fields_set:
             _dict['is_error'] = None
 
+        # set to None if turn_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.turn_id is None and "turn_id" in self.model_fields_set:
+            _dict['turn_id'] = None
+
+        # set to None if is_interrupted (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_interrupted is None and "is_interrupted" in self.model_fields_set:
+            _dict['is_interrupted'] = None
+
         # set to None if citations (nullable) is None
         # and model_fields_set contains the field
         if self.citations is None and "citations" in self.model_fields_set:
@@ -115,6 +128,8 @@ class ThreadMessageContent(BaseModel):
         _obj = cls.model_validate({
             "text": obj.get("text"),
             "is_error": obj.get("is_error"),
+            "turn_id": obj.get("turn_id"),
+            "is_interrupted": obj.get("is_interrupted"),
             "citations": [Citation.from_dict(_item) for _item in obj["citations"]] if obj.get("citations") is not None else None,
             "references": [ResolvedReferenceInput.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None
         })

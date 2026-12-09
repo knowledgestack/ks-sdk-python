@@ -2636,6 +2636,7 @@ class ThreadsApi:
         self,
         thread_id: UUID,
         last_message_id: Optional[UUID] = None,
+        turn_id: Optional[UUID] = None,
         last_entry_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2652,12 +2653,14 @@ class ThreadsApi:
     ) -> None:
         """Stream Thread Handler
 
-        SSE endpoint for streaming thread messages.  Opens a server-sent event stream for the given thread. Optionally replays missed entries if last_message_id and last_entry_id are provided.
+        SSE endpoint for streaming thread messages.  Pass last_entry_id to replay retained events after that Redis cursor. Pass turn_id to scope live and replayed events to a specific turn. The deprecated last_message_id accepts the turn ID and requires a cursor.
 
         :param thread_id: (required)
         :type thread_id: UUID
         :param last_message_id:
         :type last_message_id: UUID
+        :param turn_id:
+        :type turn_id: UUID
         :param last_entry_id:
         :type last_entry_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2685,6 +2688,7 @@ class ThreadsApi:
         _param = self._stream_thread_serialize(
             thread_id=thread_id,
             last_message_id=last_message_id,
+            turn_id=turn_id,
             last_entry_id=last_entry_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2713,6 +2717,7 @@ class ThreadsApi:
         self,
         thread_id: UUID,
         last_message_id: Optional[UUID] = None,
+        turn_id: Optional[UUID] = None,
         last_entry_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2729,12 +2734,14 @@ class ThreadsApi:
     ) -> ApiResponse[None]:
         """Stream Thread Handler
 
-        SSE endpoint for streaming thread messages.  Opens a server-sent event stream for the given thread. Optionally replays missed entries if last_message_id and last_entry_id are provided.
+        SSE endpoint for streaming thread messages.  Pass last_entry_id to replay retained events after that Redis cursor. Pass turn_id to scope live and replayed events to a specific turn. The deprecated last_message_id accepts the turn ID and requires a cursor.
 
         :param thread_id: (required)
         :type thread_id: UUID
         :param last_message_id:
         :type last_message_id: UUID
+        :param turn_id:
+        :type turn_id: UUID
         :param last_entry_id:
         :type last_entry_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2762,6 +2769,7 @@ class ThreadsApi:
         _param = self._stream_thread_serialize(
             thread_id=thread_id,
             last_message_id=last_message_id,
+            turn_id=turn_id,
             last_entry_id=last_entry_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2790,6 +2798,7 @@ class ThreadsApi:
         self,
         thread_id: UUID,
         last_message_id: Optional[UUID] = None,
+        turn_id: Optional[UUID] = None,
         last_entry_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2806,12 +2815,14 @@ class ThreadsApi:
     ) -> RESTResponseType:
         """Stream Thread Handler
 
-        SSE endpoint for streaming thread messages.  Opens a server-sent event stream for the given thread. Optionally replays missed entries if last_message_id and last_entry_id are provided.
+        SSE endpoint for streaming thread messages.  Pass last_entry_id to replay retained events after that Redis cursor. Pass turn_id to scope live and replayed events to a specific turn. The deprecated last_message_id accepts the turn ID and requires a cursor.
 
         :param thread_id: (required)
         :type thread_id: UUID
         :param last_message_id:
         :type last_message_id: UUID
+        :param turn_id:
+        :type turn_id: UUID
         :param last_entry_id:
         :type last_entry_id: str
         :param _request_timeout: timeout setting for this request. If one
@@ -2839,6 +2850,7 @@ class ThreadsApi:
         _param = self._stream_thread_serialize(
             thread_id=thread_id,
             last_message_id=last_message_id,
+            turn_id=turn_id,
             last_entry_id=last_entry_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2863,6 +2875,7 @@ class ThreadsApi:
         self,
         thread_id: UUID,
         last_message_id: Optional[UUID] = None,
+        turn_id: Optional[UUID] = None,
         last_entry_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2886,6 +2899,7 @@ class ThreadsApi:
             self.stream_thread(
                 thread_id=thread_id,
                 last_message_id=last_message_id,
+                turn_id=turn_id,
                 last_entry_id=last_entry_id,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
@@ -2901,6 +2915,7 @@ class ThreadsApi:
         self,
         thread_id: UUID,
         last_message_id: Optional[UUID] = None,
+        turn_id: Optional[UUID] = None,
         last_entry_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2924,6 +2939,7 @@ class ThreadsApi:
             self.stream_thread_with_http_info(
                 thread_id=thread_id,
                 last_message_id=last_message_id,
+                turn_id=turn_id,
                 last_entry_id=last_entry_id,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
@@ -2939,6 +2955,7 @@ class ThreadsApi:
         self,
         thread_id: UUID,
         last_message_id: Optional[UUID] = None,
+        turn_id: Optional[UUID] = None,
         last_entry_id: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
@@ -2962,6 +2979,7 @@ class ThreadsApi:
             self.stream_thread_without_preload_content(
                 thread_id=thread_id,
                 last_message_id=last_message_id,
+                turn_id=turn_id,
                 last_entry_id=last_entry_id,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
@@ -2976,6 +2994,7 @@ class ThreadsApi:
         self,
         thread_id,
         last_message_id,
+        turn_id,
         last_entry_id,
         _request_auth,
         _content_type,
@@ -3004,6 +3023,10 @@ class ThreadsApi:
         if last_message_id is not None:
             
             _query_params.append(('last_message_id', last_message_id))
+            
+        if turn_id is not None:
+            
+            _query_params.append(('turn_id', turn_id))
             
         if last_entry_id is not None:
             

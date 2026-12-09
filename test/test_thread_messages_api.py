@@ -40,6 +40,20 @@ class TestThreadMessagesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_finalize_chat_turn(self) -> None:
+        """Test case for finalize_chat_turn
+
+        Finalize a thread turn
+        """
+        pass
+
+    def test_finalize_chat_turn_sync(self) -> None:
+        """Test case for finalize_chat_turn (synchronous)
+
+        Finalize a thread turn
+        """
+        pass
+
     async def test_get_thread_message(self) -> None:
         """Test case for get_thread_message
 
@@ -65,6 +79,34 @@ class TestThreadMessagesApi(unittest.IsolatedAsyncioTestCase):
         """Test case for list_thread_messages (synchronous)
 
         List Thread Messages Handler
+        """
+        pass
+
+    async def test_list_thread_model_history(self) -> None:
+        """Test case for list_thread_model_history
+
+        List Thread Model History Handler
+        """
+        pass
+
+    def test_list_thread_model_history_sync(self) -> None:
+        """Test case for list_thread_model_history (synchronous)
+
+        List Thread Model History Handler
+        """
+        pass
+
+    async def test_save_turn_responses(self) -> None:
+        """Test case for save_turn_responses
+
+        Save Turn Responses Handler
+        """
+        pass
+
+    def test_save_turn_responses_sync(self) -> None:
+        """Test case for save_turn_responses (synchronous)
+
+        Save Turn Responses Handler
         """
         pass
 

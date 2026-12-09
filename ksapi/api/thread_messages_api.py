@@ -17,12 +17,14 @@ from typing_extensions import Annotated
 
 from datetime import datetime
 from pydantic import Field, StrictBool
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
 from ksapi.models.create_thread_message_request import CreateThreadMessageRequest
+from ksapi.models.finalize_chat_turn_request import FinalizeChatTurnRequest
 from ksapi.models.message_role import MessageRole
 from ksapi.models.paginated_response_thread_message_response import PaginatedResponseThreadMessageResponse
+from ksapi.models.save_turn_responses_request import SaveTurnResponsesRequest
 from ksapi.models.sort_direction import SortDirection
 from ksapi.models.thread_message_response import ThreadMessageResponse
 
@@ -434,6 +436,410 @@ class ThreadMessagesApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v1/threads/{thread_id}/messages',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def finalize_chat_turn(
+        self,
+        thread_id: UUID,
+        finalize_chat_turn_request: FinalizeChatTurnRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Finalize a thread turn
+
+        Publish the saved outcome of a chat or workflow turn after its transcript commits.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param finalize_chat_turn_request: (required)
+        :type finalize_chat_turn_request: FinalizeChatTurnRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._finalize_chat_turn_serialize(
+            thread_id=thread_id,
+            finalize_chat_turn_request=finalize_chat_turn_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def finalize_chat_turn_with_http_info(
+        self,
+        thread_id: UUID,
+        finalize_chat_turn_request: FinalizeChatTurnRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Finalize a thread turn
+
+        Publish the saved outcome of a chat or workflow turn after its transcript commits.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param finalize_chat_turn_request: (required)
+        :type finalize_chat_turn_request: FinalizeChatTurnRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._finalize_chat_turn_serialize(
+            thread_id=thread_id,
+            finalize_chat_turn_request=finalize_chat_turn_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def finalize_chat_turn_without_preload_content(
+        self,
+        thread_id: UUID,
+        finalize_chat_turn_request: FinalizeChatTurnRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Finalize a thread turn
+
+        Publish the saved outcome of a chat or workflow turn after its transcript commits.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param finalize_chat_turn_request: (required)
+        :type finalize_chat_turn_request: FinalizeChatTurnRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._finalize_chat_turn_serialize(
+            thread_id=thread_id,
+            finalize_chat_turn_request=finalize_chat_turn_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def finalize_chat_turn_sync(
+        self,
+        thread_id: UUID,
+        finalize_chat_turn_request: FinalizeChatTurnRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Finalize a thread turn (synchronous)
+
+        Synchronous variant of :meth:`finalize_chat_turn`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.finalize_chat_turn(
+                thread_id=thread_id,
+                finalize_chat_turn_request=finalize_chat_turn_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def finalize_chat_turn_sync_with_http_info(
+        self,
+        thread_id: UUID,
+        finalize_chat_turn_request: FinalizeChatTurnRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Finalize a thread turn (synchronous)
+
+        Synchronous variant of :meth:`finalize_chat_turn_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.finalize_chat_turn_with_http_info(
+                thread_id=thread_id,
+                finalize_chat_turn_request=finalize_chat_turn_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def finalize_chat_turn_sync_without_preload_content(
+        self,
+        thread_id: UUID,
+        finalize_chat_turn_request: FinalizeChatTurnRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Finalize a thread turn (synchronous)
+
+        Synchronous variant of :meth:`finalize_chat_turn_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.finalize_chat_turn_without_preload_content(
+                thread_id=thread_id,
+                finalize_chat_turn_request=finalize_chat_turn_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _finalize_chat_turn_serialize(
+        self,
+        thread_id,
+        finalize_chat_turn_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if thread_id is not None:
+            _path_params['thread_id'] = thread_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if finalize_chat_turn_request is not None:
+            _body_params = finalize_chat_turn_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v1/threads/{thread_id}/messages/finalize',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -867,7 +1273,9 @@ class ThreadMessagesApi:
     async def list_thread_messages(
         self,
         thread_id: UUID,
-        before: Annotated[Optional[datetime], Field(description="Cursor for keyset pagination: only return messages with created_at < this value")] = None,
+        before: Annotated[Optional[datetime], Field(description="Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.")] = None,
+        before_sequence: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exclusive cursor for older messages. Pass the last row's sequence.")] = None,
+        turn_id: Annotated[Optional[UUID], Field(description="Filter by execution")] = None,
         role: Annotated[Optional[MessageRole], Field(description="Filter messages by role (USER, ASSISTANT, SYSTEM)")] = None,
         with_details: Annotated[Optional[StrictBool], Field(description="Include execution steps in response (default true)")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
@@ -888,12 +1296,16 @@ class ThreadMessagesApi:
     ) -> PaginatedResponseThreadMessageResponse:
         """List Thread Messages Handler
 
-        List messages in a thread, ordered by created_at descending.  Supports cursor-based pagination via `before` parameter and standard offset-based pagination via `limit`/`offset`.  Use `with_details=false` to exclude execution step data and reduce payload size.
+        List messages in a thread, ordered by thread sequence descending.  Supports cursor-based pagination via `before_sequence` and standard offset-based pagination via `limit`/`offset`.  Use `with_details=false` to exclude execution step data and reduce payload size.
 
         :param thread_id: (required)
         :type thread_id: UUID
-        :param before: Cursor for keyset pagination: only return messages with created_at < this value
+        :param before: Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.
         :type before: datetime
+        :param before_sequence: Exclusive cursor for older messages. Pass the last row's sequence.
+        :type before_sequence: int
+        :param turn_id: Filter by execution
+        :type turn_id: UUID
         :param role: Filter messages by role (USER, ASSISTANT, SYSTEM)
         :type role: MessageRole
         :param with_details: Include execution steps in response (default true)
@@ -929,6 +1341,8 @@ class ThreadMessagesApi:
         _param = self._list_thread_messages_serialize(
             thread_id=thread_id,
             before=before,
+            before_sequence=before_sequence,
+            turn_id=turn_id,
             role=role,
             with_details=with_details,
             limit=limit,
@@ -960,7 +1374,9 @@ class ThreadMessagesApi:
     async def list_thread_messages_with_http_info(
         self,
         thread_id: UUID,
-        before: Annotated[Optional[datetime], Field(description="Cursor for keyset pagination: only return messages with created_at < this value")] = None,
+        before: Annotated[Optional[datetime], Field(description="Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.")] = None,
+        before_sequence: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exclusive cursor for older messages. Pass the last row's sequence.")] = None,
+        turn_id: Annotated[Optional[UUID], Field(description="Filter by execution")] = None,
         role: Annotated[Optional[MessageRole], Field(description="Filter messages by role (USER, ASSISTANT, SYSTEM)")] = None,
         with_details: Annotated[Optional[StrictBool], Field(description="Include execution steps in response (default true)")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
@@ -981,12 +1397,16 @@ class ThreadMessagesApi:
     ) -> ApiResponse[PaginatedResponseThreadMessageResponse]:
         """List Thread Messages Handler
 
-        List messages in a thread, ordered by created_at descending.  Supports cursor-based pagination via `before` parameter and standard offset-based pagination via `limit`/`offset`.  Use `with_details=false` to exclude execution step data and reduce payload size.
+        List messages in a thread, ordered by thread sequence descending.  Supports cursor-based pagination via `before_sequence` and standard offset-based pagination via `limit`/`offset`.  Use `with_details=false` to exclude execution step data and reduce payload size.
 
         :param thread_id: (required)
         :type thread_id: UUID
-        :param before: Cursor for keyset pagination: only return messages with created_at < this value
+        :param before: Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.
         :type before: datetime
+        :param before_sequence: Exclusive cursor for older messages. Pass the last row's sequence.
+        :type before_sequence: int
+        :param turn_id: Filter by execution
+        :type turn_id: UUID
         :param role: Filter messages by role (USER, ASSISTANT, SYSTEM)
         :type role: MessageRole
         :param with_details: Include execution steps in response (default true)
@@ -1022,6 +1442,8 @@ class ThreadMessagesApi:
         _param = self._list_thread_messages_serialize(
             thread_id=thread_id,
             before=before,
+            before_sequence=before_sequence,
+            turn_id=turn_id,
             role=role,
             with_details=with_details,
             limit=limit,
@@ -1053,7 +1475,9 @@ class ThreadMessagesApi:
     async def list_thread_messages_without_preload_content(
         self,
         thread_id: UUID,
-        before: Annotated[Optional[datetime], Field(description="Cursor for keyset pagination: only return messages with created_at < this value")] = None,
+        before: Annotated[Optional[datetime], Field(description="Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.")] = None,
+        before_sequence: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exclusive cursor for older messages. Pass the last row's sequence.")] = None,
+        turn_id: Annotated[Optional[UUID], Field(description="Filter by execution")] = None,
         role: Annotated[Optional[MessageRole], Field(description="Filter messages by role (USER, ASSISTANT, SYSTEM)")] = None,
         with_details: Annotated[Optional[StrictBool], Field(description="Include execution steps in response (default true)")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
@@ -1074,12 +1498,16 @@ class ThreadMessagesApi:
     ) -> RESTResponseType:
         """List Thread Messages Handler
 
-        List messages in a thread, ordered by created_at descending.  Supports cursor-based pagination via `before` parameter and standard offset-based pagination via `limit`/`offset`.  Use `with_details=false` to exclude execution step data and reduce payload size.
+        List messages in a thread, ordered by thread sequence descending.  Supports cursor-based pagination via `before_sequence` and standard offset-based pagination via `limit`/`offset`.  Use `with_details=false` to exclude execution step data and reduce payload size.
 
         :param thread_id: (required)
         :type thread_id: UUID
-        :param before: Cursor for keyset pagination: only return messages with created_at < this value
+        :param before: Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.
         :type before: datetime
+        :param before_sequence: Exclusive cursor for older messages. Pass the last row's sequence.
+        :type before_sequence: int
+        :param turn_id: Filter by execution
+        :type turn_id: UUID
         :param role: Filter messages by role (USER, ASSISTANT, SYSTEM)
         :type role: MessageRole
         :param with_details: Include execution steps in response (default true)
@@ -1115,6 +1543,8 @@ class ThreadMessagesApi:
         _param = self._list_thread_messages_serialize(
             thread_id=thread_id,
             before=before,
+            before_sequence=before_sequence,
+            turn_id=turn_id,
             role=role,
             with_details=with_details,
             limit=limit,
@@ -1142,7 +1572,9 @@ class ThreadMessagesApi:
     def list_thread_messages_sync(
         self,
         thread_id: UUID,
-        before: Annotated[Optional[datetime], Field(description="Cursor for keyset pagination: only return messages with created_at < this value")] = None,
+        before: Annotated[Optional[datetime], Field(description="Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.")] = None,
+        before_sequence: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exclusive cursor for older messages. Pass the last row's sequence.")] = None,
+        turn_id: Annotated[Optional[UUID], Field(description="Filter by execution")] = None,
         role: Annotated[Optional[MessageRole], Field(description="Filter messages by role (USER, ASSISTANT, SYSTEM)")] = None,
         with_details: Annotated[Optional[StrictBool], Field(description="Include execution steps in response (default true)")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
@@ -1170,6 +1602,8 @@ class ThreadMessagesApi:
             self.list_thread_messages(
                 thread_id=thread_id,
                 before=before,
+                before_sequence=before_sequence,
+                turn_id=turn_id,
                 role=role,
                 with_details=with_details,
                 limit=limit,
@@ -1188,7 +1622,9 @@ class ThreadMessagesApi:
     def list_thread_messages_sync_with_http_info(
         self,
         thread_id: UUID,
-        before: Annotated[Optional[datetime], Field(description="Cursor for keyset pagination: only return messages with created_at < this value")] = None,
+        before: Annotated[Optional[datetime], Field(description="Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.")] = None,
+        before_sequence: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exclusive cursor for older messages. Pass the last row's sequence.")] = None,
+        turn_id: Annotated[Optional[UUID], Field(description="Filter by execution")] = None,
         role: Annotated[Optional[MessageRole], Field(description="Filter messages by role (USER, ASSISTANT, SYSTEM)")] = None,
         with_details: Annotated[Optional[StrictBool], Field(description="Include execution steps in response (default true)")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
@@ -1216,6 +1652,8 @@ class ThreadMessagesApi:
             self.list_thread_messages_with_http_info(
                 thread_id=thread_id,
                 before=before,
+                before_sequence=before_sequence,
+                turn_id=turn_id,
                 role=role,
                 with_details=with_details,
                 limit=limit,
@@ -1234,7 +1672,9 @@ class ThreadMessagesApi:
     def list_thread_messages_sync_without_preload_content(
         self,
         thread_id: UUID,
-        before: Annotated[Optional[datetime], Field(description="Cursor for keyset pagination: only return messages with created_at < this value")] = None,
+        before: Annotated[Optional[datetime], Field(description="Filter to messages created strictly before this timestamp. Use before_sequence for pagination across messages saved together.")] = None,
+        before_sequence: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Exclusive cursor for older messages. Pass the last row's sequence.")] = None,
+        turn_id: Annotated[Optional[UUID], Field(description="Filter by execution")] = None,
         role: Annotated[Optional[MessageRole], Field(description="Filter messages by role (USER, ASSISTANT, SYSTEM)")] = None,
         with_details: Annotated[Optional[StrictBool], Field(description="Include execution steps in response (default true)")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
@@ -1262,6 +1702,8 @@ class ThreadMessagesApi:
             self.list_thread_messages_without_preload_content(
                 thread_id=thread_id,
                 before=before,
+                before_sequence=before_sequence,
+                turn_id=turn_id,
                 role=role,
                 with_details=with_details,
                 limit=limit,
@@ -1280,6 +1722,8 @@ class ThreadMessagesApi:
         self,
         thread_id,
         before,
+        before_sequence,
+        turn_id,
         role,
         with_details,
         limit,
@@ -1321,6 +1765,14 @@ class ThreadMessagesApi:
                 )
             else:
                 _query_params.append(('before', before))
+            
+        if before_sequence is not None:
+            
+            _query_params.append(('before_sequence', before_sequence))
+            
+        if turn_id is not None:
+            
+            _query_params.append(('turn_id', turn_id))
             
         if role is not None:
             
@@ -1365,6 +1817,826 @@ class ThreadMessagesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v1/threads/{thread_id}/messages',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def list_thread_model_history(
+        self,
+        thread_id: UUID,
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        before_sequence: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[ThreadMessageResponse]:
+        """List Thread Model History Handler
+
+        Read original message parts for agent history, newest first, with an exclusive cursor.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param limit:
+        :type limit: int
+        :param before_sequence:
+        :type before_sequence: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_thread_model_history_serialize(
+            thread_id=thread_id,
+            limit=limit,
+            before_sequence=before_sequence,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ThreadMessageResponse]",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def list_thread_model_history_with_http_info(
+        self,
+        thread_id: UUID,
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        before_sequence: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[ThreadMessageResponse]]:
+        """List Thread Model History Handler
+
+        Read original message parts for agent history, newest first, with an exclusive cursor.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param limit:
+        :type limit: int
+        :param before_sequence:
+        :type before_sequence: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_thread_model_history_serialize(
+            thread_id=thread_id,
+            limit=limit,
+            before_sequence=before_sequence,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ThreadMessageResponse]",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def list_thread_model_history_without_preload_content(
+        self,
+        thread_id: UUID,
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        before_sequence: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Thread Model History Handler
+
+        Read original message parts for agent history, newest first, with an exclusive cursor.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param limit:
+        :type limit: int
+        :param before_sequence:
+        :type before_sequence: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_thread_model_history_serialize(
+            thread_id=thread_id,
+            limit=limit,
+            before_sequence=before_sequence,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ThreadMessageResponse]",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def list_thread_model_history_sync(
+        self,
+        thread_id: UUID,
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        before_sequence: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[ThreadMessageResponse]:
+        """List Thread Model History Handler (synchronous)
+
+        Synchronous variant of :meth:`list_thread_model_history`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_thread_model_history(
+                thread_id=thread_id,
+                limit=limit,
+                before_sequence=before_sequence,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def list_thread_model_history_sync_with_http_info(
+        self,
+        thread_id: UUID,
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        before_sequence: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[ThreadMessageResponse]]:
+        """List Thread Model History Handler (synchronous)
+
+        Synchronous variant of :meth:`list_thread_model_history_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_thread_model_history_with_http_info(
+                thread_id=thread_id,
+                limit=limit,
+                before_sequence=before_sequence,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def list_thread_model_history_sync_without_preload_content(
+        self,
+        thread_id: UUID,
+        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        before_sequence: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Thread Model History Handler (synchronous)
+
+        Synchronous variant of :meth:`list_thread_model_history_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_thread_model_history_without_preload_content(
+                thread_id=thread_id,
+                limit=limit,
+                before_sequence=before_sequence,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _list_thread_model_history_serialize(
+        self,
+        thread_id,
+        limit,
+        before_sequence,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if thread_id is not None:
+            _path_params['thread_id'] = thread_id
+        # process the query parameters
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if before_sequence is not None:
+            
+            _query_params.append(('before_sequence', before_sequence))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/threads/{thread_id}/messages/history',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def save_turn_responses(
+        self,
+        thread_id: UUID,
+        save_turn_responses_request: SaveTurnResponsesRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Save Turn Responses Handler
+
+        Atomically persist the main agent's ordered responses at turn completion.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param save_turn_responses_request: (required)
+        :type save_turn_responses_request: SaveTurnResponsesRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._save_turn_responses_serialize(
+            thread_id=thread_id,
+            save_turn_responses_request=save_turn_responses_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def save_turn_responses_with_http_info(
+        self,
+        thread_id: UUID,
+        save_turn_responses_request: SaveTurnResponsesRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Save Turn Responses Handler
+
+        Atomically persist the main agent's ordered responses at turn completion.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param save_turn_responses_request: (required)
+        :type save_turn_responses_request: SaveTurnResponsesRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._save_turn_responses_serialize(
+            thread_id=thread_id,
+            save_turn_responses_request=save_turn_responses_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def save_turn_responses_without_preload_content(
+        self,
+        thread_id: UUID,
+        save_turn_responses_request: SaveTurnResponsesRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Save Turn Responses Handler
+
+        Atomically persist the main agent's ordered responses at turn completion.
+
+        :param thread_id: (required)
+        :type thread_id: UUID
+        :param save_turn_responses_request: (required)
+        :type save_turn_responses_request: SaveTurnResponsesRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._save_turn_responses_serialize(
+            thread_id=thread_id,
+            save_turn_responses_request=save_turn_responses_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def save_turn_responses_sync(
+        self,
+        thread_id: UUID,
+        save_turn_responses_request: SaveTurnResponsesRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Save Turn Responses Handler (synchronous)
+
+        Synchronous variant of :meth:`save_turn_responses`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.save_turn_responses(
+                thread_id=thread_id,
+                save_turn_responses_request=save_turn_responses_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def save_turn_responses_sync_with_http_info(
+        self,
+        thread_id: UUID,
+        save_turn_responses_request: SaveTurnResponsesRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Save Turn Responses Handler (synchronous)
+
+        Synchronous variant of :meth:`save_turn_responses_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.save_turn_responses_with_http_info(
+                thread_id=thread_id,
+                save_turn_responses_request=save_turn_responses_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def save_turn_responses_sync_without_preload_content(
+        self,
+        thread_id: UUID,
+        save_turn_responses_request: SaveTurnResponsesRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Save Turn Responses Handler (synchronous)
+
+        Synchronous variant of :meth:`save_turn_responses_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.save_turn_responses_without_preload_content(
+                thread_id=thread_id,
+                save_turn_responses_request=save_turn_responses_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _save_turn_responses_serialize(
+        self,
+        thread_id,
+        save_turn_responses_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if thread_id is not None:
+            _path_params['thread_id'] = thread_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if save_turn_responses_request is not None:
+            _body_params = save_turn_responses_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v1/threads/{thread_id}/messages/responses',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -29,8 +29,9 @@ class UserMessageResponse(BaseModel):
     UserMessageResponse
     """ # noqa: E501
     workflow_id: StrictStr
+    turn_id: UUID
     user_message_id: UUID
-    __properties: ClassVar[List[str]] = ["workflow_id", "user_message_id"]
+    __properties: ClassVar[List[str]] = ["workflow_id", "turn_id", "user_message_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,7 @@ class UserMessageResponse(BaseModel):
 
         _obj = cls.model_validate({
             "workflow_id": obj.get("workflow_id"),
+            "turn_id": obj.get("turn_id"),
             "user_message_id": obj.get("user_message_id")
         })
         return _obj

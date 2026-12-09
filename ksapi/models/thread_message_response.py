@@ -34,17 +34,18 @@ class ThreadMessageResponse(BaseModel):
     """ # noqa: E501
     id: UUID = Field(description="ThreadMessage ID")
     path_part_id: UUID = Field(description="PathPart ID")
+    turn_id: Optional[UUID] = Field(default=None, description="Execution owning this model response")
     sequence: StrictInt = Field(description="Sequence number (from path_part.name)")
     role: MessageRole
     content: EnrichedThreadMessageContent
-    details: Optional[ThreadMessageDetails] = Field(default=None, description="Message details (None when not requested via with_details). Ordered content parts live on details.parts; native rows also carry an old-format details.steps back-fill for the deployed frontend.")
+    details: Optional[ThreadMessageDetails] = Field(default=None, description="Message details (None when not requested via with_details). Ordered display parts live on details.parts for both current and historical messages.")
     parent_path_id: UUID = Field(description="Thread's PathPart ID")
     materialized_path: StrictStr = Field(description="Full materialized path from root")
     tenant_id: UUID = Field(description="Tenant ID")
     author_tenant_user_id: Optional[UUID] = Field(default=None, description="tenant_user.user_id of the sender for USER messages. NULL for ASSISTANT / SYSTEM rows and for legacy USER rows written before multi-user thread support landed.")
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "sequence", "role", "content", "details", "parent_path_id", "materialized_path", "tenant_id", "author_tenant_user_id", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "path_part_id", "turn_id", "sequence", "role", "content", "details", "parent_path_id", "materialized_path", "tenant_id", "author_tenant_user_id", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +92,11 @@ class ThreadMessageResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of details
         if self.details:
             _dict['details'] = self.details.to_dict()
+        # set to None if turn_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.turn_id is None and "turn_id" in self.model_fields_set:
+            _dict['turn_id'] = None
+
         # set to None if details (nullable) is None
         # and model_fields_set contains the field
         if self.details is None and "details" in self.model_fields_set:
@@ -115,6 +121,7 @@ class ThreadMessageResponse(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "path_part_id": obj.get("path_part_id"),
+            "turn_id": obj.get("turn_id"),
             "sequence": obj.get("sequence"),
             "role": obj.get("role"),
             "content": EnrichedThreadMessageContent.from_dict(obj["content"]) if obj.get("content") is not None else None,

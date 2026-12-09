@@ -9,6 +9,7 @@ docs/AcceptInviteResponse.md
 docs/AccessCheckResponse.md
 docs/AccessRequestResponse.md
 docs/ActivateSkillVersionRequest.md
+docs/ActiveTurn.md
 docs/AddMemberRequest.md
 docs/AddedBy.md
 docs/AdminKbApi.md
@@ -27,6 +28,7 @@ docs/AppendMemoryChunkRequest.md
 docs/Args.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AssistantResponseItem.md
 docs/AuditEventsApi.md
 docs/AuthApi.md
 docs/BillingApi.md
@@ -209,6 +211,7 @@ docs/FeedbackOrder.md
 docs/FeedbackRating.md
 docs/FeedbackReason.md
 docs/FeedbackTargetType.md
+docs/FinalizeChatTurnRequest.md
 docs/FolderAction.md
 docs/FolderActionResponse.md
 docs/FolderResponse.md
@@ -367,6 +370,7 @@ docs/RunFolderRef.md
 docs/RunTimeseriesResponse.md
 docs/RunsInProgressStatus.md
 docs/SSOInitiateResponse.md
+docs/SaveTurnResponsesRequest.md
 docs/ScheduleCadence.md
 docs/ScheduledChange.md
 docs/ScoredChunkResponse.md
@@ -592,6 +596,7 @@ ksapi/models/accept_invite_response.py
 ksapi/models/access_check_response.py
 ksapi/models/access_request_response.py
 ksapi/models/activate_skill_version_request.py
+ksapi/models/active_turn.py
 ksapi/models/add_member_request.py
 ksapi/models/added_by.py
 ksapi/models/ancestry_response.py
@@ -605,6 +610,7 @@ ksapi/models/append_memory_chunk_request.py
 ksapi/models/args.py
 ksapi/models/ask_request.py
 ksapi/models/ask_response.py
+ksapi/models/assistant_response_item.py
 ksapi/models/billing_interval.py
 ksapi/models/billing_redirect_response.py
 ksapi/models/block_change_type.py
@@ -768,6 +774,7 @@ ksapi/models/feedback_order.py
 ksapi/models/feedback_rating.py
 ksapi/models/feedback_reason.py
 ksapi/models/feedback_target_type.py
+ksapi/models/finalize_chat_turn_request.py
 ksapi/models/folder_action.py
 ksapi/models/folder_action_response.py
 ksapi/models/folder_response.py
@@ -919,6 +926,7 @@ ksapi/models/run_folder.py
 ksapi/models/run_folder_ref.py
 ksapi/models/run_timeseries_response.py
 ksapi/models/runs_in_progress_status.py
+ksapi/models/save_turn_responses_request.py
 ksapi/models/schedule_cadence.py
 ksapi/models/scheduled_change.py
 ksapi/models/scored_chunk_response.py
@@ -1084,6 +1092,7 @@ test/test_accept_invite_response.py
 test/test_access_check_response.py
 test/test_access_request_response.py
 test/test_activate_skill_version_request.py
+test/test_active_turn.py
 test/test_add_member_request.py
 test/test_added_by.py
 test/test_admin_kb_api.py
@@ -1102,6 +1111,7 @@ test/test_append_memory_chunk_request.py
 test/test_args.py
 test/test_ask_request.py
 test/test_ask_response.py
+test/test_assistant_response_item.py
 test/test_audit_events_api.py
 test/test_auth_api.py
 test/test_billing_api.py
@@ -1284,6 +1294,7 @@ test/test_feedback_order.py
 test/test_feedback_rating.py
 test/test_feedback_reason.py
 test/test_feedback_target_type.py
+test/test_finalize_chat_turn_request.py
 test/test_folder_action.py
 test/test_folder_action_response.py
 test/test_folder_response.py
@@ -1441,6 +1452,7 @@ test/test_run_folder.py
 test/test_run_folder_ref.py
 test/test_run_timeseries_response.py
 test/test_runs_in_progress_status.py
+test/test_save_turn_responses_request.py
 test/test_schedule_cadence.py
 test/test_scheduled_change.py
 test/test_scored_chunk_response.py

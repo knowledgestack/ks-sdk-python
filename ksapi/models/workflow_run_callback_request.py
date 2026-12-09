@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from ksapi.models.run_failure_code import RunFailureCode
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,9 +31,10 @@ class WorkflowRunCallbackRequest(BaseModel):
     Request body for the runner callback endpoint.
     """ # noqa: E501
     status: StrictStr
+    expected_user_message_id: Optional[UUID] = Field(default=None, description="Opening USER message that identifies the attempt.")
     error: Optional[Annotated[str, Field(strict=True, max_length=8192)]] = None
     failure_code: Optional[RunFailureCode] = None
-    __properties: ClassVar[List[str]] = ["status", "error", "failure_code"]
+    __properties: ClassVar[List[str]] = ["status", "expected_user_message_id", "error", "failure_code"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -80,6 +82,11 @@ class WorkflowRunCallbackRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if expected_user_message_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.expected_user_message_id is None and "expected_user_message_id" in self.model_fields_set:
+            _dict['expected_user_message_id'] = None
+
         # set to None if error (nullable) is None
         # and model_fields_set contains the field
         if self.error is None and "error" in self.model_fields_set:
@@ -98,6 +105,7 @@ class WorkflowRunCallbackRequest(BaseModel):
 
         _obj = cls.model_validate({
             "status": obj.get("status"),
+            "expected_user_message_id": obj.get("expected_user_message_id"),
             "error": obj.get("error"),
             "failure_code": obj.get("failure_code")
         })

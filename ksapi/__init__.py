@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.41.1"
+__version__ = "3.42.0"
 
 # Define package exports
 __all__ = [
@@ -78,6 +78,7 @@ __all__ = [
     "AccessCheckResponse",
     "AccessRequestResponse",
     "ActivateSkillVersionRequest",
+    "ActiveTurn",
     "AddMemberRequest",
     "AddedBy",
     "AncestryResponse",
@@ -91,6 +92,7 @@ __all__ = [
     "Args",
     "AskRequest",
     "AskResponse",
+    "AssistantResponseItem",
     "BillingInterval",
     "BillingRedirectResponse",
     "BlockChangeType",
@@ -254,6 +256,7 @@ __all__ = [
     "FeedbackRating",
     "FeedbackReason",
     "FeedbackTargetType",
+    "FinalizeChatTurnRequest",
     "FolderAction",
     "FolderActionResponse",
     "FolderResponse",
@@ -406,6 +409,7 @@ __all__ = [
     "RunTimeseriesResponse",
     "RunsInProgressStatus",
     "SSOInitiateResponse",
+    "SaveTurnResponsesRequest",
     "ScheduleCadence",
     "ScheduledChange",
     "ScoredChunkResponse",
@@ -623,6 +627,7 @@ from ksapi.models.accept_invite_response import AcceptInviteResponse as AcceptIn
 from ksapi.models.access_check_response import AccessCheckResponse as AccessCheckResponse
 from ksapi.models.access_request_response import AccessRequestResponse as AccessRequestResponse
 from ksapi.models.activate_skill_version_request import ActivateSkillVersionRequest as ActivateSkillVersionRequest
+from ksapi.models.active_turn import ActiveTurn as ActiveTurn
 from ksapi.models.add_member_request import AddMemberRequest as AddMemberRequest
 from ksapi.models.added_by import AddedBy as AddedBy
 from ksapi.models.ancestry_response import AncestryResponse as AncestryResponse
@@ -636,6 +641,7 @@ from ksapi.models.append_memory_chunk_request import AppendMemoryChunkRequest as
 from ksapi.models.args import Args as Args
 from ksapi.models.ask_request import AskRequest as AskRequest
 from ksapi.models.ask_response import AskResponse as AskResponse
+from ksapi.models.assistant_response_item import AssistantResponseItem as AssistantResponseItem
 from ksapi.models.billing_interval import BillingInterval as BillingInterval
 from ksapi.models.billing_redirect_response import BillingRedirectResponse as BillingRedirectResponse
 from ksapi.models.block_change_type import BlockChangeType as BlockChangeType
@@ -799,6 +805,7 @@ from ksapi.models.feedback_order import FeedbackOrder as FeedbackOrder
 from ksapi.models.feedback_rating import FeedbackRating as FeedbackRating
 from ksapi.models.feedback_reason import FeedbackReason as FeedbackReason
 from ksapi.models.feedback_target_type import FeedbackTargetType as FeedbackTargetType
+from ksapi.models.finalize_chat_turn_request import FinalizeChatTurnRequest as FinalizeChatTurnRequest
 from ksapi.models.folder_action import FolderAction as FolderAction
 from ksapi.models.folder_action_response import FolderActionResponse as FolderActionResponse
 from ksapi.models.folder_response import FolderResponse as FolderResponse
@@ -951,6 +958,7 @@ from ksapi.models.run_folder_ref import RunFolderRef as RunFolderRef
 from ksapi.models.run_timeseries_response import RunTimeseriesResponse as RunTimeseriesResponse
 from ksapi.models.runs_in_progress_status import RunsInProgressStatus as RunsInProgressStatus
 from ksapi.models.sso_initiate_response import SSOInitiateResponse as SSOInitiateResponse
+from ksapi.models.save_turn_responses_request import SaveTurnResponsesRequest as SaveTurnResponsesRequest
 from ksapi.models.schedule_cadence import ScheduleCadence as ScheduleCadence
 from ksapi.models.scheduled_change import ScheduledChange as ScheduledChange
 from ksapi.models.scored_chunk_response import ScoredChunkResponse as ScoredChunkResponse

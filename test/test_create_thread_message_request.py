@@ -40,6 +40,8 @@ class TestCreateThreadMessageRequest(unittest.TestCase):
                 content = ksapi.models.thread_message_content.ThreadMessageContent(
                     text = '', 
                     is_error = True, 
+                    turn_id = '', 
+                    is_interrupted = True, 
                     citations = [
                         ksapi.models.citation.Citation(
                             chunk_id = '', 
@@ -91,6 +93,8 @@ class TestCreateThreadMessageRequest(unittest.TestCase):
                 content = ksapi.models.thread_message_content.ThreadMessageContent(
                     text = '', 
                     is_error = True, 
+                    turn_id = '', 
+                    is_interrupted = True, 
                     citations = [
                         ksapi.models.citation.Citation(
                             chunk_id = '', 

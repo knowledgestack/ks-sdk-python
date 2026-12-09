@@ -39,10 +39,12 @@ class TestPaginatedResponseThreadMessageResponse(unittest.TestCase):
                     ksapi.models.thread_message_response.ThreadMessageResponse(
                         id = '', 
                         path_part_id = '', 
+                        turn_id = '', 
                         sequence = 56, 
                         role = 'USER', 
                         content = ksapi.models.enriched_thread_message_content.EnrichedThreadMessageContent(
                             text = '', 
+                            is_interrupted = True, 
                             is_error = True, 
                             citations = [
                                 ksapi.models.enriched_citation.EnrichedCitation(
@@ -94,10 +96,12 @@ class TestPaginatedResponseThreadMessageResponse(unittest.TestCase):
                     ksapi.models.thread_message_response.ThreadMessageResponse(
                         id = '', 
                         path_part_id = '', 
+                        turn_id = '', 
                         sequence = 56, 
                         role = 'USER', 
                         content = ksapi.models.enriched_thread_message_content.EnrichedThreadMessageContent(
                             text = '', 
+                            is_interrupted = True, 
                             is_error = True, 
                             citations = [
                                 ksapi.models.enriched_citation.EnrichedCitation(

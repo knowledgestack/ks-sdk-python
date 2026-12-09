@@ -18,6 +18,7 @@ from ksapi.models.accept_invite_response import AcceptInviteResponse
 from ksapi.models.access_check_response import AccessCheckResponse
 from ksapi.models.access_request_response import AccessRequestResponse
 from ksapi.models.activate_skill_version_request import ActivateSkillVersionRequest
+from ksapi.models.active_turn import ActiveTurn
 from ksapi.models.add_member_request import AddMemberRequest
 from ksapi.models.added_by import AddedBy
 from ksapi.models.ancestry_response import AncestryResponse
@@ -31,6 +32,7 @@ from ksapi.models.append_memory_chunk_request import AppendMemoryChunkRequest
 from ksapi.models.args import Args
 from ksapi.models.ask_request import AskRequest
 from ksapi.models.ask_response import AskResponse
+from ksapi.models.assistant_response_item import AssistantResponseItem
 from ksapi.models.billing_interval import BillingInterval
 from ksapi.models.billing_redirect_response import BillingRedirectResponse
 from ksapi.models.block_change_type import BlockChangeType
@@ -194,6 +196,7 @@ from ksapi.models.feedback_order import FeedbackOrder
 from ksapi.models.feedback_rating import FeedbackRating
 from ksapi.models.feedback_reason import FeedbackReason
 from ksapi.models.feedback_target_type import FeedbackTargetType
+from ksapi.models.finalize_chat_turn_request import FinalizeChatTurnRequest
 from ksapi.models.folder_action import FolderAction
 from ksapi.models.folder_action_response import FolderActionResponse
 from ksapi.models.folder_response import FolderResponse
@@ -346,6 +349,7 @@ from ksapi.models.run_folder_ref import RunFolderRef
 from ksapi.models.run_timeseries_response import RunTimeseriesResponse
 from ksapi.models.runs_in_progress_status import RunsInProgressStatus
 from ksapi.models.sso_initiate_response import SSOInitiateResponse
+from ksapi.models.save_turn_responses_request import SaveTurnResponsesRequest
 from ksapi.models.schedule_cadence import ScheduleCadence
 from ksapi.models.scheduled_change import ScheduledChange
 from ksapi.models.scored_chunk_response import ScoredChunkResponse

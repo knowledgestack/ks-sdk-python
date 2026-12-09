@@ -828,6 +828,7 @@ class WorkflowRunsApi:
     async def get_workflow_run(
         self,
         run_id: UUID,
+        expected_user_message_id: Optional[UUID] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -846,6 +847,8 @@ class WorkflowRunsApi:
 
         :param run_id: (required)
         :type run_id: UUID
+        :param expected_user_message_id:
+        :type expected_user_message_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -870,6 +873,7 @@ class WorkflowRunsApi:
 
         _param = self._get_workflow_run_serialize(
             run_id=run_id,
+            expected_user_message_id=expected_user_message_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -896,6 +900,7 @@ class WorkflowRunsApi:
     async def get_workflow_run_with_http_info(
         self,
         run_id: UUID,
+        expected_user_message_id: Optional[UUID] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -914,6 +919,8 @@ class WorkflowRunsApi:
 
         :param run_id: (required)
         :type run_id: UUID
+        :param expected_user_message_id:
+        :type expected_user_message_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -938,6 +945,7 @@ class WorkflowRunsApi:
 
         _param = self._get_workflow_run_serialize(
             run_id=run_id,
+            expected_user_message_id=expected_user_message_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -964,6 +972,7 @@ class WorkflowRunsApi:
     async def get_workflow_run_without_preload_content(
         self,
         run_id: UUID,
+        expected_user_message_id: Optional[UUID] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -982,6 +991,8 @@ class WorkflowRunsApi:
 
         :param run_id: (required)
         :type run_id: UUID
+        :param expected_user_message_id:
+        :type expected_user_message_id: UUID
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1006,6 +1017,7 @@ class WorkflowRunsApi:
 
         _param = self._get_workflow_run_serialize(
             run_id=run_id,
+            expected_user_message_id=expected_user_message_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1028,6 +1040,7 @@ class WorkflowRunsApi:
     def get_workflow_run_sync(
         self,
         run_id: UUID,
+        expected_user_message_id: Optional[UUID] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1049,6 +1062,7 @@ class WorkflowRunsApi:
         return run_sync(
             self.get_workflow_run(
                 run_id=run_id,
+                expected_user_message_id=expected_user_message_id,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1062,6 +1076,7 @@ class WorkflowRunsApi:
     def get_workflow_run_sync_with_http_info(
         self,
         run_id: UUID,
+        expected_user_message_id: Optional[UUID] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1083,6 +1098,7 @@ class WorkflowRunsApi:
         return run_sync(
             self.get_workflow_run_with_http_info(
                 run_id=run_id,
+                expected_user_message_id=expected_user_message_id,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1096,6 +1112,7 @@ class WorkflowRunsApi:
     def get_workflow_run_sync_without_preload_content(
         self,
         run_id: UUID,
+        expected_user_message_id: Optional[UUID] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1117,6 +1134,7 @@ class WorkflowRunsApi:
         return run_sync(
             self.get_workflow_run_without_preload_content(
                 run_id=run_id,
+                expected_user_message_id=expected_user_message_id,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1129,6 +1147,7 @@ class WorkflowRunsApi:
     def _get_workflow_run_serialize(
         self,
         run_id,
+        expected_user_message_id,
         _request_auth,
         _content_type,
         _headers,
@@ -1153,6 +1172,10 @@ class WorkflowRunsApi:
         if run_id is not None:
             _path_params['run_id'] = run_id
         # process the query parameters
+        if expected_user_message_id is not None:
+            
+            _query_params.append(('expected_user_message_id', expected_user_message_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -3951,7 +3974,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Stop Workflow Run Handler
 
-        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Revoking the lease is what makes stop authoritative — the cancel only *requests* a cooperative stop; see docs/api/notification_system.md for the lease protocol.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
+        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4020,7 +4043,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Stop Workflow Run Handler
 
-        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Revoking the lease is what makes stop authoritative — the cancel only *requests* a cooperative stop; see docs/api/notification_system.md for the lease protocol.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
+        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4089,7 +4112,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Stop Workflow Run Handler
 
-        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Revoking the lease is what makes stop authoritative — the cancel only *requests* a cooperative stop; see docs/api/notification_system.md for the lease protocol.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
+        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
 
         :param run_id: (required)
         :type run_id: UUID

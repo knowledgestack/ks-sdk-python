@@ -30,10 +30,11 @@ class EnrichedThreadMessageContent(BaseModel):
     ThreadMessageContent with enriched citations for API responses.
     """ # noqa: E501
     text: StrictStr = Field(description="The text content of the message")
+    is_interrupted: Optional[StrictBool] = None
     is_error: Optional[StrictBool] = Field(default=None, description="Whether this message represents a terminal assistant error")
     citations: Optional[List[EnrichedCitation]] = Field(default=None, description="A list of citations with document context")
     references: Optional[List[ResolvedReferenceOutput]] = Field(default=None, description="Resolved inline references attached to this message")
-    __properties: ClassVar[List[str]] = ["text", "is_error", "citations", "references"]
+    __properties: ClassVar[List[str]] = ["text", "is_interrupted", "is_error", "citations", "references"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +87,11 @@ class EnrichedThreadMessageContent(BaseModel):
             for _item_references in self.references:
                 _items.append(_item_references.to_dict() if _item_references is not None else None)
             _dict['references'] = _items
+        # set to None if is_interrupted (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_interrupted is None and "is_interrupted" in self.model_fields_set:
+            _dict['is_interrupted'] = None
+
         # set to None if is_error (nullable) is None
         # and model_fields_set contains the field
         if self.is_error is None and "is_error" in self.model_fields_set:
@@ -114,6 +120,7 @@ class EnrichedThreadMessageContent(BaseModel):
 
         _obj = cls.model_validate({
             "text": obj.get("text"),
+            "is_interrupted": obj.get("is_interrupted"),
             "is_error": obj.get("is_error"),
             "citations": [EnrichedCitation.from_dict(_item) for _item in obj["citations"]] if obj.get("citations") is not None else None,
             "references": [ResolvedReferenceOutput.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None

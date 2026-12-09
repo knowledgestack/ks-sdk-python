@@ -21,6 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
+from ksapi.models.active_turn import ActiveTurn
 from ksapi.models.user_info import UserInfo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,6 +31,7 @@ class ThreadResponse(BaseModel):
     """
     ThreadResponse
     """ # noqa: E501
+    active_turn: Optional[ActiveTurn] = None
     id: UUID = Field(description="Thread ID")
     path_part_id: UUID = Field(description="PathPart ID")
     title: StrictStr = Field(description="Thread title")
@@ -39,7 +41,7 @@ class ThreadResponse(BaseModel):
     owner: Optional[UserInfo] = Field(default=None, description="Current owner (creator) of the thread, or null if unowned.")
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "title", "parent_thread_id", "materialized_path", "tenant_id", "owner", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_turn", "id", "path_part_id", "title", "parent_thread_id", "materialized_path", "tenant_id", "owner", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,9 +82,17 @@ class ThreadResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of active_turn
+        if self.active_turn:
+            _dict['active_turn'] = self.active_turn.to_dict()
         # override the default output from pydantic by calling `to_dict()` of owner
         if self.owner:
             _dict['owner'] = self.owner.to_dict()
+        # set to None if active_turn (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_turn is None and "active_turn" in self.model_fields_set:
+            _dict['active_turn'] = None
+
         # set to None if parent_thread_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_thread_id is None and "parent_thread_id" in self.model_fields_set:
@@ -105,6 +115,7 @@ class ThreadResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "active_turn": ActiveTurn.from_dict(obj["active_turn"]) if obj.get("active_turn") is not None else None,
             "id": obj.get("id"),
             "path_part_id": obj.get("path_part_id"),
             "title": obj.get("title"),

@@ -36,11 +36,13 @@ class TestUserMessageResponse(unittest.TestCase):
         if include_optional:
             return UserMessageResponse(
                 workflow_id = '',
+                turn_id = '',
                 user_message_id = ''
             )
         else:
             return UserMessageResponse(
                 workflow_id = '',
+                turn_id = '',
                 user_message_id = '',
         )
         """

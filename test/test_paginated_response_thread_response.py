@@ -37,6 +37,7 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
             return PaginatedResponseThreadResponse(
                 items = [
                     ksapi.models.thread_response.ThreadResponse(
+                        active_turn = null, 
                         id = '', 
                         path_part_id = '', 
                         title = '', 
@@ -55,6 +56,7 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
             return PaginatedResponseThreadResponse(
                 items = [
                     ksapi.models.thread_response.ThreadResponse(
+                        active_turn = null, 
                         id = '', 
                         path_part_id = '', 
                         title = '', 
