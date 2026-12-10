@@ -32,6 +32,7 @@ from ksapi.api.document_versions_api import DocumentVersionsApi
 from ksapi.api.documents_api import DocumentsApi
 from ksapi.api.email_connectors_api import EmailConnectorsApi
 from ksapi.api.email_messages_api import EmailMessagesApi
+from ksapi.api.email_messages_v2_api import EmailMessagesV2Api
 from ksapi.api.email_threads_api import EmailThreadsApi
 from ksapi.api.features_api import FeaturesApi
 from ksapi.api.folders_api import FoldersApi

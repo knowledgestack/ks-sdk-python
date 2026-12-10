@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.42.1"
+__version__ = "3.43.0"
 
 # Define package exports
 __all__ = [
@@ -49,6 +49,7 @@ __all__ = [
     "DocumentsApi",
     "EmailConnectorsApi",
     "EmailMessagesApi",
+    "EmailMessagesV2Api",
     "EmailThreadsApi",
     "FeaturesApi",
     "FoldersApi",
@@ -155,6 +156,7 @@ __all__ = [
     "CreateDataSourceRequest",
     "CreateDocumentRequest",
     "CreateEmailMessageResponse",
+    "CreateEmailMessageV2Response",
     "CreateEmailThreadRequest",
     "CreateFolderRequest",
     "CreateGroupPermissionRequest",
@@ -218,12 +220,16 @@ __all__ = [
     "EmailAccessToken",
     "EmailAttachmentError",
     "EmailAttachmentResponse",
+    "EmailAttachmentV2Response",
     "EmailConfigChange",
     "EmailConfigSummary",
     "EmailDeltaLinkRequest",
     "EmailMessageDetailResponse",
     "EmailMessageOrder",
     "EmailMessageResponse",
+    "EmailMessageV2DetailResponse",
+    "EmailMessageV2Order",
+    "EmailMessageV2Response",
     "EmailRemovedRequest",
     "EmailRemovedResponse",
     "EmailSentResponse",
@@ -307,6 +313,8 @@ __all__ = [
     "MailCredentialListResponse",
     "MailCredentialOption",
     "MailCredentialResponse",
+    "MailEmbedState",
+    "MailIngestionState",
     "MembershipResponse",
     "MemoryBodyResponse",
     "MemoryEntryResponse",
@@ -326,6 +334,7 @@ __all__ = [
     "PaginatedResponseDocumentResponse",
     "PaginatedResponseDocumentVersionResponse",
     "PaginatedResponseEmailMessageResponse",
+    "PaginatedResponseEmailMessageV2Response",
     "PaginatedResponseEmailThreadResponse",
     "PaginatedResponseEventResponse",
     "PaginatedResponseFeedbackEventResponse",
@@ -594,6 +603,7 @@ from ksapi.api.document_versions_api import DocumentVersionsApi as DocumentVersi
 from ksapi.api.documents_api import DocumentsApi as DocumentsApi
 from ksapi.api.email_connectors_api import EmailConnectorsApi as EmailConnectorsApi
 from ksapi.api.email_messages_api import EmailMessagesApi as EmailMessagesApi
+from ksapi.api.email_messages_v2_api import EmailMessagesV2Api as EmailMessagesV2Api
 from ksapi.api.email_threads_api import EmailThreadsApi as EmailThreadsApi
 from ksapi.api.features_api import FeaturesApi as FeaturesApi
 from ksapi.api.folders_api import FoldersApi as FoldersApi
@@ -704,6 +714,7 @@ from ksapi.models.create_chunk_request import CreateChunkRequest as CreateChunkR
 from ksapi.models.create_data_source_request import CreateDataSourceRequest as CreateDataSourceRequest
 from ksapi.models.create_document_request import CreateDocumentRequest as CreateDocumentRequest
 from ksapi.models.create_email_message_response import CreateEmailMessageResponse as CreateEmailMessageResponse
+from ksapi.models.create_email_message_v2_response import CreateEmailMessageV2Response as CreateEmailMessageV2Response
 from ksapi.models.create_email_thread_request import CreateEmailThreadRequest as CreateEmailThreadRequest
 from ksapi.models.create_folder_request import CreateFolderRequest as CreateFolderRequest
 from ksapi.models.create_group_permission_request import CreateGroupPermissionRequest as CreateGroupPermissionRequest
@@ -767,12 +778,16 @@ from ksapi.models.edit_memory_chunk_request import EditMemoryChunkRequest as Edi
 from ksapi.models.email_access_token import EmailAccessToken as EmailAccessToken
 from ksapi.models.email_attachment_error import EmailAttachmentError as EmailAttachmentError
 from ksapi.models.email_attachment_response import EmailAttachmentResponse as EmailAttachmentResponse
+from ksapi.models.email_attachment_v2_response import EmailAttachmentV2Response as EmailAttachmentV2Response
 from ksapi.models.email_config_change import EmailConfigChange as EmailConfigChange
 from ksapi.models.email_config_summary import EmailConfigSummary as EmailConfigSummary
 from ksapi.models.email_delta_link_request import EmailDeltaLinkRequest as EmailDeltaLinkRequest
 from ksapi.models.email_message_detail_response import EmailMessageDetailResponse as EmailMessageDetailResponse
 from ksapi.models.email_message_order import EmailMessageOrder as EmailMessageOrder
 from ksapi.models.email_message_response import EmailMessageResponse as EmailMessageResponse
+from ksapi.models.email_message_v2_detail_response import EmailMessageV2DetailResponse as EmailMessageV2DetailResponse
+from ksapi.models.email_message_v2_order import EmailMessageV2Order as EmailMessageV2Order
+from ksapi.models.email_message_v2_response import EmailMessageV2Response as EmailMessageV2Response
 from ksapi.models.email_removed_request import EmailRemovedRequest as EmailRemovedRequest
 from ksapi.models.email_removed_response import EmailRemovedResponse as EmailRemovedResponse
 from ksapi.models.email_sent_response import EmailSentResponse as EmailSentResponse
@@ -856,6 +871,8 @@ from ksapi.models.location_inner import LocationInner as LocationInner
 from ksapi.models.mail_credential_list_response import MailCredentialListResponse as MailCredentialListResponse
 from ksapi.models.mail_credential_option import MailCredentialOption as MailCredentialOption
 from ksapi.models.mail_credential_response import MailCredentialResponse as MailCredentialResponse
+from ksapi.models.mail_embed_state import MailEmbedState as MailEmbedState
+from ksapi.models.mail_ingestion_state import MailIngestionState as MailIngestionState
 from ksapi.models.membership_response import MembershipResponse as MembershipResponse
 from ksapi.models.memory_body_response import MemoryBodyResponse as MemoryBodyResponse
 from ksapi.models.memory_entry_response import MemoryEntryResponse as MemoryEntryResponse
@@ -875,6 +892,7 @@ from ksapi.models.paginated_response_annotated_union_section_content_item_chunk_
 from ksapi.models.paginated_response_document_response import PaginatedResponseDocumentResponse as PaginatedResponseDocumentResponse
 from ksapi.models.paginated_response_document_version_response import PaginatedResponseDocumentVersionResponse as PaginatedResponseDocumentVersionResponse
 from ksapi.models.paginated_response_email_message_response import PaginatedResponseEmailMessageResponse as PaginatedResponseEmailMessageResponse
+from ksapi.models.paginated_response_email_message_v2_response import PaginatedResponseEmailMessageV2Response as PaginatedResponseEmailMessageV2Response
 from ksapi.models.paginated_response_email_thread_response import PaginatedResponseEmailThreadResponse as PaginatedResponseEmailThreadResponse
 from ksapi.models.paginated_response_event_response import PaginatedResponseEventResponse as PaginatedResponseEventResponse
 from ksapi.models.paginated_response_feedback_event_response import PaginatedResponseFeedbackEventResponse as PaginatedResponseFeedbackEventResponse

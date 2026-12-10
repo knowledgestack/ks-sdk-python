@@ -37,6 +37,7 @@ class SearchablePartType(str, Enum):
     SKILL = 'SKILL'
     EMAIL_THREAD = 'EMAIL_THREAD'
     EMAIL_MESSAGE = 'EMAIL_MESSAGE'
+    EMAIL_MESSAGE_V2 = 'EMAIL_MESSAGE_V2'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

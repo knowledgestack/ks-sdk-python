@@ -35,7 +35,7 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
         model = FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR()
         if include_optional:
             return FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR(
-                part_type = 'EMAIL_MESSAGE',
+                part_type = 'EMAIL_MESSAGE_V2',
                 id = '',
                 path_part_id = '',
                 name = '',
@@ -352,11 +352,24 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                     ],
                 bcc_recipients = [
                     ''
+                    ],
+                received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                ingestion_state = ksapi.models.mail_ingestion_state.MailIngestionState(
+                    embed_state = 'handed_off', 
+                    embed_error = '', ),
+                attachments = [
+                    ksapi.models.email_attachment_v2_response.EmailAttachmentV2Response(
+                        document_id = '', 
+                        document_version_id = '', 
+                        path_part_id = '', 
+                        name = '', 
+                        document_type = 'PDF', 
+                        created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ]
             )
         else:
             return FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR(
-                part_type = 'EMAIL_MESSAGE',
+                part_type = 'EMAIL_MESSAGE_V2',
                 id = '',
                 path_part_id = '',
                 name = '',
@@ -538,6 +551,7 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                 bcc_recipients = [
                     ''
                     ],
+                received_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
         """
 

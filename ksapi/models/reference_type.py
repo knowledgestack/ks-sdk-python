@@ -42,6 +42,7 @@ class ReferenceType(str, Enum):
     SKILL = 'SKILL'
     EMAIL_THREAD = 'EMAIL_THREAD'
     EMAIL_MESSAGE = 'EMAIL_MESSAGE'
+    EMAIL_MESSAGE_V2 = 'EMAIL_MESSAGE_V2'
     IMAGE = 'image'
     MEMORY = 'memory'
     TAG = 'tag'

@@ -23,6 +23,7 @@ from ksapi.models.data_source_schema_response import DataSourceSchemaResponse
 from ksapi.models.data_source_table_response import DataSourceTableResponse
 from ksapi.models.document_response import DocumentResponse
 from ksapi.models.email_message_response import EmailMessageResponse
+from ksapi.models.email_message_v2_response import EmailMessageV2Response
 from ksapi.models.email_thread_response import EmailThreadResponse
 from ksapi.models.folder_response import FolderResponse
 from ksapi.models.skill_response import SkillResponse
@@ -32,7 +33,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-FOLDERRESPONSEORDOCUMENTRESPONSEORWORKFLOWDEFINITIONRESPONSEORWORKFLOWRUNRESPONSEORDATASOURCERESPONSEORDATASOURCESCHEMAR_ONE_OF_SCHEMAS = ["ApiConnectionResponse", "DataSourceResponse", "DataSourceSchemaResponse", "DataSourceTableResponse", "DocumentResponse", "EmailMessageResponse", "EmailThreadResponse", "FolderResponse", "SkillResponse", "WorkflowDefinitionResponse", "WorkflowRunResponse"]
+FOLDERRESPONSEORDOCUMENTRESPONSEORWORKFLOWDEFINITIONRESPONSEORWORKFLOWRUNRESPONSEORDATASOURCERESPONSEORDATASOURCESCHEMAR_ONE_OF_SCHEMAS = ["ApiConnectionResponse", "DataSourceResponse", "DataSourceSchemaResponse", "DataSourceTableResponse", "DocumentResponse", "EmailMessageResponse", "EmailMessageV2Response", "EmailThreadResponse", "FolderResponse", "SkillResponse", "WorkflowDefinitionResponse", "WorkflowRunResponse"]
 
 class FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR(BaseModel):
     """
@@ -60,8 +61,10 @@ class FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunR
     oneof_schema_10_validator: Optional[EmailThreadResponse] = None
     # data type: EmailMessageResponse
     oneof_schema_11_validator: Optional[EmailMessageResponse] = None
-    actual_instance: Optional[Union[ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse]] = None
-    one_of_schemas: Set[str] = { "ApiConnectionResponse", "DataSourceResponse", "DataSourceSchemaResponse", "DataSourceTableResponse", "DocumentResponse", "EmailMessageResponse", "EmailThreadResponse", "FolderResponse", "SkillResponse", "WorkflowDefinitionResponse", "WorkflowRunResponse" }
+    # data type: EmailMessageV2Response
+    oneof_schema_12_validator: Optional[EmailMessageV2Response] = None
+    actual_instance: Optional[Union[ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailMessageV2Response, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse]] = None
+    one_of_schemas: Set[str] = { "ApiConnectionResponse", "DataSourceResponse", "DataSourceSchemaResponse", "DataSourceTableResponse", "DocumentResponse", "EmailMessageResponse", "EmailMessageV2Response", "EmailThreadResponse", "FolderResponse", "SkillResponse", "WorkflowDefinitionResponse", "WorkflowRunResponse" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -142,12 +145,17 @@ class FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunR
             error_messages.append(f"Error! Input type `{type(v)}` is not `EmailMessageResponse`")
         else:
             match += 1
+        # validate data type: EmailMessageV2Response
+        if not isinstance(v, EmailMessageV2Response):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EmailMessageV2Response`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailMessageV2Response, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailMessageV2Response, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -228,13 +236,19 @@ class FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunR
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into EmailMessageV2Response
+        try:
+            instance.actual_instance = EmailMessageV2Response.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailMessageV2Response, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR with oneOf schemas: ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailMessageV2Response, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -248,7 +262,7 @@ class FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunR
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], ApiConnectionResponse, DataSourceResponse, DataSourceSchemaResponse, DataSourceTableResponse, DocumentResponse, EmailMessageResponse, EmailMessageV2Response, EmailThreadResponse, FolderResponse, SkillResponse, WorkflowDefinitionResponse, WorkflowRunResponse]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

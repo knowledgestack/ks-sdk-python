@@ -27,6 +27,7 @@ class ChunkType(str, Enum):
     allowed enum values
     """
     TEXT = 'TEXT'
+    EMAIL = 'EMAIL'
     TABLE = 'TABLE'
     IMAGE = 'IMAGE'
     HTML = 'HTML'

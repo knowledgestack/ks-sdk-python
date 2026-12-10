@@ -95,6 +95,7 @@ from ksapi.models.create_chunk_request import CreateChunkRequest
 from ksapi.models.create_data_source_request import CreateDataSourceRequest
 from ksapi.models.create_document_request import CreateDocumentRequest
 from ksapi.models.create_email_message_response import CreateEmailMessageResponse
+from ksapi.models.create_email_message_v2_response import CreateEmailMessageV2Response
 from ksapi.models.create_email_thread_request import CreateEmailThreadRequest
 from ksapi.models.create_folder_request import CreateFolderRequest
 from ksapi.models.create_group_permission_request import CreateGroupPermissionRequest
@@ -158,12 +159,16 @@ from ksapi.models.edit_memory_chunk_request import EditMemoryChunkRequest
 from ksapi.models.email_access_token import EmailAccessToken
 from ksapi.models.email_attachment_error import EmailAttachmentError
 from ksapi.models.email_attachment_response import EmailAttachmentResponse
+from ksapi.models.email_attachment_v2_response import EmailAttachmentV2Response
 from ksapi.models.email_config_change import EmailConfigChange
 from ksapi.models.email_config_summary import EmailConfigSummary
 from ksapi.models.email_delta_link_request import EmailDeltaLinkRequest
 from ksapi.models.email_message_detail_response import EmailMessageDetailResponse
 from ksapi.models.email_message_order import EmailMessageOrder
 from ksapi.models.email_message_response import EmailMessageResponse
+from ksapi.models.email_message_v2_detail_response import EmailMessageV2DetailResponse
+from ksapi.models.email_message_v2_order import EmailMessageV2Order
+from ksapi.models.email_message_v2_response import EmailMessageV2Response
 from ksapi.models.email_removed_request import EmailRemovedRequest
 from ksapi.models.email_removed_response import EmailRemovedResponse
 from ksapi.models.email_sent_response import EmailSentResponse
@@ -247,6 +252,8 @@ from ksapi.models.location_inner import LocationInner
 from ksapi.models.mail_credential_list_response import MailCredentialListResponse
 from ksapi.models.mail_credential_option import MailCredentialOption
 from ksapi.models.mail_credential_response import MailCredentialResponse
+from ksapi.models.mail_embed_state import MailEmbedState
+from ksapi.models.mail_ingestion_state import MailIngestionState
 from ksapi.models.membership_response import MembershipResponse
 from ksapi.models.memory_body_response import MemoryBodyResponse
 from ksapi.models.memory_entry_response import MemoryEntryResponse
@@ -266,6 +273,7 @@ from ksapi.models.paginated_response_annotated_union_section_content_item_chunk_
 from ksapi.models.paginated_response_document_response import PaginatedResponseDocumentResponse
 from ksapi.models.paginated_response_document_version_response import PaginatedResponseDocumentVersionResponse
 from ksapi.models.paginated_response_email_message_response import PaginatedResponseEmailMessageResponse
+from ksapi.models.paginated_response_email_message_v2_response import PaginatedResponseEmailMessageV2Response
 from ksapi.models.paginated_response_email_thread_response import PaginatedResponseEmailThreadResponse
 from ksapi.models.paginated_response_event_response import PaginatedResponseEventResponse
 from ksapi.models.paginated_response_feedback_event_response import PaginatedResponseFeedbackEventResponse

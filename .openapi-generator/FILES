@@ -99,6 +99,7 @@ docs/CreateChunkRequest.md
 docs/CreateDataSourceRequest.md
 docs/CreateDocumentRequest.md
 docs/CreateEmailMessageResponse.md
+docs/CreateEmailMessageV2Response.md
 docs/CreateEmailThreadRequest.md
 docs/CreateFolderRequest.md
 docs/CreateGroupPermissionRequest.md
@@ -168,6 +169,7 @@ docs/EditMemoryChunkRequest.md
 docs/EmailAccessToken.md
 docs/EmailAttachmentError.md
 docs/EmailAttachmentResponse.md
+docs/EmailAttachmentV2Response.md
 docs/EmailConfigChange.md
 docs/EmailConfigSummary.md
 docs/EmailConnectorsApi.md
@@ -175,7 +177,11 @@ docs/EmailDeltaLinkRequest.md
 docs/EmailMessageDetailResponse.md
 docs/EmailMessageOrder.md
 docs/EmailMessageResponse.md
+docs/EmailMessageV2DetailResponse.md
+docs/EmailMessageV2Order.md
+docs/EmailMessageV2Response.md
 docs/EmailMessagesApi.md
+docs/EmailMessagesV2Api.md
 docs/EmailRemovedRequest.md
 docs/EmailRemovedResponse.md
 docs/EmailSentResponse.md
@@ -265,6 +271,8 @@ docs/MailCredentialListResponse.md
 docs/MailCredentialOption.md
 docs/MailCredentialResponse.md
 docs/MailCredentialsApi.md
+docs/MailEmbedState.md
+docs/MailIngestionState.md
 docs/MembershipResponse.md
 docs/MemoryApi.md
 docs/MemoryBodyResponse.md
@@ -285,6 +293,7 @@ docs/PaginatedResponseAnnotatedUnionSectionContentItemChunkContentItemDiscrimina
 docs/PaginatedResponseDocumentResponse.md
 docs/PaginatedResponseDocumentVersionResponse.md
 docs/PaginatedResponseEmailMessageResponse.md
+docs/PaginatedResponseEmailMessageV2Response.md
 docs/PaginatedResponseEmailThreadResponse.md
 docs/PaginatedResponseEventResponse.md
 docs/PaginatedResponseFeedbackEventResponse.md
@@ -561,6 +570,7 @@ ksapi/api/document_versions_api.py
 ksapi/api/documents_api.py
 ksapi/api/email_connectors_api.py
 ksapi/api/email_messages_api.py
+ksapi/api/email_messages_v2_api.py
 ksapi/api/email_threads_api.py
 ksapi/api/features_api.py
 ksapi/api/feedback_api.py
@@ -673,6 +683,7 @@ ksapi/models/create_chunk_request.py
 ksapi/models/create_data_source_request.py
 ksapi/models/create_document_request.py
 ksapi/models/create_email_message_response.py
+ksapi/models/create_email_message_v2_response.py
 ksapi/models/create_email_thread_request.py
 ksapi/models/create_folder_request.py
 ksapi/models/create_group_permission_request.py
@@ -736,12 +747,16 @@ ksapi/models/edit_memory_chunk_request.py
 ksapi/models/email_access_token.py
 ksapi/models/email_attachment_error.py
 ksapi/models/email_attachment_response.py
+ksapi/models/email_attachment_v2_response.py
 ksapi/models/email_config_change.py
 ksapi/models/email_config_summary.py
 ksapi/models/email_delta_link_request.py
 ksapi/models/email_message_detail_response.py
 ksapi/models/email_message_order.py
 ksapi/models/email_message_response.py
+ksapi/models/email_message_v2_detail_response.py
+ksapi/models/email_message_v2_order.py
+ksapi/models/email_message_v2_response.py
 ksapi/models/email_removed_request.py
 ksapi/models/email_removed_response.py
 ksapi/models/email_sent_response.py
@@ -825,6 +840,8 @@ ksapi/models/location_inner.py
 ksapi/models/mail_credential_list_response.py
 ksapi/models/mail_credential_option.py
 ksapi/models/mail_credential_response.py
+ksapi/models/mail_embed_state.py
+ksapi/models/mail_ingestion_state.py
 ksapi/models/membership_response.py
 ksapi/models/memory_body_response.py
 ksapi/models/memory_entry_response.py
@@ -844,6 +861,7 @@ ksapi/models/paginated_response_annotated_union_section_content_item_chunk_conte
 ksapi/models/paginated_response_document_response.py
 ksapi/models/paginated_response_document_version_response.py
 ksapi/models/paginated_response_email_message_response.py
+ksapi/models/paginated_response_email_message_v2_response.py
 ksapi/models/paginated_response_email_thread_response.py
 ksapi/models/paginated_response_event_response.py
 ksapi/models/paginated_response_feedback_event_response.py
@@ -1182,6 +1200,7 @@ test/test_create_chunk_request.py
 test/test_create_data_source_request.py
 test/test_create_document_request.py
 test/test_create_email_message_response.py
+test/test_create_email_message_v2_response.py
 test/test_create_email_thread_request.py
 test/test_create_folder_request.py
 test/test_create_group_permission_request.py
@@ -1251,6 +1270,7 @@ test/test_edit_memory_chunk_request.py
 test/test_email_access_token.py
 test/test_email_attachment_error.py
 test/test_email_attachment_response.py
+test/test_email_attachment_v2_response.py
 test/test_email_config_change.py
 test/test_email_config_summary.py
 test/test_email_connectors_api.py
@@ -1258,7 +1278,11 @@ test/test_email_delta_link_request.py
 test/test_email_message_detail_response.py
 test/test_email_message_order.py
 test/test_email_message_response.py
+test/test_email_message_v2_detail_response.py
+test/test_email_message_v2_order.py
+test/test_email_message_v2_response.py
 test/test_email_messages_api.py
+test/test_email_messages_v2_api.py
 test/test_email_removed_request.py
 test/test_email_removed_response.py
 test/test_email_sent_response.py
@@ -1348,6 +1372,8 @@ test/test_mail_credential_list_response.py
 test/test_mail_credential_option.py
 test/test_mail_credential_response.py
 test/test_mail_credentials_api.py
+test/test_mail_embed_state.py
+test/test_mail_ingestion_state.py
 test/test_membership_response.py
 test/test_memory_api.py
 test/test_memory_body_response.py
@@ -1368,6 +1394,7 @@ test/test_paginated_response_annotated_union_section_content_item_chunk_content_
 test/test_paginated_response_document_response.py
 test/test_paginated_response_document_version_response.py
 test/test_paginated_response_email_message_response.py
+test/test_paginated_response_email_message_v2_response.py
 test/test_paginated_response_email_thread_response.py
 test/test_paginated_response_event_response.py
 test/test_paginated_response_feedback_event_response.py
