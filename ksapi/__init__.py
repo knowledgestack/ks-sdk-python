@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.43.1"
+__version__ = "3.44.0"
 
 # Define package exports
 __all__ = [
@@ -505,6 +505,7 @@ __all__ = [
     "TransferOwnerResponse",
     "TrashItemDetailResponse",
     "TrashItemResponse",
+    "TurnResponseWrite",
     "UnfinishedMail",
     "UpdateApiConnectionRequest",
     "UpdateChunkContentRequest",
@@ -1063,6 +1064,7 @@ from ksapi.models.transfer_owner_request import TransferOwnerRequest as Transfer
 from ksapi.models.transfer_owner_response import TransferOwnerResponse as TransferOwnerResponse
 from ksapi.models.trash_item_detail_response import TrashItemDetailResponse as TrashItemDetailResponse
 from ksapi.models.trash_item_response import TrashItemResponse as TrashItemResponse
+from ksapi.models.turn_response_write import TurnResponseWrite as TurnResponseWrite
 from ksapi.models.unfinished_mail import UnfinishedMail as UnfinishedMail
 from ksapi.models.update_api_connection_request import UpdateApiConnectionRequest as UpdateApiConnectionRequest
 from ksapi.models.update_chunk_content_request import UpdateChunkContentRequest as UpdateChunkContentRequest

@@ -17,23 +17,37 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from ksapi.models.assistant_response_item import AssistantResponseItem
 from ksapi.models.thread_message_content import ThreadMessageContent
+from ksapi.models.turn_response_write import TurnResponseWrite
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class SaveTurnResponsesRequest(BaseModel):
     """
-    An immutable terminal transcript written in one transaction.
+    Checkpoint or finalize the response rows owned by a turn.
     """ # noqa: E501
     turn_id: UUID
     responses: List[AssistantResponseItem]
+    mode: Optional[StrictStr] = 'final'
+    write: Optional[TurnResponseWrite] = None
+    discarded_message_ids: Optional[List[UUID]] = Field(default=None, description="Response IDs discarded by reset, or proposed by an unacknowledged reset when settling a stopped or failed turn.")
     notice: Optional[ThreadMessageContent] = Field(default=None, description="System notice for a failed or stopped turn")
-    __properties: ClassVar[List[str]] = ["turn_id", "responses", "notice"]
+    __properties: ClassVar[List[str]] = ["turn_id", "responses", "mode", "write", "discarded_message_ids", "notice"]
+
+    @field_validator('mode')
+    def mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['checkpoint', 'reset', 'final']):
+            raise ValueError("must be one of enum values ('checkpoint', 'reset', 'final')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,9 +94,22 @@ class SaveTurnResponsesRequest(BaseModel):
             for _item_responses in self.responses:
                 _items.append(_item_responses.to_dict() if _item_responses is not None else None)
             _dict['responses'] = _items
+        # override the default output from pydantic by calling `to_dict()` of write
+        if self.write:
+            _dict['write'] = self.write.to_dict()
         # override the default output from pydantic by calling `to_dict()` of notice
         if self.notice:
             _dict['notice'] = self.notice.to_dict()
+        # set to None if write (nullable) is None
+        # and model_fields_set contains the field
+        if self.write is None and "write" in self.model_fields_set:
+            _dict['write'] = None
+
+        # set to None if discarded_message_ids (nullable) is None
+        # and model_fields_set contains the field
+        if self.discarded_message_ids is None and "discarded_message_ids" in self.model_fields_set:
+            _dict['discarded_message_ids'] = None
+
         # set to None if notice (nullable) is None
         # and model_fields_set contains the field
         if self.notice is None and "notice" in self.model_fields_set:
@@ -102,6 +129,9 @@ class SaveTurnResponsesRequest(BaseModel):
         _obj = cls.model_validate({
             "turn_id": obj.get("turn_id"),
             "responses": [AssistantResponseItem.from_dict(_item) for _item in obj["responses"]] if obj.get("responses") is not None else None,
+            "mode": obj.get("mode") if obj.get("mode") is not None else 'final',
+            "write": TurnResponseWrite.from_dict(obj["write"]) if obj.get("write") is not None else None,
+            "discarded_message_ids": obj.get("discarded_message_ids"),
             "notice": ThreadMessageContent.from_dict(obj["notice"]) if obj.get("notice") is not None else None
         })
         return _obj

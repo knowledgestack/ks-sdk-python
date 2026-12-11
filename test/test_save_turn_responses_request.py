@@ -89,6 +89,15 @@ class TestSaveTurnResponsesRequest(unittest.TestCase):
                             checkpoint = null, 
                             model_id = '', ), )
                     ],
+                mode = 'final',
+                write = ksapi.models.turn_response_write.TurnResponseWrite(
+                    user_message_id = '', 
+                    execution_id = '', 
+                    attempt = 0.0, 
+                    position = 56, ),
+                discarded_message_ids = [
+                    ''
+                    ],
                 notice = ksapi.models.thread_message_content.ThreadMessageContent(
                     text = '', 
                     is_error = True, 

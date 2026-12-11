@@ -2268,7 +2268,7 @@ class ThreadMessagesApi:
     ) -> None:
         """Save Turn Responses Handler
 
-        Atomically persist the main agent's ordered responses at turn completion.
+        Checkpoint completed parts or atomically finalize the ordered responses.
 
         :param thread_id: (required)
         :type thread_id: UUID
@@ -2341,7 +2341,7 @@ class ThreadMessagesApi:
     ) -> ApiResponse[None]:
         """Save Turn Responses Handler
 
-        Atomically persist the main agent's ordered responses at turn completion.
+        Checkpoint completed parts or atomically finalize the ordered responses.
 
         :param thread_id: (required)
         :type thread_id: UUID
@@ -2414,7 +2414,7 @@ class ThreadMessagesApi:
     ) -> RESTResponseType:
         """Save Turn Responses Handler
 
-        Atomically persist the main agent's ordered responses at turn completion.
+        Checkpoint completed parts or atomically finalize the ordered responses.
 
         :param thread_id: (required)
         :type thread_id: UUID

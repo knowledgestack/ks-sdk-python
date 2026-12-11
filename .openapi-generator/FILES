@@ -476,6 +476,7 @@ docs/TransferOwnerResponse.md
 docs/TrashApi.md
 docs/TrashItemDetailResponse.md
 docs/TrashItemResponse.md
+docs/TurnResponseWrite.md
 docs/UnfinishedMail.md
 docs/UpdateApiConnectionRequest.md
 docs/UpdateChunkContentRequest.md
@@ -1032,6 +1033,7 @@ ksapi/models/transfer_owner_request.py
 ksapi/models/transfer_owner_response.py
 ksapi/models/trash_item_detail_response.py
 ksapi/models/trash_item_response.py
+ksapi/models/turn_response_write.py
 ksapi/models/unfinished_mail.py
 ksapi/models/update_api_connection_request.py
 ksapi/models/update_chunk_content_request.py
@@ -1577,6 +1579,7 @@ test/test_transfer_owner_response.py
 test/test_trash_api.py
 test/test_trash_item_detail_response.py
 test/test_trash_item_response.py
+test/test_turn_response_write.py
 test/test_unfinished_mail.py
 test/test_update_api_connection_request.py
 test/test_update_chunk_content_request.py
