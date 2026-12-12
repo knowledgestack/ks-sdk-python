@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict
+from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,7 @@ class IngestDocumentResponse(BaseModel):
     """
     Response with workflow execution details.
     """ # noqa: E501
-    workflow_id: StrictStr = Field(description="Temporal workflow ID")
+    workflow_id: Optional[StrictStr] = Field(description="Temporal ingestion ID, null for a stored-only file")
     document_id: UUID
     document_version_id: UUID
     __properties: ClassVar[List[str]] = ["workflow_id", "document_id", "document_version_id"]
@@ -72,6 +72,11 @@ class IngestDocumentResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if workflow_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.workflow_id is None and "workflow_id" in self.model_fields_set:
+            _dict['workflow_id'] = None
+
         return _dict
 
     @classmethod

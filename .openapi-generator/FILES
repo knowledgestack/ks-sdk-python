@@ -237,8 +237,10 @@ docs/HybridSearchProfile.md
 docs/IdpConfig.md
 docs/IdpType.md
 docs/ImageTaxonomy.md
+docs/IndexActivation.md
 docs/InformationStatistics.md
 docs/IngestDocumentResponse.md
+docs/IngestUntil.md
 docs/IngestZipResponse.md
 docs/IngestionMode.md
 docs/Input.md
@@ -809,8 +811,10 @@ ksapi/models/hybrid_search_profile.py
 ksapi/models/idp_config.py
 ksapi/models/idp_type.py
 ksapi/models/image_taxonomy.py
+ksapi/models/index_activation.py
 ksapi/models/information_statistics.py
 ksapi/models/ingest_document_response.py
+ksapi/models/ingest_until.py
 ksapi/models/ingest_zip_response.py
 ksapi/models/ingestion_mode.py
 ksapi/models/input.py
@@ -1340,8 +1344,10 @@ test/test_hybrid_search_profile.py
 test/test_idp_config.py
 test/test_idp_type.py
 test/test_image_taxonomy.py
+test/test_index_activation.py
 test/test_information_statistics.py
 test/test_ingest_document_response.py
+test/test_ingest_until.py
 test/test_ingest_zip_response.py
 test/test_ingestion_mode.py
 test/test_input.py

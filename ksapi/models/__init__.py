@@ -220,8 +220,10 @@ from ksapi.models.hybrid_search_profile import HybridSearchProfile
 from ksapi.models.idp_config import IdpConfig
 from ksapi.models.idp_type import IdpType
 from ksapi.models.image_taxonomy import ImageTaxonomy
+from ksapi.models.index_activation import IndexActivation
 from ksapi.models.information_statistics import InformationStatistics
 from ksapi.models.ingest_document_response import IngestDocumentResponse
+from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingest_zip_response import IngestZipResponse
 from ksapi.models.ingestion_mode import IngestionMode
 from ksapi.models.input import Input

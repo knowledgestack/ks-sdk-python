@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.44.0"
+__version__ = "3.45.0"
 
 # Define package exports
 __all__ = [
@@ -281,8 +281,10 @@ __all__ = [
     "IdpConfig",
     "IdpType",
     "ImageTaxonomy",
+    "IndexActivation",
     "InformationStatistics",
     "IngestDocumentResponse",
+    "IngestUntil",
     "IngestZipResponse",
     "IngestionMode",
     "Input",
@@ -840,8 +842,10 @@ from ksapi.models.hybrid_search_profile import HybridSearchProfile as HybridSear
 from ksapi.models.idp_config import IdpConfig as IdpConfig
 from ksapi.models.idp_type import IdpType as IdpType
 from ksapi.models.image_taxonomy import ImageTaxonomy as ImageTaxonomy
+from ksapi.models.index_activation import IndexActivation as IndexActivation
 from ksapi.models.information_statistics import InformationStatistics as InformationStatistics
 from ksapi.models.ingest_document_response import IngestDocumentResponse as IngestDocumentResponse
+from ksapi.models.ingest_until import IngestUntil as IngestUntil
 from ksapi.models.ingest_zip_response import IngestZipResponse as IngestZipResponse
 from ksapi.models.ingestion_mode import IngestionMode as IngestionMode
 from ksapi.models.input import Input as Input

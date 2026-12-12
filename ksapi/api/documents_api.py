@@ -31,6 +31,7 @@ from ksapi.models.document_type import DocumentType
 from ksapi.models.download_artifact import DownloadArtifact
 from ksapi.models.image_taxonomy import ImageTaxonomy
 from ksapi.models.ingest_document_response import IngestDocumentResponse
+from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingest_zip_response import IngestZipResponse
 from ksapi.models.ingestion_mode import IngestionMode
 from ksapi.models.paginated_response_document_response import PaginatedResponseDocumentResponse
@@ -3110,6 +3111,7 @@ class DocumentsApi:
         name: Annotated[Optional[StrictStr], Field(description="Document name (defaults to filename)")] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to the created document.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.")] = None,
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3131,7 +3133,7 @@ class DocumentsApi:
     ) -> IngestDocumentResponse:
         """Ingest Document Handler
 
-        Upload a file, create document + version, and trigger ingestion workflow.  Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}`` (also given in the ``Location`` header) until ``status`` is terminal (anything other than ``pending``/``processing``). There is no completion webhook.
+        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
 
         :param file: (required)
         :type file: bytes
@@ -3143,6 +3145,8 @@ class DocumentsApi:
         :type tag_ids: List[UUID]
         :param idempotency_key: Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.
         :type idempotency_key: str
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param chunk_type:
@@ -3183,6 +3187,7 @@ class DocumentsApi:
             name=name,
             tag_ids=tag_ids,
             idempotency_key=idempotency_key,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             chunk_type=chunk_type,
             secondary_taxonomy=secondary_taxonomy,
@@ -3219,6 +3224,7 @@ class DocumentsApi:
         name: Annotated[Optional[StrictStr], Field(description="Document name (defaults to filename)")] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to the created document.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.")] = None,
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3240,7 +3246,7 @@ class DocumentsApi:
     ) -> ApiResponse[IngestDocumentResponse]:
         """Ingest Document Handler
 
-        Upload a file, create document + version, and trigger ingestion workflow.  Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}`` (also given in the ``Location`` header) until ``status`` is terminal (anything other than ``pending``/``processing``). There is no completion webhook.
+        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
 
         :param file: (required)
         :type file: bytes
@@ -3252,6 +3258,8 @@ class DocumentsApi:
         :type tag_ids: List[UUID]
         :param idempotency_key: Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.
         :type idempotency_key: str
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param chunk_type:
@@ -3292,6 +3300,7 @@ class DocumentsApi:
             name=name,
             tag_ids=tag_ids,
             idempotency_key=idempotency_key,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             chunk_type=chunk_type,
             secondary_taxonomy=secondary_taxonomy,
@@ -3328,6 +3337,7 @@ class DocumentsApi:
         name: Annotated[Optional[StrictStr], Field(description="Document name (defaults to filename)")] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to the created document.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.")] = None,
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3349,7 +3359,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Ingest Document Handler
 
-        Upload a file, create document + version, and trigger ingestion workflow.  Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}`` (also given in the ``Location`` header) until ``status`` is terminal (anything other than ``pending``/``processing``). There is no completion webhook.
+        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
 
         :param file: (required)
         :type file: bytes
@@ -3361,6 +3371,8 @@ class DocumentsApi:
         :type tag_ids: List[UUID]
         :param idempotency_key: Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.
         :type idempotency_key: str
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param chunk_type:
@@ -3401,6 +3413,7 @@ class DocumentsApi:
             name=name,
             tag_ids=tag_ids,
             idempotency_key=idempotency_key,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             chunk_type=chunk_type,
             secondary_taxonomy=secondary_taxonomy,
@@ -3433,6 +3446,7 @@ class DocumentsApi:
         name: Annotated[Optional[StrictStr], Field(description="Document name (defaults to filename)")] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to the created document.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.")] = None,
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3464,6 +3478,7 @@ class DocumentsApi:
                 name=name,
                 tag_ids=tag_ids,
                 idempotency_key=idempotency_key,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 chunk_type=chunk_type,
                 secondary_taxonomy=secondary_taxonomy,
@@ -3487,6 +3502,7 @@ class DocumentsApi:
         name: Annotated[Optional[StrictStr], Field(description="Document name (defaults to filename)")] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to the created document.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.")] = None,
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3518,6 +3534,7 @@ class DocumentsApi:
                 name=name,
                 tag_ids=tag_ids,
                 idempotency_key=idempotency_key,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 chunk_type=chunk_type,
                 secondary_taxonomy=secondary_taxonomy,
@@ -3541,6 +3558,7 @@ class DocumentsApi:
         name: Annotated[Optional[StrictStr], Field(description="Document name (defaults to filename)")] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to the created document.")] = None,
         idempotency_key: Annotated[Optional[StrictStr], Field(description="Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409.")] = None,
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3572,6 +3590,7 @@ class DocumentsApi:
                 name=name,
                 tag_ids=tag_ids,
                 idempotency_key=idempotency_key,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 chunk_type=chunk_type,
                 secondary_taxonomy=secondary_taxonomy,
@@ -3594,6 +3613,7 @@ class DocumentsApi:
         name,
         tag_ids,
         idempotency_key,
+        ingest_until,
         ingestion_mode,
         chunk_type,
         secondary_taxonomy,
@@ -3635,6 +3655,8 @@ class DocumentsApi:
             _form_params.append(('tag_ids', tag_ids))
         if idempotency_key is not None:
             _form_params.append(('idempotency_key', idempotency_key))
+        if ingest_until is not None:
+            _form_params.append(('ingest_until', ingest_until))
         if ingestion_mode is not None:
             _form_params.append(('ingestion_mode', ingestion_mode))
         if chunk_type is not None:
@@ -3701,6 +3723,7 @@ class DocumentsApi:
         self,
         document_id: Annotated[UUID, Field(description="Document ID")],
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3722,12 +3745,14 @@ class DocumentsApi:
     ) -> IngestDocumentResponse:
         """Ingest Document Version Handler
 
-        Upload a new file for an existing document, creating a new version and triggering ingestion.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first and release it after; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  The file must be the document's type (a PDF document takes only PDF versions; ``.md`` and ``.txt`` are both PLAINTEXT); any other type is a 400.  Creates a new document version (incrementing the highest version number), uploads the file to S3, and starts the ingestion workflow. Upon successful ingestion, the new version is automatically activated (set as the document's active_version) and the old version's Qdrant points are deactivated.  Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}`` (also given in the ``Location`` header) until ``status`` is terminal.
+        Upload a new file for an existing document, creating a new version and triggering ingestion.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first and release it after; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  The file must be the document's type (a PDF document takes only PDF versions; ``.md`` and ``.txt`` are both PLAINTEXT); any other type is a 400.  Creates a new document version (incrementing the highest version number), uploads the file to S3, and starts the ingestion workflow. Upon successful ingestion, the new version is automatically activated (set as the document's active_version) and the old version's Qdrant points are deactivated.  A stored-only replacement becomes active at registration and returns ``workflow_id=null``. For asynchronous uploads, poll the job URL in ``Location``.
 
         :param document_id: Document ID (required)
         :type document_id: UUID
         :param file: (required)
         :type file: bytes
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param chunk_type:
@@ -3765,6 +3790,7 @@ class DocumentsApi:
         _param = self._ingest_document_version_serialize(
             document_id=document_id,
             file=file,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             chunk_type=chunk_type,
             secondary_taxonomy=secondary_taxonomy,
@@ -3798,6 +3824,7 @@ class DocumentsApi:
         self,
         document_id: Annotated[UUID, Field(description="Document ID")],
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3819,12 +3846,14 @@ class DocumentsApi:
     ) -> ApiResponse[IngestDocumentResponse]:
         """Ingest Document Version Handler
 
-        Upload a new file for an existing document, creating a new version and triggering ingestion.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first and release it after; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  The file must be the document's type (a PDF document takes only PDF versions; ``.md`` and ``.txt`` are both PLAINTEXT); any other type is a 400.  Creates a new document version (incrementing the highest version number), uploads the file to S3, and starts the ingestion workflow. Upon successful ingestion, the new version is automatically activated (set as the document's active_version) and the old version's Qdrant points are deactivated.  Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}`` (also given in the ``Location`` header) until ``status`` is terminal.
+        Upload a new file for an existing document, creating a new version and triggering ingestion.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first and release it after; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  The file must be the document's type (a PDF document takes only PDF versions; ``.md`` and ``.txt`` are both PLAINTEXT); any other type is a 400.  Creates a new document version (incrementing the highest version number), uploads the file to S3, and starts the ingestion workflow. Upon successful ingestion, the new version is automatically activated (set as the document's active_version) and the old version's Qdrant points are deactivated.  A stored-only replacement becomes active at registration and returns ``workflow_id=null``. For asynchronous uploads, poll the job URL in ``Location``.
 
         :param document_id: Document ID (required)
         :type document_id: UUID
         :param file: (required)
         :type file: bytes
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param chunk_type:
@@ -3862,6 +3891,7 @@ class DocumentsApi:
         _param = self._ingest_document_version_serialize(
             document_id=document_id,
             file=file,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             chunk_type=chunk_type,
             secondary_taxonomy=secondary_taxonomy,
@@ -3895,6 +3925,7 @@ class DocumentsApi:
         self,
         document_id: Annotated[UUID, Field(description="Document ID")],
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -3916,12 +3947,14 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Ingest Document Version Handler
 
-        Upload a new file for an existing document, creating a new version and triggering ingestion.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first and release it after; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  The file must be the document's type (a PDF document takes only PDF versions; ``.md`` and ``.txt`` are both PLAINTEXT); any other type is a 400.  Creates a new document version (incrementing the highest version number), uploads the file to S3, and starts the ingestion workflow. Upon successful ingestion, the new version is automatically activated (set as the document's active_version) and the old version's Qdrant points are deactivated.  Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}`` (also given in the ``Location`` header) until ``status`` is terminal.
+        Upload a new file for an existing document, creating a new version and triggering ingestion.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first and release it after; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  The file must be the document's type (a PDF document takes only PDF versions; ``.md`` and ``.txt`` are both PLAINTEXT); any other type is a 400.  Creates a new document version (incrementing the highest version number), uploads the file to S3, and starts the ingestion workflow. Upon successful ingestion, the new version is automatically activated (set as the document's active_version) and the old version's Qdrant points are deactivated.  A stored-only replacement becomes active at registration and returns ``workflow_id=null``. For asynchronous uploads, poll the job URL in ``Location``.
 
         :param document_id: Document ID (required)
         :type document_id: UUID
         :param file: (required)
         :type file: bytes
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param chunk_type:
@@ -3959,6 +3992,7 @@ class DocumentsApi:
         _param = self._ingest_document_version_serialize(
             document_id=document_id,
             file=file,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             chunk_type=chunk_type,
             secondary_taxonomy=secondary_taxonomy,
@@ -3988,6 +4022,7 @@ class DocumentsApi:
         self,
         document_id: Annotated[UUID, Field(description="Document ID")],
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -4016,6 +4051,7 @@ class DocumentsApi:
             self.ingest_document_version(
                 document_id=document_id,
                 file=file,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 chunk_type=chunk_type,
                 secondary_taxonomy=secondary_taxonomy,
@@ -4036,6 +4072,7 @@ class DocumentsApi:
         self,
         document_id: Annotated[UUID, Field(description="Document ID")],
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -4064,6 +4101,7 @@ class DocumentsApi:
             self.ingest_document_version_with_http_info(
                 document_id=document_id,
                 file=file,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 chunk_type=chunk_type,
                 secondary_taxonomy=secondary_taxonomy,
@@ -4084,6 +4122,7 @@ class DocumentsApi:
         self,
         document_id: Annotated[UUID, Field(description="Document ID")],
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         chunk_type: Optional[ChunkType] = None,
         secondary_taxonomy: Optional[ImageTaxonomy] = None,
@@ -4112,6 +4151,7 @@ class DocumentsApi:
             self.ingest_document_version_without_preload_content(
                 document_id=document_id,
                 file=file,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 chunk_type=chunk_type,
                 secondary_taxonomy=secondary_taxonomy,
@@ -4131,6 +4171,7 @@ class DocumentsApi:
         self,
         document_id,
         file,
+        ingest_until,
         ingestion_mode,
         chunk_type,
         secondary_taxonomy,
@@ -4165,6 +4206,8 @@ class DocumentsApi:
         # process the form parameters
         if file is not None:
             _files['file'] = file
+        if ingest_until is not None:
+            _form_params.append(('ingest_until', ingest_until))
         if ingestion_mode is not None:
             _form_params.append(('ingestion_mode', ingestion_mode))
         if chunk_type is not None:
@@ -4231,6 +4274,7 @@ class DocumentsApi:
         self,
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         path_part_id: Annotated[UUID, Field(description="Parent path part ID (must be a FOLDER type)")],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to every ingested member document.")] = None,
         _request_timeout: Union[
@@ -4254,6 +4298,8 @@ class DocumentsApi:
         :type file: bytes
         :param path_part_id: Parent path part ID (must be a FOLDER type) (required)
         :type path_part_id: UUID
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param tag_ids: Tag IDs applied to every ingested member document.
@@ -4283,6 +4329,7 @@ class DocumentsApi:
         _param = self._ingest_zip_serialize(
             file=file,
             path_part_id=path_part_id,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             tag_ids=tag_ids,
             _request_auth=_request_auth,
@@ -4312,6 +4359,7 @@ class DocumentsApi:
         self,
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         path_part_id: Annotated[UUID, Field(description="Parent path part ID (must be a FOLDER type)")],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to every ingested member document.")] = None,
         _request_timeout: Union[
@@ -4335,6 +4383,8 @@ class DocumentsApi:
         :type file: bytes
         :param path_part_id: Parent path part ID (must be a FOLDER type) (required)
         :type path_part_id: UUID
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param tag_ids: Tag IDs applied to every ingested member document.
@@ -4364,6 +4414,7 @@ class DocumentsApi:
         _param = self._ingest_zip_serialize(
             file=file,
             path_part_id=path_part_id,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             tag_ids=tag_ids,
             _request_auth=_request_auth,
@@ -4393,6 +4444,7 @@ class DocumentsApi:
         self,
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         path_part_id: Annotated[UUID, Field(description="Parent path part ID (must be a FOLDER type)")],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to every ingested member document.")] = None,
         _request_timeout: Union[
@@ -4416,6 +4468,8 @@ class DocumentsApi:
         :type file: bytes
         :param path_part_id: Parent path part ID (must be a FOLDER type) (required)
         :type path_part_id: UUID
+        :param ingest_until:
+        :type ingest_until: IngestUntil
         :param ingestion_mode:
         :type ingestion_mode: IngestionMode
         :param tag_ids: Tag IDs applied to every ingested member document.
@@ -4445,6 +4499,7 @@ class DocumentsApi:
         _param = self._ingest_zip_serialize(
             file=file,
             path_part_id=path_part_id,
+            ingest_until=ingest_until,
             ingestion_mode=ingestion_mode,
             tag_ids=tag_ids,
             _request_auth=_request_auth,
@@ -4470,6 +4525,7 @@ class DocumentsApi:
         self,
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         path_part_id: Annotated[UUID, Field(description="Parent path part ID (must be a FOLDER type)")],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to every ingested member document.")] = None,
         _request_timeout: Union[
@@ -4494,6 +4550,7 @@ class DocumentsApi:
             self.ingest_zip(
                 file=file,
                 path_part_id=path_part_id,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 tag_ids=tag_ids,
                 _request_timeout=_request_timeout,
@@ -4510,6 +4567,7 @@ class DocumentsApi:
         self,
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         path_part_id: Annotated[UUID, Field(description="Parent path part ID (must be a FOLDER type)")],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to every ingested member document.")] = None,
         _request_timeout: Union[
@@ -4534,6 +4592,7 @@ class DocumentsApi:
             self.ingest_zip_with_http_info(
                 file=file,
                 path_part_id=path_part_id,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 tag_ids=tag_ids,
                 _request_timeout=_request_timeout,
@@ -4550,6 +4609,7 @@ class DocumentsApi:
         self,
         file: Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]],
         path_part_id: Annotated[UUID, Field(description="Parent path part ID (must be a FOLDER type)")],
+        ingest_until: Optional[IngestUntil] = None,
         ingestion_mode: Optional[IngestionMode] = None,
         tag_ids: Annotated[Optional[List[UUID]], Field(description="Tag IDs applied to every ingested member document.")] = None,
         _request_timeout: Union[
@@ -4574,6 +4634,7 @@ class DocumentsApi:
             self.ingest_zip_without_preload_content(
                 file=file,
                 path_part_id=path_part_id,
+                ingest_until=ingest_until,
                 ingestion_mode=ingestion_mode,
                 tag_ids=tag_ids,
                 _request_timeout=_request_timeout,
@@ -4589,6 +4650,7 @@ class DocumentsApi:
         self,
         file,
         path_part_id,
+        ingest_until,
         ingestion_mode,
         tag_ids,
         _request_auth,
@@ -4620,6 +4682,8 @@ class DocumentsApi:
             _files['file'] = file
         if path_part_id is not None:
             _form_params.append(('path_part_id', path_part_id))
+        if ingest_until is not None:
+            _form_params.append(('ingest_until', ingest_until))
         if ingestion_mode is not None:
             _form_params.append(('ingestion_mode', ingestion_mode))
         if tag_ids is not None:

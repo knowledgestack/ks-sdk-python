@@ -65,6 +65,7 @@ class TestDocumentVersionResponse(unittest.TestCase):
                     fast_plaintext_s3 = '', 
                     transcript_s3 = '', 
                     hash = '', 
+                    index_activation = null, 
                     pipeline_state = null, 
                     total_pages = 56, 
                     total_sections = 56, 

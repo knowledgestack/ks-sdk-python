@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from ksapi.models.chunk_type import ChunkType
 from ksapi.models.image_taxonomy import ImageTaxonomy
+from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingestion_mode import IngestionMode
 from ksapi.models.pipeline_status import PipelineStatus
 from typing import Optional, Set
@@ -33,7 +34,8 @@ class PipelineState(BaseModel):
     """
     Pipeline execution state tracking.
     """ # noqa: E501
-    content_ready_at: Optional[datetime] = Field(default=None, description="When ingestion published fully enriched content for workflow use; indexing may still be running. Managed by ingestion.")
+    ingest_until: Optional[IngestUntil] = None
+    content_ready_at: Optional[datetime] = Field(default=None, description="When ingestion published prepared chunks for use. The stopping point determines which preparation stages ran.")
     last_stage_retry_attempt: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Zero-based retry count for the current stage; maximum across fan-out activities. Managed by ingestion.")
     status: PipelineStatus
     last_run_timestamp: Optional[datetime] = Field(default=None, description="Timestamp of the last pipeline execution attempt (set once when a run starts)")
@@ -47,7 +49,7 @@ class PipelineState(BaseModel):
     chunk_type: Optional[ChunkType] = None
     secondary_taxonomy: Optional[ImageTaxonomy] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["content_ready_at", "last_stage_retry_attempt", "status", "last_run_timestamp", "last_state_update_timestamp", "last_activity", "error", "temporal_workflow_id", "chunks_processed", "page_dpi", "ingestion_mode", "chunk_type", "secondary_taxonomy"]
+    __properties: ClassVar[List[str]] = ["ingest_until", "content_ready_at", "last_stage_retry_attempt", "status", "last_run_timestamp", "last_state_update_timestamp", "last_activity", "error", "temporal_workflow_id", "chunks_processed", "page_dpi", "ingestion_mode", "chunk_type", "secondary_taxonomy"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -151,6 +153,7 @@ class PipelineState(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "ingest_until": obj.get("ingest_until"),
             "content_ready_at": obj.get("content_ready_at"),
             "last_stage_retry_attempt": obj.get("last_stage_retry_attempt") if obj.get("last_stage_retry_attempt") is not None else 0,
             "status": obj.get("status"),

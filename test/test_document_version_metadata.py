@@ -42,7 +42,11 @@ class TestDocumentVersionMetadata(unittest.TestCase):
                 fast_plaintext_s3 = '',
                 transcript_s3 = '',
                 hash = '',
+                index_activation = ksapi.models.index_activation.IndexActivation(
+                    revision = 56, 
+                    active = True, ),
                 pipeline_state = ksapi.models.pipeline_state.PipelineState(
+                    ingest_until = 'NO_PIPELINE', 
                     content_ready_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     last_stage_retry_attempt = 0.0, 
                     status = 'pending', 

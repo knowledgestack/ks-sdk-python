@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from ksapi.models.ingest_until import IngestUntil
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,12 +32,13 @@ class CreateUploadRequest(BaseModel):
     parent_path_id: UUID = Field(description="Parent folder path part ID (FOLDER)")
     name: StrictStr = Field(description="Document name")
     filename: StrictStr = Field(description="Original filename; its extension selects the type + size cap")
+    ingest_until: Optional[IngestUntil] = None
     size_bytes: StrictInt = Field(description="Declared total size; fast-rejected against the type cap")
     tag_ids: Optional[List[UUID]] = Field(default=None, description="Tags applied to the document on completion (mirrors the buffered ingest endpoints so a mixed submit tags recordings too)")
     workflow_run_id: Optional[UUID] = Field(default=None, description="Workflow run this upload belongs to; attributes the resulting document to the run in the audit log. Must be sent together with workflow_definition_id, and only by an assumed identity.")
     workflow_definition_id: Optional[UUID] = Field(default=None, description="Workflow definition for workflow_run_id.")
     idempotency_key: Optional[StrictStr] = Field(default=None, description="Replay key for callers that retry (e.g. the ZIP fan-out); completing twice with the same key replays the existing document instead of creating a duplicate.")
-    __properties: ClassVar[List[str]] = ["parent_path_id", "name", "filename", "size_bytes", "tag_ids", "workflow_run_id", "workflow_definition_id", "idempotency_key"]
+    __properties: ClassVar[List[str]] = ["parent_path_id", "name", "filename", "ingest_until", "size_bytes", "tag_ids", "workflow_run_id", "workflow_definition_id", "idempotency_key"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +109,7 @@ class CreateUploadRequest(BaseModel):
             "parent_path_id": obj.get("parent_path_id"),
             "name": obj.get("name"),
             "filename": obj.get("filename"),
+            "ingest_until": obj.get("ingest_until"),
             "size_bytes": obj.get("size_bytes"),
             "tag_ids": obj.get("tag_ids"),
             "workflow_run_id": obj.get("workflow_run_id"),

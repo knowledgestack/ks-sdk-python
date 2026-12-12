@@ -38,6 +38,7 @@ class TestCreateUploadRequest(unittest.TestCase):
                 parent_path_id = '',
                 name = '',
                 filename = '',
+                ingest_until = 'NO_PIPELINE',
                 size_bytes = 56,
                 tag_ids = [
                     ''

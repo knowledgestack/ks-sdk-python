@@ -35,6 +35,7 @@ class TestPipelineState(unittest.TestCase):
         model = PipelineState()
         if include_optional:
             return PipelineState(
+                ingest_until = 'NO_PIPELINE',
                 content_ready_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 last_stage_retry_attempt = 0.0,
                 status = 'pending',
