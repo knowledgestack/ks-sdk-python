@@ -51,10 +51,11 @@ class EmailThreadResponse(BaseModel):
     last_message: Optional[EmailThreadLastMessage] = Field(default=None, description="The newest mail in this conversation, as much of it as a collapsed row needs. Served from one join rather than a request per row. Absent until the conversation holds a mail.")
     approval_state: PathPartApprovalState
     owner: Optional[UserInfo] = None
+    pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: ItemPermissions
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "source_conversation_id", "title", "message_count", "participants", "has_attachments", "attachment_names", "attachment_count", "last_message_at", "last_message", "approval_state", "owner", "permissions", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "source_conversation_id", "title", "message_count", "participants", "has_attachments", "attachment_names", "attachment_count", "last_message_at", "last_message", "approval_state", "owner", "pinned_at", "permissions", "created_at", "updated_at"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -134,6 +135,11 @@ class EmailThreadResponse(BaseModel):
         if self.owner is None and "owner" in self.model_fields_set:
             _dict['owner'] = None
 
+        # set to None if pinned_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.pinned_at is None and "pinned_at" in self.model_fields_set:
+            _dict['pinned_at'] = None
+
         return _dict
 
     @classmethod
@@ -164,6 +170,7 @@ class EmailThreadResponse(BaseModel):
             "last_message": EmailThreadLastMessage.from_dict(obj["last_message"]) if obj.get("last_message") is not None else None,
             "approval_state": obj.get("approval_state"),
             "owner": UserInfo.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
+            "pinned_at": obj.get("pinned_at"),
             "permissions": ItemPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")

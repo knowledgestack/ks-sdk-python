@@ -268,6 +268,7 @@ docs/LeaderboardEntry.md
 docs/LineageEdgeResponse.md
 docs/LineageGraphResponse.md
 docs/LineageNodeResponse.md
+docs/ListedItem.md
 docs/LocationInner.md
 docs/MailCredentialListResponse.md
 docs/MailCredentialOption.md
@@ -303,6 +304,7 @@ docs/PaginatedResponseFolderResponse.md
 docs/PaginatedResponseGroupPermissionResponse.md
 docs/PaginatedResponseGroupResponse.md
 docs/PaginatedResponseInviteResponse.md
+docs/PaginatedResponseListedItem.md
 docs/PaginatedResponseMembershipResponse.md
 docs/PaginatedResponseMemoryEntryResponse.md
 docs/PaginatedResponsePathPartResponse.md
@@ -340,6 +342,8 @@ docs/PermissionAction.md
 docs/PermissionResponse.md
 docs/PhoneValidationResponse.md
 docs/PhoneVerificationRequest.md
+docs/PinnablePartType.md
+docs/PinsApi.md
 docs/PipelineState.md
 docs/PipelineStatus.md
 docs/PixelRegion.md
@@ -583,6 +587,7 @@ ksapi/api/mail_credentials_api.py
 ksapi/api/memory_api.py
 ksapi/api/path_part_approvals_api.py
 ksapi/api/path_parts_api.py
+ksapi/api/pins_api.py
 ksapi/api/sections_api.py
 ksapi/api/skills_api.py
 ksapi/api/system_jobs_api.py
@@ -841,6 +846,7 @@ ksapi/models/leaderboard_entry.py
 ksapi/models/lineage_edge_response.py
 ksapi/models/lineage_graph_response.py
 ksapi/models/lineage_node_response.py
+ksapi/models/listed_item.py
 ksapi/models/location_inner.py
 ksapi/models/mail_credential_list_response.py
 ksapi/models/mail_credential_option.py
@@ -874,6 +880,7 @@ ksapi/models/paginated_response_folder_response.py
 ksapi/models/paginated_response_group_permission_response.py
 ksapi/models/paginated_response_group_response.py
 ksapi/models/paginated_response_invite_response.py
+ksapi/models/paginated_response_listed_item.py
 ksapi/models/paginated_response_membership_response.py
 ksapi/models/paginated_response_memory_entry_response.py
 ksapi/models/paginated_response_path_part_response.py
@@ -909,6 +916,7 @@ ksapi/models/permission_action.py
 ksapi/models/permission_response.py
 ksapi/models/phone_validation_response.py
 ksapi/models/phone_verification_request.py
+ksapi/models/pinnable_part_type.py
 ksapi/models/pipeline_state.py
 ksapi/models/pipeline_status.py
 ksapi/models/pixel_region.py
@@ -1375,6 +1383,7 @@ test/test_leaderboard_entry.py
 test/test_lineage_edge_response.py
 test/test_lineage_graph_response.py
 test/test_lineage_node_response.py
+test/test_listed_item.py
 test/test_location_inner.py
 test/test_mail_credential_list_response.py
 test/test_mail_credential_option.py
@@ -1410,6 +1419,7 @@ test/test_paginated_response_folder_response.py
 test/test_paginated_response_group_permission_response.py
 test/test_paginated_response_group_response.py
 test/test_paginated_response_invite_response.py
+test/test_paginated_response_listed_item.py
 test/test_paginated_response_membership_response.py
 test/test_paginated_response_memory_entry_response.py
 test/test_paginated_response_path_part_response.py
@@ -1447,6 +1457,8 @@ test/test_permission_action.py
 test/test_permission_response.py
 test/test_phone_validation_response.py
 test/test_phone_verification_request.py
+test/test_pinnable_part_type.py
+test/test_pins_api.py
 test/test_pipeline_state.py
 test/test_pipeline_status.py
 test/test_pixel_region.py

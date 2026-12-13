@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.45.0"
+__version__ = "3.46.0"
 
 # Define package exports
 __all__ = [
@@ -57,6 +57,7 @@ __all__ = [
     "MailCredentialsApi",
     "PathPartApprovalsApi",
     "PathPartsApi",
+    "PinsApi",
     "SectionsApi",
     "SystemJobsApi",
     "TagsApi",
@@ -311,6 +312,7 @@ __all__ = [
     "LineageEdgeResponse",
     "LineageGraphResponse",
     "LineageNodeResponse",
+    "ListedItem",
     "LocationInner",
     "MailCredentialListResponse",
     "MailCredentialOption",
@@ -344,6 +346,7 @@ __all__ = [
     "PaginatedResponseGroupPermissionResponse",
     "PaginatedResponseGroupResponse",
     "PaginatedResponseInviteResponse",
+    "PaginatedResponseListedItem",
     "PaginatedResponseMembershipResponse",
     "PaginatedResponseMemoryEntryResponse",
     "PaginatedResponsePathPartResponse",
@@ -379,6 +382,7 @@ __all__ = [
     "PermissionResponse",
     "PhoneValidationResponse",
     "PhoneVerificationRequest",
+    "PinnablePartType",
     "PipelineState",
     "PipelineStatus",
     "PixelRegion",
@@ -614,6 +618,7 @@ from ksapi.api.invites_api import InvitesApi as InvitesApi
 from ksapi.api.mail_credentials_api import MailCredentialsApi as MailCredentialsApi
 from ksapi.api.path_part_approvals_api import PathPartApprovalsApi as PathPartApprovalsApi
 from ksapi.api.path_parts_api import PathPartsApi as PathPartsApi
+from ksapi.api.pins_api import PinsApi as PinsApi
 from ksapi.api.sections_api import SectionsApi as SectionsApi
 from ksapi.api.system_jobs_api import SystemJobsApi as SystemJobsApi
 from ksapi.api.tags_api import TagsApi as TagsApi
@@ -872,6 +877,7 @@ from ksapi.models.leaderboard_entry import LeaderboardEntry as LeaderboardEntry
 from ksapi.models.lineage_edge_response import LineageEdgeResponse as LineageEdgeResponse
 from ksapi.models.lineage_graph_response import LineageGraphResponse as LineageGraphResponse
 from ksapi.models.lineage_node_response import LineageNodeResponse as LineageNodeResponse
+from ksapi.models.listed_item import ListedItem as ListedItem
 from ksapi.models.location_inner import LocationInner as LocationInner
 from ksapi.models.mail_credential_list_response import MailCredentialListResponse as MailCredentialListResponse
 from ksapi.models.mail_credential_option import MailCredentialOption as MailCredentialOption
@@ -905,6 +911,7 @@ from ksapi.models.paginated_response_folder_response import PaginatedResponseFol
 from ksapi.models.paginated_response_group_permission_response import PaginatedResponseGroupPermissionResponse as PaginatedResponseGroupPermissionResponse
 from ksapi.models.paginated_response_group_response import PaginatedResponseGroupResponse as PaginatedResponseGroupResponse
 from ksapi.models.paginated_response_invite_response import PaginatedResponseInviteResponse as PaginatedResponseInviteResponse
+from ksapi.models.paginated_response_listed_item import PaginatedResponseListedItem as PaginatedResponseListedItem
 from ksapi.models.paginated_response_membership_response import PaginatedResponseMembershipResponse as PaginatedResponseMembershipResponse
 from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse as PaginatedResponseMemoryEntryResponse
 from ksapi.models.paginated_response_path_part_response import PaginatedResponsePathPartResponse as PaginatedResponsePathPartResponse
@@ -940,6 +947,7 @@ from ksapi.models.permission_action import PermissionAction as PermissionAction
 from ksapi.models.permission_response import PermissionResponse as PermissionResponse
 from ksapi.models.phone_validation_response import PhoneValidationResponse as PhoneValidationResponse
 from ksapi.models.phone_verification_request import PhoneVerificationRequest as PhoneVerificationRequest
+from ksapi.models.pinnable_part_type import PinnablePartType as PinnablePartType
 from ksapi.models.pipeline_state import PipelineState as PipelineState
 from ksapi.models.pipeline_status import PipelineStatus as PipelineStatus
 from ksapi.models.pixel_region import PixelRegion as PixelRegion

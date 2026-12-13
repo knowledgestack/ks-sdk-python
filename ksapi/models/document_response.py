@@ -55,9 +55,10 @@ class DocumentResponse(BaseModel):
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
     tags: Optional[List[TagResponse]] = Field(default=None, description="Tags attached to this document")
+    pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: Optional[ItemPermissions] = Field(default=None, description="Caller's effective rights; null on mutation responses.")
     checkout: Optional[DocumentCheckoutResponse] = Field(default=None, description="Active write-lock state. Null when no checkout is held. Populated on detail endpoints (GET /v1/documents/{id}). Any tenant member with read access may observe this state.")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "name", "parent_path_part_id", "document_type", "document_origin", "active_version_id", "active_version", "materialized_path", "system_managed", "approval_state", "exclude_from_qdrant", "tenant_id", "owner", "created_at", "updated_at", "tags", "permissions", "checkout"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "name", "parent_path_part_id", "document_type", "document_origin", "active_version_id", "active_version", "materialized_path", "system_managed", "approval_state", "exclude_from_qdrant", "tenant_id", "owner", "created_at", "updated_at", "tags", "pinned_at", "permissions", "checkout"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -138,6 +139,11 @@ class DocumentResponse(BaseModel):
         if self.tags is None and "tags" in self.model_fields_set:
             _dict['tags'] = None
 
+        # set to None if pinned_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.pinned_at is None and "pinned_at" in self.model_fields_set:
+            _dict['pinned_at'] = None
+
         # set to None if permissions (nullable) is None
         # and model_fields_set contains the field
         if self.permissions is None and "permissions" in self.model_fields_set:
@@ -178,6 +184,7 @@ class DocumentResponse(BaseModel):
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
             "tags": [TagResponse.from_dict(_item) for _item in obj["tags"]] if obj.get("tags") is not None else None,
+            "pinned_at": obj.get("pinned_at"),
             "permissions": ItemPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,
             "checkout": DocumentCheckoutResponse.from_dict(obj["checkout"]) if obj.get("checkout") is not None else None
         })

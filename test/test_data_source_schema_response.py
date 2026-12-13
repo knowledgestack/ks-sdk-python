@@ -46,6 +46,7 @@ class TestDataSourceSchemaResponse(unittest.TestCase):
                 schema_name = '',
                 is_default = True,
                 approval_state = 'not_required',
+                pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 permissions = ksapi.models.item_permissions.ItemPermissions(
                     can_read = True, 
                     can_write = True, 
@@ -70,6 +71,7 @@ class TestDataSourceSchemaResponse(unittest.TestCase):
                             { }
                             ], 
                         approval_state = 'not_required', 
+                        pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         permissions = ksapi.models.item_permissions.ItemPermissions(
                             can_read = True, 
                             can_write = True, 

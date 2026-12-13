@@ -60,8 +60,9 @@ class WorkflowDefinitionResponse(BaseModel):
     schedule_timezone: Optional[StrictStr] = Field(default=None, description="IANA zone the schedule fires in, e.g. ``Asia/Shanghai``. Resolved at arm time: the tenant timezone unless the caller overrode it. Null only when unscheduled.")
     created_at: datetime
     updated_at: datetime
+    pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: Optional[ItemPermissions] = Field(default=None, description="Caller's effective rights; null on mutation responses.")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "description", "max_run_duration_seconds", "instruction_path_part_id", "is_active", "approval_required", "is_template", "selected_skill_ids", "common_file_path_part_ids", "created_from_id", "copy_count", "last_run", "pending_approval_count", "approval_state", "owner", "schedule_cadence", "schedule_start_at", "schedule_timezone", "created_at", "updated_at", "permissions"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "description", "max_run_duration_seconds", "instruction_path_part_id", "is_active", "approval_required", "is_template", "selected_skill_ids", "common_file_path_part_ids", "created_from_id", "copy_count", "last_run", "pending_approval_count", "approval_state", "owner", "schedule_cadence", "schedule_start_at", "schedule_timezone", "created_at", "updated_at", "pinned_at", "permissions"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -156,6 +157,11 @@ class WorkflowDefinitionResponse(BaseModel):
         if self.schedule_timezone is None and "schedule_timezone" in self.model_fields_set:
             _dict['schedule_timezone'] = None
 
+        # set to None if pinned_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.pinned_at is None and "pinned_at" in self.model_fields_set:
+            _dict['pinned_at'] = None
+
         # set to None if permissions (nullable) is None
         # and model_fields_set contains the field
         if self.permissions is None and "permissions" in self.model_fields_set:
@@ -199,6 +205,7 @@ class WorkflowDefinitionResponse(BaseModel):
             "schedule_timezone": obj.get("schedule_timezone"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
+            "pinned_at": obj.get("pinned_at"),
             "permissions": ItemPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None
         })
         return _obj

@@ -35,6 +35,7 @@ class TestThreadResponse(unittest.TestCase):
         model = ThreadResponse()
         if include_optional:
             return ThreadResponse(
+                part_type = 'THREAD',
                 active_turn = ksapi.models.active_turn.ActiveTurn(
                     id = '', ),
                 id = '',
@@ -48,7 +49,8 @@ class TestThreadResponse(unittest.TestCase):
                     first_name = '', 
                     last_name = '', ),
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else:
             return ThreadResponse(

@@ -250,6 +250,7 @@ from ksapi.models.leaderboard_entry import LeaderboardEntry
 from ksapi.models.lineage_edge_response import LineageEdgeResponse
 from ksapi.models.lineage_graph_response import LineageGraphResponse
 from ksapi.models.lineage_node_response import LineageNodeResponse
+from ksapi.models.listed_item import ListedItem
 from ksapi.models.location_inner import LocationInner
 from ksapi.models.mail_credential_list_response import MailCredentialListResponse
 from ksapi.models.mail_credential_option import MailCredentialOption
@@ -283,6 +284,7 @@ from ksapi.models.paginated_response_folder_response import PaginatedResponseFol
 from ksapi.models.paginated_response_group_permission_response import PaginatedResponseGroupPermissionResponse
 from ksapi.models.paginated_response_group_response import PaginatedResponseGroupResponse
 from ksapi.models.paginated_response_invite_response import PaginatedResponseInviteResponse
+from ksapi.models.paginated_response_listed_item import PaginatedResponseListedItem
 from ksapi.models.paginated_response_membership_response import PaginatedResponseMembershipResponse
 from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse
 from ksapi.models.paginated_response_path_part_response import PaginatedResponsePathPartResponse
@@ -318,6 +320,7 @@ from ksapi.models.permission_action import PermissionAction
 from ksapi.models.permission_response import PermissionResponse
 from ksapi.models.phone_validation_response import PhoneValidationResponse
 from ksapi.models.phone_verification_request import PhoneVerificationRequest
+from ksapi.models.pinnable_part_type import PinnablePartType
 from ksapi.models.pipeline_state import PipelineState
 from ksapi.models.pipeline_status import PipelineStatus
 from ksapi.models.pixel_region import PixelRegion

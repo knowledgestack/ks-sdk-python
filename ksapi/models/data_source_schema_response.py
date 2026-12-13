@@ -43,11 +43,12 @@ class DataSourceSchemaResponse(BaseModel):
     schema_name: StrictStr = Field(description="Real namespace in the external DB")
     is_default: StrictBool = Field(description="True for the connection's default namespace")
     approval_state: PathPartApprovalState
+    pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: ItemPermissions
     created_at: datetime
     updated_at: datetime
     tables: Optional[List[DataSourceTableResponse]] = Field(default=None, description="Readable modeled tables in this schema")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "data_source_id", "schema_name", "is_default", "approval_state", "permissions", "created_at", "updated_at", "tables"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "data_source_id", "schema_name", "is_default", "approval_state", "pinned_at", "permissions", "created_at", "updated_at", "tables"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -112,6 +113,11 @@ class DataSourceSchemaResponse(BaseModel):
         if self.parent_path_part_id is None and "parent_path_part_id" in self.model_fields_set:
             _dict['parent_path_part_id'] = None
 
+        # set to None if pinned_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.pinned_at is None and "pinned_at" in self.model_fields_set:
+            _dict['pinned_at'] = None
+
         return _dict
 
     @classmethod
@@ -135,6 +141,7 @@ class DataSourceSchemaResponse(BaseModel):
             "schema_name": obj.get("schema_name"),
             "is_default": obj.get("is_default"),
             "approval_state": obj.get("approval_state"),
+            "pinned_at": obj.get("pinned_at"),
             "permissions": ItemPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),

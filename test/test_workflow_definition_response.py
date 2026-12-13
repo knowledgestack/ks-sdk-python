@@ -75,6 +75,7 @@ class TestWorkflowDefinitionResponse(unittest.TestCase):
                 schedule_timezone = '',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 permissions = ksapi.models.item_permissions.ItemPermissions(
                     can_read = True, 
                     can_write = True, 

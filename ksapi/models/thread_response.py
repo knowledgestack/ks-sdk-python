@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from ksapi.models.active_turn import ActiveTurn
@@ -29,8 +29,9 @@ from pydantic_core import to_jsonable_python
 
 class ThreadResponse(BaseModel):
     """
-    ThreadResponse
+    Thread response; ``part_type`` is the listed-item discriminator.
     """ # noqa: E501
+    part_type: Optional[StrictStr] = Field(default='THREAD', description="Path part type")
     active_turn: Optional[ActiveTurn] = None
     id: UUID = Field(description="Thread ID")
     path_part_id: UUID = Field(description="PathPart ID")
@@ -41,7 +42,18 @@ class ThreadResponse(BaseModel):
     owner: Optional[UserInfo] = Field(default=None, description="Current owner (creator) of the thread, or null if unowned.")
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
-    __properties: ClassVar[List[str]] = ["active_turn", "id", "path_part_id", "title", "parent_thread_id", "materialized_path", "tenant_id", "owner", "created_at", "updated_at"]
+    pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
+    __properties: ClassVar[List[str]] = ["part_type", "active_turn", "id", "path_part_id", "title", "parent_thread_id", "materialized_path", "tenant_id", "owner", "created_at", "updated_at", "pinned_at"]
+
+    @field_validator('part_type')
+    def part_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['THREAD']):
+            raise ValueError("must be one of enum values ('THREAD')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,6 +115,11 @@ class ThreadResponse(BaseModel):
         if self.owner is None and "owner" in self.model_fields_set:
             _dict['owner'] = None
 
+        # set to None if pinned_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.pinned_at is None and "pinned_at" in self.model_fields_set:
+            _dict['pinned_at'] = None
+
         return _dict
 
     @classmethod
@@ -115,6 +132,7 @@ class ThreadResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "part_type": obj.get("part_type") if obj.get("part_type") is not None else 'THREAD',
             "active_turn": ActiveTurn.from_dict(obj["active_turn"]) if obj.get("active_turn") is not None else None,
             "id": obj.get("id"),
             "path_part_id": obj.get("path_part_id"),
@@ -124,7 +142,8 @@ class ThreadResponse(BaseModel):
             "tenant_id": obj.get("tenant_id"),
             "owner": UserInfo.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "pinned_at": obj.get("pinned_at")
         })
         return _obj
 

@@ -37,6 +37,7 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
             return PaginatedResponseThreadResponse(
                 items = [
                     ksapi.models.thread_response.ThreadResponse(
+                        part_type = 'THREAD', 
                         active_turn = null, 
                         id = '', 
                         path_part_id = '', 
@@ -46,7 +47,8 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
                         tenant_id = '', 
                         owner = null, 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
                 total = 0.0,
                 limit = 1.0,
@@ -56,6 +58,7 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
             return PaginatedResponseThreadResponse(
                 items = [
                     ksapi.models.thread_response.ThreadResponse(
+                        part_type = 'THREAD', 
                         active_turn = null, 
                         id = '', 
                         path_part_id = '', 
@@ -65,7 +68,8 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
                         tenant_id = '', 
                         owner = null, 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
                 total = 0.0,
                 limit = 1.0,

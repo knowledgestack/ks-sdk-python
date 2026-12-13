@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
-from pydantic import Field, StrictStr
+from pydantic import Field, StrictBool, StrictStr
 from typing import Optional
 from typing_extensions import Annotated
 from uuid import UUID
@@ -1618,6 +1618,7 @@ class ThreadsApi:
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID. Omit to list user's conversation threads.")] = None,
         sort_by: Annotated[Optional[ThreadOrder], Field(description="Field to sort threads by (default: CREATED_AT)")] = None,
         title_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on title")] = None,
+        include_pinned: Annotated[Optional[StrictBool], Field(description="Include the threads the caller has pinned (default: true); false leaves them out")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -1640,7 +1641,7 @@ class ThreadsApi:
     ) -> PaginatedResponseThreadResponse:
         """List Threads Handler
 
-        List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user's conversation threads from /users/{user_id}/threads/.
+        List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user's conversation threads from /users/{user_id}/threads/. Each thread carries the caller's own `pinned_at`.
 
         :param parent_path_part_id: Parent PathPart ID. Omit to list user's conversation threads.
         :type parent_path_part_id: UUID
@@ -1648,6 +1649,8 @@ class ThreadsApi:
         :type sort_by: ThreadOrder
         :param title_like: Case-insensitive substring filter on title
         :type title_like: str
+        :param include_pinned: Include the threads the caller has pinned (default: true); false leaves them out
+        :type include_pinned: bool
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -1688,6 +1691,7 @@ class ThreadsApi:
             parent_path_part_id=parent_path_part_id,
             sort_by=sort_by,
             title_like=title_like,
+            include_pinned=include_pinned,
             limit=limit,
             offset=offset,
             created_after=created_after,
@@ -1723,6 +1727,7 @@ class ThreadsApi:
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID. Omit to list user's conversation threads.")] = None,
         sort_by: Annotated[Optional[ThreadOrder], Field(description="Field to sort threads by (default: CREATED_AT)")] = None,
         title_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on title")] = None,
+        include_pinned: Annotated[Optional[StrictBool], Field(description="Include the threads the caller has pinned (default: true); false leaves them out")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -1745,7 +1750,7 @@ class ThreadsApi:
     ) -> ApiResponse[PaginatedResponseThreadResponse]:
         """List Threads Handler
 
-        List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user's conversation threads from /users/{user_id}/threads/.
+        List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user's conversation threads from /users/{user_id}/threads/. Each thread carries the caller's own `pinned_at`.
 
         :param parent_path_part_id: Parent PathPart ID. Omit to list user's conversation threads.
         :type parent_path_part_id: UUID
@@ -1753,6 +1758,8 @@ class ThreadsApi:
         :type sort_by: ThreadOrder
         :param title_like: Case-insensitive substring filter on title
         :type title_like: str
+        :param include_pinned: Include the threads the caller has pinned (default: true); false leaves them out
+        :type include_pinned: bool
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -1793,6 +1800,7 @@ class ThreadsApi:
             parent_path_part_id=parent_path_part_id,
             sort_by=sort_by,
             title_like=title_like,
+            include_pinned=include_pinned,
             limit=limit,
             offset=offset,
             created_after=created_after,
@@ -1828,6 +1836,7 @@ class ThreadsApi:
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID. Omit to list user's conversation threads.")] = None,
         sort_by: Annotated[Optional[ThreadOrder], Field(description="Field to sort threads by (default: CREATED_AT)")] = None,
         title_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on title")] = None,
+        include_pinned: Annotated[Optional[StrictBool], Field(description="Include the threads the caller has pinned (default: true); false leaves them out")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -1850,7 +1859,7 @@ class ThreadsApi:
     ) -> RESTResponseType:
         """List Threads Handler
 
-        List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user's conversation threads from /users/{user_id}/threads/.
+        List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user's conversation threads from /users/{user_id}/threads/. Each thread carries the caller's own `pinned_at`.
 
         :param parent_path_part_id: Parent PathPart ID. Omit to list user's conversation threads.
         :type parent_path_part_id: UUID
@@ -1858,6 +1867,8 @@ class ThreadsApi:
         :type sort_by: ThreadOrder
         :param title_like: Case-insensitive substring filter on title
         :type title_like: str
+        :param include_pinned: Include the threads the caller has pinned (default: true); false leaves them out
+        :type include_pinned: bool
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -1898,6 +1909,7 @@ class ThreadsApi:
             parent_path_part_id=parent_path_part_id,
             sort_by=sort_by,
             title_like=title_like,
+            include_pinned=include_pinned,
             limit=limit,
             offset=offset,
             created_after=created_after,
@@ -1929,6 +1941,7 @@ class ThreadsApi:
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID. Omit to list user's conversation threads.")] = None,
         sort_by: Annotated[Optional[ThreadOrder], Field(description="Field to sort threads by (default: CREATED_AT)")] = None,
         title_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on title")] = None,
+        include_pinned: Annotated[Optional[StrictBool], Field(description="Include the threads the caller has pinned (default: true); false leaves them out")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -1959,6 +1972,7 @@ class ThreadsApi:
                 parent_path_part_id=parent_path_part_id,
                 sort_by=sort_by,
                 title_like=title_like,
+                include_pinned=include_pinned,
                 limit=limit,
                 offset=offset,
                 created_after=created_after,
@@ -1981,6 +1995,7 @@ class ThreadsApi:
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID. Omit to list user's conversation threads.")] = None,
         sort_by: Annotated[Optional[ThreadOrder], Field(description="Field to sort threads by (default: CREATED_AT)")] = None,
         title_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on title")] = None,
+        include_pinned: Annotated[Optional[StrictBool], Field(description="Include the threads the caller has pinned (default: true); false leaves them out")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -2011,6 +2026,7 @@ class ThreadsApi:
                 parent_path_part_id=parent_path_part_id,
                 sort_by=sort_by,
                 title_like=title_like,
+                include_pinned=include_pinned,
                 limit=limit,
                 offset=offset,
                 created_after=created_after,
@@ -2033,6 +2049,7 @@ class ThreadsApi:
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Parent PathPart ID. Omit to list user's conversation threads.")] = None,
         sort_by: Annotated[Optional[ThreadOrder], Field(description="Field to sort threads by (default: CREATED_AT)")] = None,
         title_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on title")] = None,
+        include_pinned: Annotated[Optional[StrictBool], Field(description="Include the threads the caller has pinned (default: true); false leaves them out")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         created_after: Annotated[Optional[datetime], Field(description="Only items created at or after this timestamp (inclusive)")] = None,
@@ -2063,6 +2080,7 @@ class ThreadsApi:
                 parent_path_part_id=parent_path_part_id,
                 sort_by=sort_by,
                 title_like=title_like,
+                include_pinned=include_pinned,
                 limit=limit,
                 offset=offset,
                 created_after=created_after,
@@ -2084,6 +2102,7 @@ class ThreadsApi:
         parent_path_part_id,
         sort_by,
         title_like,
+        include_pinned,
         limit,
         offset,
         created_after,
@@ -2124,6 +2143,10 @@ class ThreadsApi:
         if title_like is not None:
             
             _query_params.append(('title_like', title_like))
+            
+        if include_pinned is not None:
+            
+            _query_params.append(('include_pinned', include_pinned))
             
         if limit is not None:
             

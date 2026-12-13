@@ -51,10 +51,11 @@ class EmailMessageResponse(BaseModel):
     has_attachments: Optional[StrictBool] = Field(default=False, description="Whether this mail is the one in the conversation carrying a file. The row's paperclip answers for the whole conversation and cannot say which message earned it. Counted from the files under this mail as they stand, so it never points at nothing: an attachment the ingest refused, or one deleted since, leaves this false")
     approval_state: PathPartApprovalState
     owner: Optional[UserInfo] = None
+    pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: ItemPermissions
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "external_message_id", "external_source_folder", "preview", "sent_at", "title", "sender", "recipients", "cc_recipients", "bcc_recipients", "has_attachments", "approval_state", "owner", "permissions", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "external_message_id", "external_source_folder", "preview", "sent_at", "title", "sender", "recipients", "cc_recipients", "bcc_recipients", "has_attachments", "approval_state", "owner", "pinned_at", "permissions", "created_at", "updated_at"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -131,6 +132,11 @@ class EmailMessageResponse(BaseModel):
         if self.owner is None and "owner" in self.model_fields_set:
             _dict['owner'] = None
 
+        # set to None if pinned_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.pinned_at is None and "pinned_at" in self.model_fields_set:
+            _dict['pinned_at'] = None
+
         return _dict
 
     @classmethod
@@ -162,6 +168,7 @@ class EmailMessageResponse(BaseModel):
             "has_attachments": obj.get("has_attachments") if obj.get("has_attachments") is not None else False,
             "approval_state": obj.get("approval_state"),
             "owner": UserInfo.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
+            "pinned_at": obj.get("pinned_at"),
             "permissions": ItemPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
