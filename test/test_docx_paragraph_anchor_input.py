@@ -45,7 +45,8 @@ class TestDocxParagraphAnchorInput(unittest.TestCase):
                         document_name = '', 
                         document_type = 'PDF', 
                         document_version_id = '', 
-                        version_number = 56, )
+                        version_number = 56, 
+                        source_state = 'READABLE', )
                     ],
                 anchor_text = ''
             )
@@ -60,7 +61,8 @@ class TestDocxParagraphAnchorInput(unittest.TestCase):
                         document_name = '', 
                         document_type = 'PDF', 
                         document_version_id = '', 
-                        version_number = 56, )
+                        version_number = 56, 
+                        source_state = 'READABLE', )
                     ],
         )
         """

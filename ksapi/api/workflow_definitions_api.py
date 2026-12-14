@@ -69,6 +69,7 @@ class WorkflowDefinitionsApi:
     ) -> WorkflowDefinitionResponse:
         """Create Workflow Definition Handler
 
+        Create a workflow under a writable folder.  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param create_workflow_definition_request: (required)
         :type create_workflow_definition_request: CreateWorkflowDefinitionRequest
@@ -137,6 +138,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[WorkflowDefinitionResponse]:
         """Create Workflow Definition Handler
 
+        Create a workflow under a writable folder.  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param create_workflow_definition_request: (required)
         :type create_workflow_definition_request: CreateWorkflowDefinitionRequest
@@ -205,6 +207,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """Create Workflow Definition Handler
 
+        Create a workflow under a writable folder.  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param create_workflow_definition_request: (required)
         :type create_workflow_definition_request: CreateWorkflowDefinitionRequest
@@ -441,6 +444,7 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -456,7 +460,7 @@ class WorkflowDefinitionsApi:
     ) -> WorkflowRunResponse:
         """Create Workflow Run Handler
 
-        Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run's ``inputs/`` folder and/or PATCHes ``input_scope`` before Start). Each ``input_scope`` entry is resolved per its part_type: a DOCUMENT is pinned to its active ``DOCUMENT_VERSION``; a FOLDER is pinned by reference only and read live by the runner.  ``files`` is DEPRECATED — see the field description. When supplied, uploads are still ingested under ``runs/<id>/inputs/`` so callers mid-migration keep working, but the call blocks on synchronous S3 upload.
+        Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run's ``inputs/`` folder and/or PATCHes ``input_scope`` before Start). Each ``input_scope`` entry is resolved per its part_type: a DOCUMENT is pinned to its active ``DOCUMENT_VERSION``; a FOLDER is pinned by reference only and read live by the runner.  ``files`` is DEPRECATED — see the field description. When supplied, uploads are still ingested under ``runs/<id>/inputs/`` so callers mid-migration keep working, but the call blocks on synchronous S3 upload.  A workflow that is approved, or in or below an approved folder, takes no new run: 409 ``sealed``, naming the approved item, after the replay of an idempotent create.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -474,6 +478,8 @@ class WorkflowDefinitionsApi:
         :type name: str
         :param selected_skill_ids: JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.
         :type selected_skill_ids: str
+        :param auto_publish: Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).
+        :type auto_publish: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -505,6 +511,7 @@ class WorkflowDefinitionsApi:
             user_message=user_message,
             name=name,
             selected_skill_ids=selected_skill_ids,
+            auto_publish=auto_publish,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -538,6 +545,7 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -553,7 +561,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Create Workflow Run Handler
 
-        Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run's ``inputs/`` folder and/or PATCHes ``input_scope`` before Start). Each ``input_scope`` entry is resolved per its part_type: a DOCUMENT is pinned to its active ``DOCUMENT_VERSION``; a FOLDER is pinned by reference only and read live by the runner.  ``files`` is DEPRECATED — see the field description. When supplied, uploads are still ingested under ``runs/<id>/inputs/`` so callers mid-migration keep working, but the call blocks on synchronous S3 upload.
+        Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run's ``inputs/`` folder and/or PATCHes ``input_scope`` before Start). Each ``input_scope`` entry is resolved per its part_type: a DOCUMENT is pinned to its active ``DOCUMENT_VERSION``; a FOLDER is pinned by reference only and read live by the runner.  ``files`` is DEPRECATED — see the field description. When supplied, uploads are still ingested under ``runs/<id>/inputs/`` so callers mid-migration keep working, but the call blocks on synchronous S3 upload.  A workflow that is approved, or in or below an approved folder, takes no new run: 409 ``sealed``, naming the approved item, after the replay of an idempotent create.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -571,6 +579,8 @@ class WorkflowDefinitionsApi:
         :type name: str
         :param selected_skill_ids: JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.
         :type selected_skill_ids: str
+        :param auto_publish: Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).
+        :type auto_publish: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -602,6 +612,7 @@ class WorkflowDefinitionsApi:
             user_message=user_message,
             name=name,
             selected_skill_ids=selected_skill_ids,
+            auto_publish=auto_publish,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -635,6 +646,7 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -650,7 +662,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """Create Workflow Run Handler
 
-        Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run's ``inputs/`` folder and/or PATCHes ``input_scope`` before Start). Each ``input_scope`` entry is resolved per its part_type: a DOCUMENT is pinned to its active ``DOCUMENT_VERSION``; a FOLDER is pinned by reference only and read live by the runner.  ``files`` is DEPRECATED — see the field description. When supplied, uploads are still ingested under ``runs/<id>/inputs/`` so callers mid-migration keep working, but the call blocks on synchronous S3 upload.
+        Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run's ``inputs/`` folder and/or PATCHes ``input_scope`` before Start). Each ``input_scope`` entry is resolved per its part_type: a DOCUMENT is pinned to its active ``DOCUMENT_VERSION``; a FOLDER is pinned by reference only and read live by the runner.  ``files`` is DEPRECATED — see the field description. When supplied, uploads are still ingested under ``runs/<id>/inputs/`` so callers mid-migration keep working, but the call blocks on synchronous S3 upload.  A workflow that is approved, or in or below an approved folder, takes no new run: 409 ``sealed``, naming the approved item, after the replay of an idempotent create.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -668,6 +680,8 @@ class WorkflowDefinitionsApi:
         :type name: str
         :param selected_skill_ids: JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.
         :type selected_skill_ids: str
+        :param auto_publish: Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).
+        :type auto_publish: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -699,6 +713,7 @@ class WorkflowDefinitionsApi:
             user_message=user_message,
             name=name,
             selected_skill_ids=selected_skill_ids,
+            auto_publish=auto_publish,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -728,6 +743,7 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -756,6 +772,7 @@ class WorkflowDefinitionsApi:
                 user_message=user_message,
                 name=name,
                 selected_skill_ids=selected_skill_ids,
+                auto_publish=auto_publish,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -776,6 +793,7 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -804,6 +822,7 @@ class WorkflowDefinitionsApi:
                 user_message=user_message,
                 name=name,
                 selected_skill_ids=selected_skill_ids,
+                auto_publish=auto_publish,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -824,6 +843,7 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -852,6 +872,7 @@ class WorkflowDefinitionsApi:
                 user_message=user_message,
                 name=name,
                 selected_skill_ids=selected_skill_ids,
+                auto_publish=auto_publish,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -871,6 +892,7 @@ class WorkflowDefinitionsApi:
         user_message,
         name,
         selected_skill_ids,
+        auto_publish,
         _request_auth,
         _content_type,
         _headers,
@@ -912,6 +934,8 @@ class WorkflowDefinitionsApi:
             _form_params.append(('name', name))
         if selected_skill_ids is not None:
             _form_params.append(('selected_skill_ids', selected_skill_ids))
+        if auto_publish is not None:
+            _form_params.append(('auto_publish', auto_publish))
         # process the body parameter
 
 
@@ -980,6 +1004,7 @@ class WorkflowDefinitionsApi:
     ) -> None:
         """Delete Workflow Definition Handler
 
+        Move a workflow definition and its runs to trash.  409 while one of its runs is ``IN_PROGRESS``. Run outputs with live published copies do not stop it: the copies stay, and a restore brings the workflow back. Only purging it from the trash asks what to do with them.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -1048,6 +1073,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[None]:
         """Delete Workflow Definition Handler
 
+        Move a workflow definition and its runs to trash.  409 while one of its runs is ``IN_PROGRESS``. Run outputs with live published copies do not stop it: the copies stay, and a restore brings the workflow back. Only purging it from the trash asks what to do with them.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -1116,6 +1142,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """Delete Workflow Definition Handler
 
+        Move a workflow definition and its runs to trash.  409 while one of its runs is ``IN_PROGRESS``. Run outputs with live published copies do not stop it: the copies stay, and a restore brings the workflow back. Only purging it from the trash asks what to do with them.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -1715,6 +1742,7 @@ class WorkflowDefinitionsApi:
     ) -> WorkflowDefinitionResponse:
         """Instantiate Workflow Template Handler
 
+        Copy a workflow, or create one from a template, under a writable folder.  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param template_id: (required)
         :type template_id: UUID
@@ -1787,6 +1815,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[WorkflowDefinitionResponse]:
         """Instantiate Workflow Template Handler
 
+        Copy a workflow, or create one from a template, under a writable folder.  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param template_id: (required)
         :type template_id: UUID
@@ -1859,6 +1888,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """Instantiate Workflow Template Handler
 
+        Copy a workflow, or create one from a template, under a writable folder.  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param template_id: (required)
         :type template_id: UUID
@@ -3409,7 +3439,7 @@ class WorkflowDefinitionsApi:
     ) -> WorkflowDefinitionResponse:
         """Update Workflow Definition Handler
 
-        Update a workflow definition (PUT semantics).  To move: provide ``parent_path_part_id``. Rejected with 409 while a run is IN_PROGRESS. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
+        Update a workflow definition (PUT semantics).  To move: provide ``parent_path_part_id``. Rejected with 409 while a run is IN_PROGRESS, and with 409 ``sealed`` into an approved folder or below one. Renaming or moving a workflow that is approved, or sits in an approved folder, also returns 409 ``sealed``. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -3482,7 +3512,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[WorkflowDefinitionResponse]:
         """Update Workflow Definition Handler
 
-        Update a workflow definition (PUT semantics).  To move: provide ``parent_path_part_id``. Rejected with 409 while a run is IN_PROGRESS. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
+        Update a workflow definition (PUT semantics).  To move: provide ``parent_path_part_id``. Rejected with 409 while a run is IN_PROGRESS, and with 409 ``sealed`` into an approved folder or below one. Renaming or moving a workflow that is approved, or sits in an approved folder, also returns 409 ``sealed``. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
 
         :param definition_id: (required)
         :type definition_id: UUID
@@ -3555,7 +3585,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """Update Workflow Definition Handler
 
-        Update a workflow definition (PUT semantics).  To move: provide ``parent_path_part_id``. Rejected with 409 while a run is IN_PROGRESS. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
+        Update a workflow definition (PUT semantics).  To move: provide ``parent_path_part_id``. Rejected with 409 while a run is IN_PROGRESS, and with 409 ``sealed`` into an approved folder or below one. Renaming or moving a workflow that is approved, or sits in an approved folder, also returns 409 ``sealed``. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
 
         :param definition_id: (required)
         :type definition_id: UUID

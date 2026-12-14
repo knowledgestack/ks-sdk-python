@@ -37,7 +37,8 @@ class TestBulkTrashRequest(unittest.TestCase):
             return BulkTrashRequest(
                 object_ids = [
                     ''
-                    ]
+                    ],
+                published_copies = 'keep'
             )
         else:
             return BulkTrashRequest(

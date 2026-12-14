@@ -41,7 +41,13 @@ class TestWorkflowRunAsset(unittest.TestCase):
                 part_type = 'FOLDER',
                 materialized_path = '',
                 approval_state = 'not_required',
-                origin = 'DEFINITION_COMMON'
+                origin = 'DEFINITION_COMMON',
+                publication = ksapi.models.output_publication.OutputPublication(
+                    source_document_id = '', 
+                    published_document_id = '', 
+                    published_path_part_id = '', 
+                    failure_code = 'DESTINATION_MISSING', ),
+                status = 'PENDING_APPROVAL'
             )
         else:
             return WorkflowRunAsset(

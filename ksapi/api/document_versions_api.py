@@ -30,6 +30,7 @@ from ksapi.models.document_version_order import DocumentVersionOrder
 from ksapi.models.document_version_response import DocumentVersionResponse
 from ksapi.models.download_artifact import DownloadArtifact
 from ksapi.models.paginated_response_annotated_union_section_content_item_chunk_content_item_discriminator import PaginatedResponseAnnotatedUnionSectionContentItemChunkContentItemDiscriminator
+from ksapi.models.paginated_response_cited_document_response import PaginatedResponseCitedDocumentResponse
 from ksapi.models.paginated_response_document_version_response import PaginatedResponseDocumentVersionResponse
 from ksapi.models.sort_direction import SortDirection
 from ksapi.models.version_diff_response import VersionDiffResponse
@@ -73,7 +74,7 @@ class DocumentVersionsApi:
     ) -> None:
         """Attach Cited Asset Handler
 
-        Store the agent's cited copy of a version's source as its cited_source_s3 sibling.  The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads keep using it and render citations from ``citation_anchors``. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead of losing them. Requires write access to the version.
+        Store the agent's cited copy of a version's source as its cited_source_s3 sibling.  The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads keep using it and render citations from ``citation_anchors``. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead of losing them. Each attach stores a new object and deletes the cited copy it replaces. Requires write access to the version; refused with 409 while the document is approved, since its citations are what was approved.
 
         :param version_id: DocumentVersion ID (required)
         :type version_id: UUID
@@ -146,7 +147,7 @@ class DocumentVersionsApi:
     ) -> ApiResponse[None]:
         """Attach Cited Asset Handler
 
-        Store the agent's cited copy of a version's source as its cited_source_s3 sibling.  The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads keep using it and render citations from ``citation_anchors``. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead of losing them. Requires write access to the version.
+        Store the agent's cited copy of a version's source as its cited_source_s3 sibling.  The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads keep using it and render citations from ``citation_anchors``. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead of losing them. Each attach stores a new object and deletes the cited copy it replaces. Requires write access to the version; refused with 409 while the document is approved, since its citations are what was approved.
 
         :param version_id: DocumentVersion ID (required)
         :type version_id: UUID
@@ -219,7 +220,7 @@ class DocumentVersionsApi:
     ) -> RESTResponseType:
         """Attach Cited Asset Handler
 
-        Store the agent's cited copy of a version's source as its cited_source_s3 sibling.  The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads keep using it and render citations from ``citation_anchors``. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead of losing them. Requires write access to the version.
+        Store the agent's cited copy of a version's source as its cited_source_s3 sibling.  The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads keep using it and render citations from ``citation_anchors``. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead of losing them. Each attach stores a new object and deletes the cited copy it replaces. Requires write access to the version; refused with 409 while the document is approved, since its citations are what was approved.
 
         :param version_id: DocumentVersion ID (required)
         :type version_id: UUID
@@ -3583,6 +3584,422 @@ class DocumentVersionsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v1/document_versions/{version_id}/diff',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def list_cited_documents(
+        self,
+        version_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PaginatedResponseCitedDocumentResponse:
+        """List Cited Documents Handler
+
+        List the documents this version cites, most cited first, then by name.  Answers \"what was this written from, and is it still current?\". Each cited document the caller may open appears once under its current name and path, with whether it has been replaced (``newer_version_available``) or a cited passage edited (``cited_text_edited``) since. Trashed and unreadable sources are left out of both ``items`` and ``total``; the version's citations still show them masked.
+
+        :param version_id: (required)
+        :type version_id: UUID
+        :param limit: Number of items per page
+        :type limit: int
+        :param offset: Number of items to skip
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_cited_documents_serialize(
+            version_id=version_id,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResponseCitedDocumentResponse",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def list_cited_documents_with_http_info(
+        self,
+        version_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PaginatedResponseCitedDocumentResponse]:
+        """List Cited Documents Handler
+
+        List the documents this version cites, most cited first, then by name.  Answers \"what was this written from, and is it still current?\". Each cited document the caller may open appears once under its current name and path, with whether it has been replaced (``newer_version_available``) or a cited passage edited (``cited_text_edited``) since. Trashed and unreadable sources are left out of both ``items`` and ``total``; the version's citations still show them masked.
+
+        :param version_id: (required)
+        :type version_id: UUID
+        :param limit: Number of items per page
+        :type limit: int
+        :param offset: Number of items to skip
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_cited_documents_serialize(
+            version_id=version_id,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResponseCitedDocumentResponse",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def list_cited_documents_without_preload_content(
+        self,
+        version_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Cited Documents Handler
+
+        List the documents this version cites, most cited first, then by name.  Answers \"what was this written from, and is it still current?\". Each cited document the caller may open appears once under its current name and path, with whether it has been replaced (``newer_version_available``) or a cited passage edited (``cited_text_edited``) since. Trashed and unreadable sources are left out of both ``items`` and ``total``; the version's citations still show them masked.
+
+        :param version_id: (required)
+        :type version_id: UUID
+        :param limit: Number of items per page
+        :type limit: int
+        :param offset: Number of items to skip
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_cited_documents_serialize(
+            version_id=version_id,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResponseCitedDocumentResponse",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def list_cited_documents_sync(
+        self,
+        version_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PaginatedResponseCitedDocumentResponse:
+        """List Cited Documents Handler (synchronous)
+
+        Synchronous variant of :meth:`list_cited_documents`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_cited_documents(
+                version_id=version_id,
+                limit=limit,
+                offset=offset,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def list_cited_documents_sync_with_http_info(
+        self,
+        version_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PaginatedResponseCitedDocumentResponse]:
+        """List Cited Documents Handler (synchronous)
+
+        Synchronous variant of :meth:`list_cited_documents_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_cited_documents_with_http_info(
+                version_id=version_id,
+                limit=limit,
+                offset=offset,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def list_cited_documents_sync_without_preload_content(
+        self,
+        version_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Cited Documents Handler (synchronous)
+
+        Synchronous variant of :meth:`list_cited_documents_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_cited_documents_without_preload_content(
+                version_id=version_id,
+                limit=limit,
+                offset=offset,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _list_cited_documents_serialize(
+        self,
+        version_id,
+        limit,
+        offset,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if version_id is not None:
+            _path_params['version_id'] = version_id
+        # process the query parameters
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/document_versions/{version_id}/cited_documents',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

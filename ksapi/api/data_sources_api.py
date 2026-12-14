@@ -77,7 +77,7 @@ class DataSourcesApi:
     ) -> DataSourceResponse:
         """Create Data Source Handler
 
-        Create a connector under a writable folder; test the connection first.  A mailbox is placed like any other connector and named like one: ``name`` is required for every kind, and on a mailbox it is a label of the caller's choosing — the address comes back from the consent and is reported beside it rather than used as the name.
+        Create a connector under a writable folder; test the connection first.  A mailbox is placed like any other connector and named like one: ``name`` is required for every kind, and on a mailbox it is a label of the caller's choosing — the address comes back from the consent and is reported beside it rather than used as the name. Under an approved folder, or below one, returns 409 ``sealed`` before any connection is tested.
 
         :param create_data_source_request: (required)
         :type create_data_source_request: CreateDataSourceRequest
@@ -146,7 +146,7 @@ class DataSourcesApi:
     ) -> ApiResponse[DataSourceResponse]:
         """Create Data Source Handler
 
-        Create a connector under a writable folder; test the connection first.  A mailbox is placed like any other connector and named like one: ``name`` is required for every kind, and on a mailbox it is a label of the caller's choosing — the address comes back from the consent and is reported beside it rather than used as the name.
+        Create a connector under a writable folder; test the connection first.  A mailbox is placed like any other connector and named like one: ``name`` is required for every kind, and on a mailbox it is a label of the caller's choosing — the address comes back from the consent and is reported beside it rather than used as the name. Under an approved folder, or below one, returns 409 ``sealed`` before any connection is tested.
 
         :param create_data_source_request: (required)
         :type create_data_source_request: CreateDataSourceRequest
@@ -215,7 +215,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Create Data Source Handler
 
-        Create a connector under a writable folder; test the connection first.  A mailbox is placed like any other connector and named like one: ``name`` is required for every kind, and on a mailbox it is a label of the caller's choosing — the address comes back from the consent and is reported beside it rather than used as the name.
+        Create a connector under a writable folder; test the connection first.  A mailbox is placed like any other connector and named like one: ``name`` is required for every kind, and on a mailbox it is a label of the caller's choosing — the address comes back from the consent and is reported beside it rather than used as the name. Under an approved folder, or below one, returns 409 ``sealed`` before any connection is tested.
 
         :param create_data_source_request: (required)
         :type create_data_source_request: CreateDataSourceRequest
@@ -460,7 +460,7 @@ class DataSourcesApi:
     ) -> None:
         """Delete Data Source Handler
 
-        Move a connector and its schemas/tables to trash.  Soft-delete via the path_part subtree (schemas + tables are children, so they trash with it). Each modeled table's summary Qdrant point carries that table's path_part, so the set-trashed workflow flips it to trashed too — keeping trashed tables out of the agent's table search (best-effort, mirrors the document delete path).  A crawler-fed connector also owns a crawl schedule, which is removed here: left behind, it would keep firing at a connector that is gone. Which kinds own one is ``has_crawl_schedule``, the same question asked when arming it — a mailbox arms its recurrence from the OAuth callback, so keying this on one source type would leave mailbox schedules behind.
+        Move a connector and its schemas/tables to trash.  Soft-delete via the path_part subtree (schemas + tables are children, so they trash with it). Each modeled table's summary Qdrant point carries that table's path_part, so the set-trashed workflow flips it to trashed too — keeping trashed tables out of the agent's table search (best-effort, mirrors the document delete path).  A crawler-fed connector also owns a crawl schedule, which is removed here: left behind, it would keep firing at a connector that is gone. Which kinds own one is ``has_crawl_schedule``, the same question asked when arming it — a mailbox arms its recurrence from the OAuth callback, so keying this on one source type would leave mailbox schedules behind.  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check, as a folder there does.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -529,7 +529,7 @@ class DataSourcesApi:
     ) -> ApiResponse[None]:
         """Delete Data Source Handler
 
-        Move a connector and its schemas/tables to trash.  Soft-delete via the path_part subtree (schemas + tables are children, so they trash with it). Each modeled table's summary Qdrant point carries that table's path_part, so the set-trashed workflow flips it to trashed too — keeping trashed tables out of the agent's table search (best-effort, mirrors the document delete path).  A crawler-fed connector also owns a crawl schedule, which is removed here: left behind, it would keep firing at a connector that is gone. Which kinds own one is ``has_crawl_schedule``, the same question asked when arming it — a mailbox arms its recurrence from the OAuth callback, so keying this on one source type would leave mailbox schedules behind.
+        Move a connector and its schemas/tables to trash.  Soft-delete via the path_part subtree (schemas + tables are children, so they trash with it). Each modeled table's summary Qdrant point carries that table's path_part, so the set-trashed workflow flips it to trashed too — keeping trashed tables out of the agent's table search (best-effort, mirrors the document delete path).  A crawler-fed connector also owns a crawl schedule, which is removed here: left behind, it would keep firing at a connector that is gone. Which kinds own one is ``has_crawl_schedule``, the same question asked when arming it — a mailbox arms its recurrence from the OAuth callback, so keying this on one source type would leave mailbox schedules behind.  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check, as a folder there does.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -598,7 +598,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Delete Data Source Handler
 
-        Move a connector and its schemas/tables to trash.  Soft-delete via the path_part subtree (schemas + tables are children, so they trash with it). Each modeled table's summary Qdrant point carries that table's path_part, so the set-trashed workflow flips it to trashed too — keeping trashed tables out of the agent's table search (best-effort, mirrors the document delete path).  A crawler-fed connector also owns a crawl schedule, which is removed here: left behind, it would keep firing at a connector that is gone. Which kinds own one is ``has_crawl_schedule``, the same question asked when arming it — a mailbox arms its recurrence from the OAuth callback, so keying this on one source type would leave mailbox schedules behind.
+        Move a connector and its schemas/tables to trash.  Soft-delete via the path_part subtree (schemas + tables are children, so they trash with it). Each modeled table's summary Qdrant point carries that table's path_part, so the set-trashed workflow flips it to trashed too — keeping trashed tables out of the agent's table search (best-effort, mirrors the document delete path).  A crawler-fed connector also owns a crawl schedule, which is removed here: left behind, it would keep firing at a connector that is gone. Which kinds own one is ``has_crawl_schedule``, the same question asked when arming it — a mailbox arms its recurrence from the OAuth callback, so keying this on one source type would leave mailbox schedules behind.  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check, as a folder there does.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -831,7 +831,7 @@ class DataSourcesApi:
     ) -> None:
         """Delete Data Source Schema Handler
 
-        Un-model a schema and the tables under it (hard-delete the namespace).
+        Un-model a schema and the tables under it (hard-delete the namespace).  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check; as for trash, its own approval does not stop it.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -904,7 +904,7 @@ class DataSourcesApi:
     ) -> ApiResponse[None]:
         """Delete Data Source Schema Handler
 
-        Un-model a schema and the tables under it (hard-delete the namespace).
+        Un-model a schema and the tables under it (hard-delete the namespace).  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check; as for trash, its own approval does not stop it.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -977,7 +977,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Delete Data Source Schema Handler
 
-        Un-model a schema and the tables under it (hard-delete the namespace).
+        Un-model a schema and the tables under it (hard-delete the namespace).  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check; as for trash, its own approval does not stop it.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -1222,7 +1222,7 @@ class DataSourcesApi:
     ) -> None:
         """Delete Data Source Table Handler
 
-        Un-model a single table (hard-delete it) and purge its summary point.
+        Un-model a single table (hard-delete it) and purge its summary point.  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check and before the purge; as for trash, its own approval does not stop it.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -1295,7 +1295,7 @@ class DataSourcesApi:
     ) -> ApiResponse[None]:
         """Delete Data Source Table Handler
 
-        Un-model a single table (hard-delete it) and purge its summary point.
+        Un-model a single table (hard-delete it) and purge its summary point.  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check and before the purge; as for trash, its own approval does not stop it.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -1368,7 +1368,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Delete Data Source Table Handler
 
-        Un-model a single table (hard-delete it) and purge its summary point.
+        Un-model a single table (hard-delete it) and purge its summary point.  One an approved folder holds, or one below it, returns 409 ``sealed`` after the delete check and before the purge; as for trash, its own approval does not stop it.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -1612,7 +1612,7 @@ class DataSourcesApi:
     ) -> DataSourceDescribeResponse:
         """Describe Data Source Tables Handler
 
-        Summarize + embed each modeled table so the agent can find it by meaning.  Requires ``can_write`` on the connector. Writes one dense Qdrant point per table (``object_kind=table_description``) so the agent's table search surfaces the right table across the corpus, while users never see the summaries in ordinary chunk search. Content-hash gated: a table whose summary + exposed columns are unchanged makes no LLM/embedding call when its point exists. Unchanged content still refreshes the common hierarchy payload. Missing points are re-embedded from stored summaries without regenerating those summaries. Effectively excluded tables skip model/index work.
+        Summarize + embed each modeled table so the agent can find it by meaning.  Requires ``can_write`` on the connector. Writes one dense Qdrant point per table (``object_kind=table_description``) so the agent's table search surfaces the right table across the corpus, while users never see the summaries in ordinary chunk search. Content-hash gated: a table whose summary + exposed columns are unchanged makes no LLM/embedding call when its point exists. Unchanged content still refreshes the common hierarchy payload. Missing points are re-embedded from stored summaries without regenerating those summaries. Effectively excluded tables skip model/index work.  Not refused under an approval: it fills a missing summary and restores search points, and a folder re-embed calls it for every connector inside.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -1681,7 +1681,7 @@ class DataSourcesApi:
     ) -> ApiResponse[DataSourceDescribeResponse]:
         """Describe Data Source Tables Handler
 
-        Summarize + embed each modeled table so the agent can find it by meaning.  Requires ``can_write`` on the connector. Writes one dense Qdrant point per table (``object_kind=table_description``) so the agent's table search surfaces the right table across the corpus, while users never see the summaries in ordinary chunk search. Content-hash gated: a table whose summary + exposed columns are unchanged makes no LLM/embedding call when its point exists. Unchanged content still refreshes the common hierarchy payload. Missing points are re-embedded from stored summaries without regenerating those summaries. Effectively excluded tables skip model/index work.
+        Summarize + embed each modeled table so the agent can find it by meaning.  Requires ``can_write`` on the connector. Writes one dense Qdrant point per table (``object_kind=table_description``) so the agent's table search surfaces the right table across the corpus, while users never see the summaries in ordinary chunk search. Content-hash gated: a table whose summary + exposed columns are unchanged makes no LLM/embedding call when its point exists. Unchanged content still refreshes the common hierarchy payload. Missing points are re-embedded from stored summaries without regenerating those summaries. Effectively excluded tables skip model/index work.  Not refused under an approval: it fills a missing summary and restores search points, and a folder re-embed calls it for every connector inside.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -1750,7 +1750,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Describe Data Source Tables Handler
 
-        Summarize + embed each modeled table so the agent can find it by meaning.  Requires ``can_write`` on the connector. Writes one dense Qdrant point per table (``object_kind=table_description``) so the agent's table search surfaces the right table across the corpus, while users never see the summaries in ordinary chunk search. Content-hash gated: a table whose summary + exposed columns are unchanged makes no LLM/embedding call when its point exists. Unchanged content still refreshes the common hierarchy payload. Missing points are re-embedded from stored summaries without regenerating those summaries. Effectively excluded tables skip model/index work.
+        Summarize + embed each modeled table so the agent can find it by meaning.  Requires ``can_write`` on the connector. Writes one dense Qdrant point per table (``object_kind=table_description``) so the agent's table search surfaces the right table across the corpus, while users never see the summaries in ordinary chunk search. Content-hash gated: a table whose summary + exposed columns are unchanged makes no LLM/embedding call when its point exists. Unchanged content still refreshes the common hierarchy payload. Missing points are re-embedded from stored summaries without regenerating those summaries. Effectively excluded tables skip model/index work.  Not refused under an approval: it fills a missing summary and restores search points, and a folder re-embed calls it for every connector inside.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -3116,7 +3116,7 @@ class DataSourcesApi:
     ) -> DataSourceTableResponse:
         """Model Data Source Table Handler
 
-        Model a table under its (auto-created) Schema PDO; auto-introspect columns.
+        Model a table under its (auto-created) Schema PDO; auto-introspect columns.  A connector that is approved, or in or below an approved folder, takes no new table: 409 ``sealed``, after the write check and before anything is dialed. The connector's own sync still models its tables.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -3189,7 +3189,7 @@ class DataSourcesApi:
     ) -> ApiResponse[DataSourceTableResponse]:
         """Model Data Source Table Handler
 
-        Model a table under its (auto-created) Schema PDO; auto-introspect columns.
+        Model a table under its (auto-created) Schema PDO; auto-introspect columns.  A connector that is approved, or in or below an approved folder, takes no new table: 409 ``sealed``, after the write check and before anything is dialed. The connector's own sync still models its tables.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -3262,7 +3262,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Model Data Source Table Handler
 
-        Model a table under its (auto-created) Schema PDO; auto-introspect columns.
+        Model a table under its (auto-created) Schema PDO; auto-introspect columns.  A connector that is approved, or in or below an approved folder, takes no new table: 409 ``sealed``, after the write check and before anything is dialed. The connector's own sync still models its tables.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -3520,7 +3520,7 @@ class DataSourcesApi:
     ) -> BulkModelTablesResponse:
         """Model Data Source Tables Handler
 
-        Import several tables across one or more schemas; per-item results.  Schemas are auto find-or-created. Duplicates are pre-checked against the already-modeled tables and earlier items in the same batch (so a conflict never triggers a failed INSERT, which would otherwise roll back the batch's prior writes); introspection failures are reported per item. One bad item never aborts the batch.
+        Import several tables across one or more schemas; per-item results.  Schemas are auto find-or-created. Duplicates are pre-checked against the already-modeled tables and earlier items in the same batch (so a conflict never triggers a failed INSERT, which would otherwise roll back the batch's prior writes); introspection failures are reported per item. One bad item never aborts the batch.  A connector that is approved, or in or below an approved folder, takes no new table: 409 ``sealed`` for the whole batch, after the write check and before anything is dialed. The connector's own sync still models its tables.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -3593,7 +3593,7 @@ class DataSourcesApi:
     ) -> ApiResponse[BulkModelTablesResponse]:
         """Model Data Source Tables Handler
 
-        Import several tables across one or more schemas; per-item results.  Schemas are auto find-or-created. Duplicates are pre-checked against the already-modeled tables and earlier items in the same batch (so a conflict never triggers a failed INSERT, which would otherwise roll back the batch's prior writes); introspection failures are reported per item. One bad item never aborts the batch.
+        Import several tables across one or more schemas; per-item results.  Schemas are auto find-or-created. Duplicates are pre-checked against the already-modeled tables and earlier items in the same batch (so a conflict never triggers a failed INSERT, which would otherwise roll back the batch's prior writes); introspection failures are reported per item. One bad item never aborts the batch.  A connector that is approved, or in or below an approved folder, takes no new table: 409 ``sealed`` for the whole batch, after the write check and before anything is dialed. The connector's own sync still models its tables.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -3666,7 +3666,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Model Data Source Tables Handler
 
-        Import several tables across one or more schemas; per-item results.  Schemas are auto find-or-created. Duplicates are pre-checked against the already-modeled tables and earlier items in the same batch (so a conflict never triggers a failed INSERT, which would otherwise roll back the batch's prior writes); introspection failures are reported per item. One bad item never aborts the batch.
+        Import several tables across one or more schemas; per-item results.  Schemas are auto find-or-created. Duplicates are pre-checked against the already-modeled tables and earlier items in the same batch (so a conflict never triggers a failed INSERT, which would otherwise roll back the batch's prior writes); introspection failures are reported per item. One bad item never aborts the batch.  A connector that is approved, or in or below an approved folder, takes no new table: 409 ``sealed`` for the whole batch, after the write check and before anything is dialed. The connector's own sync still models its tables.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -5840,7 +5840,7 @@ class DataSourcesApi:
     ) -> DataSourceResponse:
         """Update Data Source Handler
 
-        Rename, move, and/or re-credential a connector.  Requires ``can_write`` on the connector (and on the destination folder for a move). A fresh ``connection_config`` takes that same write access and no tenant role. Fresh ``connection_config`` is re-validated against the DB before persisting (bad creds → 400, consistent with create); creds are never echoed back. ``engine`` is immutable. A fresh ``source_config`` re-arms the crawl schedule, so changing ``cron`` takes effect immediately rather than at the next provisioning.
+        Rename, move, and/or re-credential a connector.  Requires ``can_write`` on the connector (and on the destination folder for a move); a move into an approved folder, or below one, returns 409 ``sealed``, and so does renaming or moving out a connector an approved folder holds. A fresh ``connection_config`` takes that same write access and no tenant role. Fresh ``connection_config`` is re-validated against the DB before persisting (bad creds → 400, consistent with create); creds are never echoed back. ``engine`` is immutable. A fresh ``source_config`` re-arms the crawl schedule, so changing ``cron`` takes effect immediately rather than at the next provisioning.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -5913,7 +5913,7 @@ class DataSourcesApi:
     ) -> ApiResponse[DataSourceResponse]:
         """Update Data Source Handler
 
-        Rename, move, and/or re-credential a connector.  Requires ``can_write`` on the connector (and on the destination folder for a move). A fresh ``connection_config`` takes that same write access and no tenant role. Fresh ``connection_config`` is re-validated against the DB before persisting (bad creds → 400, consistent with create); creds are never echoed back. ``engine`` is immutable. A fresh ``source_config`` re-arms the crawl schedule, so changing ``cron`` takes effect immediately rather than at the next provisioning.
+        Rename, move, and/or re-credential a connector.  Requires ``can_write`` on the connector (and on the destination folder for a move); a move into an approved folder, or below one, returns 409 ``sealed``, and so does renaming or moving out a connector an approved folder holds. A fresh ``connection_config`` takes that same write access and no tenant role. Fresh ``connection_config`` is re-validated against the DB before persisting (bad creds → 400, consistent with create); creds are never echoed back. ``engine`` is immutable. A fresh ``source_config`` re-arms the crawl schedule, so changing ``cron`` takes effect immediately rather than at the next provisioning.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -5986,7 +5986,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Update Data Source Handler
 
-        Rename, move, and/or re-credential a connector.  Requires ``can_write`` on the connector (and on the destination folder for a move). A fresh ``connection_config`` takes that same write access and no tenant role. Fresh ``connection_config`` is re-validated against the DB before persisting (bad creds → 400, consistent with create); creds are never echoed back. ``engine`` is immutable. A fresh ``source_config`` re-arms the crawl schedule, so changing ``cron`` takes effect immediately rather than at the next provisioning.
+        Rename, move, and/or re-credential a connector.  Requires ``can_write`` on the connector (and on the destination folder for a move); a move into an approved folder, or below one, returns 409 ``sealed``, and so does renaming or moving out a connector an approved folder holds. A fresh ``connection_config`` takes that same write access and no tenant role. Fresh ``connection_config`` is re-validated against the DB before persisting (bad creds → 400, consistent with create); creds are never echoed back. ``engine`` is immutable. A fresh ``source_config`` re-arms the crawl schedule, so changing ``cron`` takes effect immediately rather than at the next provisioning.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -6245,7 +6245,7 @@ class DataSourcesApi:
     ) -> DataSourceTableResponse:
         """Update Data Source Table Handler
 
-        Field-modeling: update the table's column allowlist.
+        Field-modeling: update the table's column allowlist.  A table that is approved, or in or below an approved folder, returns 409 ``sealed`` after the write check.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -6322,7 +6322,7 @@ class DataSourcesApi:
     ) -> ApiResponse[DataSourceTableResponse]:
         """Update Data Source Table Handler
 
-        Field-modeling: update the table's column allowlist.
+        Field-modeling: update the table's column allowlist.  A table that is approved, or in or below an approved folder, returns 409 ``sealed`` after the write check.
 
         :param data_source_id: (required)
         :type data_source_id: UUID
@@ -6399,7 +6399,7 @@ class DataSourcesApi:
     ) -> RESTResponseType:
         """Update Data Source Table Handler
 
-        Field-modeling: update the table's column allowlist.
+        Field-modeling: update the table's column allowlist.  A table that is approved, or in or below an approved folder, returns 409 ``sealed`` after the write check.
 
         :param data_source_id: (required)
         :type data_source_id: UUID

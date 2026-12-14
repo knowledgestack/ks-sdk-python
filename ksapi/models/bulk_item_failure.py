@@ -17,10 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from ksapi.models.bulk_failure_reason import BulkFailureReason
+from ksapi.models.published_copies import PublishedCopies
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +32,8 @@ class BulkItemFailure(BaseModel):
     """ # noqa: E501
     id: UUID
     reason: BulkFailureReason
-    __properties: ClassVar[List[str]] = ["id", "reason"]
+    published_copies: Optional[PublishedCopies] = Field(default=None, description="Present only on 'has_published_copy': the live published copies purging the item would cut loose. Send it again with published_copies.")
+    __properties: ClassVar[List[str]] = ["id", "reason", "published_copies"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +74,14 @@ class BulkItemFailure(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of published_copies
+        if self.published_copies:
+            _dict['published_copies'] = self.published_copies.to_dict()
+        # set to None if published_copies (nullable) is None
+        # and model_fields_set contains the field
+        if self.published_copies is None and "published_copies" in self.model_fields_set:
+            _dict['published_copies'] = None
+
         return _dict
 
     @classmethod
@@ -85,7 +95,8 @@ class BulkItemFailure(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
-            "reason": obj.get("reason")
+            "reason": obj.get("reason"),
+            "published_copies": PublishedCopies.from_dict(obj["published_copies"]) if obj.get("published_copies") is not None else None
         })
         return _obj
 

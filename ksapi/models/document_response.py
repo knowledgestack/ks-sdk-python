@@ -21,12 +21,14 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from ksapi.models.document_approval import DocumentApproval
 from ksapi.models.document_checkout_response import DocumentCheckoutResponse
 from ksapi.models.document_origin import DocumentOrigin
 from ksapi.models.document_type import DocumentType
 from ksapi.models.document_version_response import DocumentVersionResponse
 from ksapi.models.item_permissions import ItemPermissions
 from ksapi.models.path_part_approval_state import PathPartApprovalState
+from ksapi.models.publication_link import PublicationLink
 from ksapi.models.tag_response import TagResponse
 from ksapi.models.user_info import UserInfo
 from typing import Optional, Set
@@ -58,7 +60,10 @@ class DocumentResponse(BaseModel):
     pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: Optional[ItemPermissions] = Field(default=None, description="Caller's effective rights; null on mutation responses.")
     checkout: Optional[DocumentCheckoutResponse] = Field(default=None, description="Active write-lock state. Null when no checkout is held. Populated on detail endpoints (GET /v1/documents/{id}). Any tenant member with read access may observe this state.")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "name", "parent_path_part_id", "document_type", "document_origin", "active_version_id", "active_version", "materialized_path", "system_managed", "approval_state", "exclude_from_qdrant", "tenant_id", "owner", "created_at", "updated_at", "tags", "pinned_at", "permissions", "checkout"]
+    published_from: Optional[PublicationLink] = Field(default=None, description="The run output this copy was published from. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere, when this is not a published copy, or no longer one: taken down, moved to the trash (a restore does not link it again), or its output permanently deleted.")
+    published_to: Optional[PublicationLink] = Field(default=None, description="The live copy this run output was published as. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere or when it has no live copy.")
+    approval: Optional[DocumentApproval] = Field(default=None, description="Who last moved this document's approval, and when. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere or when its approval never changed. A published copy carries its output's.")
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "name", "parent_path_part_id", "document_type", "document_origin", "active_version_id", "active_version", "materialized_path", "system_managed", "approval_state", "exclude_from_qdrant", "tenant_id", "owner", "created_at", "updated_at", "tags", "pinned_at", "permissions", "checkout", "published_from", "published_to", "approval"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -124,6 +129,15 @@ class DocumentResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of checkout
         if self.checkout:
             _dict['checkout'] = self.checkout.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of published_from
+        if self.published_from:
+            _dict['published_from'] = self.published_from.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of published_to
+        if self.published_to:
+            _dict['published_to'] = self.published_to.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of approval
+        if self.approval:
+            _dict['approval'] = self.approval.to_dict()
         # set to None if parent_path_part_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_path_part_id is None and "parent_path_part_id" in self.model_fields_set:
@@ -153,6 +167,21 @@ class DocumentResponse(BaseModel):
         # and model_fields_set contains the field
         if self.checkout is None and "checkout" in self.model_fields_set:
             _dict['checkout'] = None
+
+        # set to None if published_from (nullable) is None
+        # and model_fields_set contains the field
+        if self.published_from is None and "published_from" in self.model_fields_set:
+            _dict['published_from'] = None
+
+        # set to None if published_to (nullable) is None
+        # and model_fields_set contains the field
+        if self.published_to is None and "published_to" in self.model_fields_set:
+            _dict['published_to'] = None
+
+        # set to None if approval (nullable) is None
+        # and model_fields_set contains the field
+        if self.approval is None and "approval" in self.model_fields_set:
+            _dict['approval'] = None
 
         return _dict
 
@@ -186,7 +215,10 @@ class DocumentResponse(BaseModel):
             "tags": [TagResponse.from_dict(_item) for _item in obj["tags"]] if obj.get("tags") is not None else None,
             "pinned_at": obj.get("pinned_at"),
             "permissions": ItemPermissions.from_dict(obj["permissions"]) if obj.get("permissions") is not None else None,
-            "checkout": DocumentCheckoutResponse.from_dict(obj["checkout"]) if obj.get("checkout") is not None else None
+            "checkout": DocumentCheckoutResponse.from_dict(obj["checkout"]) if obj.get("checkout") is not None else None,
+            "published_from": PublicationLink.from_dict(obj["published_from"]) if obj.get("published_from") is not None else None,
+            "published_to": PublicationLink.from_dict(obj["published_to"]) if obj.get("published_to") is not None else None,
+            "approval": DocumentApproval.from_dict(obj["approval"]) if obj.get("approval") is not None else None
         })
         return _obj
 

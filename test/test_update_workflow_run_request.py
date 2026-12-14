@@ -40,7 +40,8 @@ class TestUpdateWorkflowRunRequest(unittest.TestCase):
                     ],
                 name = '0',
                 auto_start = True,
-                user_message = ''
+                user_message = '',
+                auto_publish = True
             )
         else:
             return UpdateWorkflowRunRequest(

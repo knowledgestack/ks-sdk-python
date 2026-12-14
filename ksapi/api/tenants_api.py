@@ -22,6 +22,7 @@ from uuid import UUID
 from ksapi.models.branding_logo_type import BrandingLogoType
 from ksapi.models.paginated_response_tenant_response import PaginatedResponseTenantResponse
 from ksapi.models.paginated_response_tenant_user_response import PaginatedResponseTenantUserResponse
+from ksapi.models.published_copies_choice import PublishedCopiesChoice
 from ksapi.models.sort_direction import SortDirection
 from ksapi.models.tenant_plan_response import TenantPlanResponse
 from ksapi.models.tenant_quota_response import TenantQuotaResponse
@@ -1601,6 +1602,7 @@ class TenantsApi:
         self,
         tenant_id: UUID,
         user_id: UUID,
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1616,12 +1618,14 @@ class TenantsApi:
     ) -> None:
         """Delete Tenant User Handler
 
-        Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync.
+        Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync. Removal purges the user's personal space. When runs there have outputs with live published copies outside it, the admin chooses with ``published_copies``: ``keep`` leaves the copies in the knowledge base, ``delete`` moves them to the trash. Without a choice: 409 ``has_published_copy``, listing every copy (where it is and its output); nothing changes. When ``delete`` cannot move a copy to the trash, the request fails with that copy's error (409 ``sealed`` for an approved folder above it) and nothing changes.
 
         :param tenant_id: (required)
         :type tenant_id: UUID
         :param user_id: (required)
         :type user_id: UUID
+        :param published_copies: What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.
+        :type published_copies: PublishedCopiesChoice
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1647,6 +1651,7 @@ class TenantsApi:
         _param = self._delete_tenant_user_serialize(
             tenant_id=tenant_id,
             user_id=user_id,
+            published_copies=published_copies,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1674,6 +1679,7 @@ class TenantsApi:
         self,
         tenant_id: UUID,
         user_id: UUID,
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1689,12 +1695,14 @@ class TenantsApi:
     ) -> ApiResponse[None]:
         """Delete Tenant User Handler
 
-        Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync.
+        Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync. Removal purges the user's personal space. When runs there have outputs with live published copies outside it, the admin chooses with ``published_copies``: ``keep`` leaves the copies in the knowledge base, ``delete`` moves them to the trash. Without a choice: 409 ``has_published_copy``, listing every copy (where it is and its output); nothing changes. When ``delete`` cannot move a copy to the trash, the request fails with that copy's error (409 ``sealed`` for an approved folder above it) and nothing changes.
 
         :param tenant_id: (required)
         :type tenant_id: UUID
         :param user_id: (required)
         :type user_id: UUID
+        :param published_copies: What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.
+        :type published_copies: PublishedCopiesChoice
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1720,6 +1728,7 @@ class TenantsApi:
         _param = self._delete_tenant_user_serialize(
             tenant_id=tenant_id,
             user_id=user_id,
+            published_copies=published_copies,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1747,6 +1756,7 @@ class TenantsApi:
         self,
         tenant_id: UUID,
         user_id: UUID,
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1762,12 +1772,14 @@ class TenantsApi:
     ) -> RESTResponseType:
         """Delete Tenant User Handler
 
-        Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync.
+        Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync. Removal purges the user's personal space. When runs there have outputs with live published copies outside it, the admin chooses with ``published_copies``: ``keep`` leaves the copies in the knowledge base, ``delete`` moves them to the trash. Without a choice: 409 ``has_published_copy``, listing every copy (where it is and its output); nothing changes. When ``delete`` cannot move a copy to the trash, the request fails with that copy's error (409 ``sealed`` for an approved folder above it) and nothing changes.
 
         :param tenant_id: (required)
         :type tenant_id: UUID
         :param user_id: (required)
         :type user_id: UUID
+        :param published_copies: What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.
+        :type published_copies: PublishedCopiesChoice
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1793,6 +1805,7 @@ class TenantsApi:
         _param = self._delete_tenant_user_serialize(
             tenant_id=tenant_id,
             user_id=user_id,
+            published_copies=published_copies,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1816,6 +1829,7 @@ class TenantsApi:
         self,
         tenant_id: UUID,
         user_id: UUID,
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1838,6 +1852,7 @@ class TenantsApi:
             self.delete_tenant_user(
                 tenant_id=tenant_id,
                 user_id=user_id,
+                published_copies=published_copies,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1852,6 +1867,7 @@ class TenantsApi:
         self,
         tenant_id: UUID,
         user_id: UUID,
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1874,6 +1890,7 @@ class TenantsApi:
             self.delete_tenant_user_with_http_info(
                 tenant_id=tenant_id,
                 user_id=user_id,
+                published_copies=published_copies,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1888,6 +1905,7 @@ class TenantsApi:
         self,
         tenant_id: UUID,
         user_id: UUID,
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1910,6 +1928,7 @@ class TenantsApi:
             self.delete_tenant_user_without_preload_content(
                 tenant_id=tenant_id,
                 user_id=user_id,
+                published_copies=published_copies,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1923,6 +1942,7 @@ class TenantsApi:
         self,
         tenant_id,
         user_id,
+        published_copies,
         _request_auth,
         _content_type,
         _headers,
@@ -1949,6 +1969,10 @@ class TenantsApi:
         if user_id is not None:
             _path_params['user_id'] = user_id
         # process the query parameters
+        if published_copies is not None:
+            
+            _query_params.append(('published_copies', published_copies.value))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

@@ -70,7 +70,7 @@ class SystemJobsApi:
     ) -> BulkOperationResponse:
         """Bulk Rerun Dv Workflows Handler
 
-        Re-run ingestion for the selected document versions, reporting per item.  ``not_found``: missing, trashed, never ingested or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still pending/processing; ``already_ingested``: completed; ``unsupported_document_type``: a type that is no longer ingested; ``superseded``: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
+        Re-run ingestion for the selected document versions, reporting per item.  ``not_found``: missing, trashed, never ingested (a workflow run's draft output) or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still pending/processing; ``already_ingested``: completed; ``unsupported_document_type``: a type that is no longer ingested; ``superseded``: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
 
         :param bulk_rerun_request: (required)
         :type bulk_rerun_request: BulkRerunRequest
@@ -139,7 +139,7 @@ class SystemJobsApi:
     ) -> ApiResponse[BulkOperationResponse]:
         """Bulk Rerun Dv Workflows Handler
 
-        Re-run ingestion for the selected document versions, reporting per item.  ``not_found``: missing, trashed, never ingested or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still pending/processing; ``already_ingested``: completed; ``unsupported_document_type``: a type that is no longer ingested; ``superseded``: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
+        Re-run ingestion for the selected document versions, reporting per item.  ``not_found``: missing, trashed, never ingested (a workflow run's draft output) or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still pending/processing; ``already_ingested``: completed; ``unsupported_document_type``: a type that is no longer ingested; ``superseded``: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
 
         :param bulk_rerun_request: (required)
         :type bulk_rerun_request: BulkRerunRequest
@@ -208,7 +208,7 @@ class SystemJobsApi:
     ) -> RESTResponseType:
         """Bulk Rerun Dv Workflows Handler
 
-        Re-run ingestion for the selected document versions, reporting per item.  ``not_found``: missing, trashed, never ingested or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still pending/processing; ``already_ingested``: completed; ``unsupported_document_type``: a type that is no longer ingested; ``superseded``: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
+        Re-run ingestion for the selected document versions, reporting per item.  ``not_found``: missing, trashed, never ingested (a workflow run's draft output) or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still pending/processing; ``already_ingested``: completed; ``unsupported_document_type``: a type that is no longer ingested; ``superseded``: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
 
         :param bulk_rerun_request: (required)
         :type bulk_rerun_request: BulkRerunRequest

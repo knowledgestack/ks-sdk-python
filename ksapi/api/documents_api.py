@@ -34,6 +34,7 @@ from ksapi.models.ingest_document_response import IngestDocumentResponse
 from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingest_zip_response import IngestZipResponse
 from ksapi.models.ingestion_mode import IngestionMode
+from ksapi.models.paginated_response_citing_document_response import PaginatedResponseCitingDocumentResponse
 from ksapi.models.paginated_response_document_response import PaginatedResponseDocumentResponse
 from ksapi.models.path_order import PathOrder
 from ksapi.models.recent_document_response import RecentDocumentResponse
@@ -450,7 +451,7 @@ class DocumentsApi:
     ) -> IngestDocumentResponse:
         """Complete Document Upload Handler
 
-        Assemble the uploaded parts, create the document, and start ingestion.
+        Assemble the uploaded parts, create the document, and start ingestion.  A stored-only file returns ``workflow_id=null`` and no ``Location`` header. A folder approved since the upload opened returns 409 ``sealed`` before the parts are assembled, so the upload can still be completed after an unapproval, or aborted.
 
         :param complete_upload_request: (required)
         :type complete_upload_request: CompleteUploadRequest
@@ -519,7 +520,7 @@ class DocumentsApi:
     ) -> ApiResponse[IngestDocumentResponse]:
         """Complete Document Upload Handler
 
-        Assemble the uploaded parts, create the document, and start ingestion.
+        Assemble the uploaded parts, create the document, and start ingestion.  A stored-only file returns ``workflow_id=null`` and no ``Location`` header. A folder approved since the upload opened returns 409 ``sealed`` before the parts are assembled, so the upload can still be completed after an unapproval, or aborted.
 
         :param complete_upload_request: (required)
         :type complete_upload_request: CompleteUploadRequest
@@ -588,7 +589,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Complete Document Upload Handler
 
-        Assemble the uploaded parts, create the document, and start ingestion.
+        Assemble the uploaded parts, create the document, and start ingestion.  A stored-only file returns ``workflow_id=null`` and no ``Location`` header. A folder approved since the upload opened returns 409 ``sealed`` before the parts are assembled, so the upload can still be completed after an unapproval, or aborted.
 
         :param complete_upload_request: (required)
         :type complete_upload_request: CompleteUploadRequest
@@ -833,7 +834,7 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Create Document Handler
 
-        Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created.
+        Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created. Into an approved folder, or below one, returns 409 ``sealed``; in a workflow run waiting for approval, the document waits for approval too.
 
         :param create_document_request: (required)
         :type create_document_request: CreateDocumentRequest
@@ -902,7 +903,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Create Document Handler
 
-        Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created.
+        Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created. Into an approved folder, or below one, returns 409 ``sealed``; in a workflow run waiting for approval, the document waits for approval too.
 
         :param create_document_request: (required)
         :type create_document_request: CreateDocumentRequest
@@ -971,7 +972,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Create Document Handler
 
-        Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created.
+        Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created. Into an approved folder, or below one, returns 409 ``sealed``; in a workflow run waiting for approval, the document waits for approval too.
 
         :param create_document_request: (required)
         :type create_document_request: CreateDocumentRequest
@@ -1216,7 +1217,7 @@ class DocumentsApi:
     ) -> CreateUploadResponse:
         """Create Document Upload Handler
 
-        Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque ``upload_token``. Stream the file as parts to ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed.
+        Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque ``upload_token``. Stream the file as parts to ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed. Into an approved folder, or below one, returns 409 ``sealed`` here, before any part is sent, and again at ``complete`` if it was approved meanwhile. A retry whose ``idempotency_key`` matches a document that landed before the approval is let through, and ``complete`` replays that document.
 
         :param create_upload_request: (required)
         :type create_upload_request: CreateUploadRequest
@@ -1285,7 +1286,7 @@ class DocumentsApi:
     ) -> ApiResponse[CreateUploadResponse]:
         """Create Document Upload Handler
 
-        Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque ``upload_token``. Stream the file as parts to ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed.
+        Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque ``upload_token``. Stream the file as parts to ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed. Into an approved folder, or below one, returns 409 ``sealed`` here, before any part is sent, and again at ``complete`` if it was approved meanwhile. A retry whose ``idempotency_key`` matches a document that landed before the approval is let through, and ``complete`` replays that document.
 
         :param create_upload_request: (required)
         :type create_upload_request: CreateUploadRequest
@@ -1354,7 +1355,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Create Document Upload Handler
 
-        Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque ``upload_token``. Stream the file as parts to ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed.
+        Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque ``upload_token``. Stream the file as parts to ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed. Into an approved folder, or below one, returns 409 ``sealed`` here, before any part is sent, and again at ``complete`` if it was approved meanwhile. A retry whose ``idempotency_key`` matches a document that landed before the approval is let through, and ``complete`` replays that document.
 
         :param create_upload_request: (required)
         :type create_upload_request: CreateUploadRequest
@@ -1599,7 +1600,7 @@ class DocumentsApi:
     ) -> None:
         """Delete Document Handler
 
-        Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").
+        Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  A published copy is approved, and a run output whose published copy is live is sealed by it, so both answer 409 ``sealed`` here: unpublish the output, or unapprove it or the copy, first. Trashing a folder above a copy unlinks it from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.
 
         :param document_id: (required)
         :type document_id: UUID
@@ -1668,7 +1669,7 @@ class DocumentsApi:
     ) -> ApiResponse[None]:
         """Delete Document Handler
 
-        Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").
+        Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  A published copy is approved, and a run output whose published copy is live is sealed by it, so both answer 409 ``sealed`` here: unpublish the output, or unapprove it or the copy, first. Trashing a folder above a copy unlinks it from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.
 
         :param document_id: (required)
         :type document_id: UUID
@@ -1737,7 +1738,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Delete Document Handler
 
-        Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").
+        Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409 Conflict (\"A document checkout is required to edit this document.\").  A published copy is approved, and a run output whose published copy is live is sealed by it, so both answer 409 ``sealed`` here: unpublish the output, or unapprove it or the copy, first. Trashing a folder above a copy unlinks it from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.
 
         :param document_id: (required)
         :type document_id: UUID
@@ -3133,7 +3134,7 @@ class DocumentsApi:
     ) -> IngestDocumentResponse:
         """Ingest Document Handler
 
-        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
+        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``. Into an approved folder, or below one, returns 409 ``sealed`` before anything is stored; ``sealed_by`` names it.
 
         :param file: (required)
         :type file: bytes
@@ -3246,7 +3247,7 @@ class DocumentsApi:
     ) -> ApiResponse[IngestDocumentResponse]:
         """Ingest Document Handler
 
-        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
+        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``. Into an approved folder, or below one, returns 409 ``sealed`` before anything is stored; ``sealed_by`` names it.
 
         :param file: (required)
         :type file: bytes
@@ -3359,7 +3360,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Ingest Document Handler
 
-        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
+        Store a file as a new document and version.  A stored-only file returns 201 with ``workflow_id=null`` when it is ready for download. For asynchronous uploads, poll the ingestion status URL in ``Location``. Into an approved folder, or below one, returns 409 ``sealed`` before anything is stored; ``sealed_by`` names it.
 
         :param file: (required)
         :type file: bytes
@@ -4292,7 +4293,7 @@ class DocumentsApi:
     ) -> IngestZipResponse:
         """Ingest Zip Handler
 
-        Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (``report.zip`` -> ``report/``), with the ZIP's directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out ``workflow_id`` (poll ``GET /v1/system-jobs/zip-ingestions/{workflow_id}`` for per-member outcomes). ``skipped`` carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and ``workflow_id`` is null.  Whole-archive failures (not a ZIP, zip-bomb, >500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there.
+        Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (``report.zip`` -> ``report/``), with the ZIP's directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out ``workflow_id`` (poll ``GET /v1/system-jobs/zip-ingestions/{workflow_id}`` for per-member outcomes). ``skipped`` carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and ``workflow_id`` is null.  Whole-archive failures (not a ZIP, zip-bomb, >500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there. Into an approved folder, or below one, returns 409 ``sealed`` before any folder is created.
 
         :param file: (required)
         :type file: bytes
@@ -4377,7 +4378,7 @@ class DocumentsApi:
     ) -> ApiResponse[IngestZipResponse]:
         """Ingest Zip Handler
 
-        Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (``report.zip`` -> ``report/``), with the ZIP's directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out ``workflow_id`` (poll ``GET /v1/system-jobs/zip-ingestions/{workflow_id}`` for per-member outcomes). ``skipped`` carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and ``workflow_id`` is null.  Whole-archive failures (not a ZIP, zip-bomb, >500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there.
+        Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (``report.zip`` -> ``report/``), with the ZIP's directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out ``workflow_id`` (poll ``GET /v1/system-jobs/zip-ingestions/{workflow_id}`` for per-member outcomes). ``skipped`` carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and ``workflow_id`` is null.  Whole-archive failures (not a ZIP, zip-bomb, >500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there. Into an approved folder, or below one, returns 409 ``sealed`` before any folder is created.
 
         :param file: (required)
         :type file: bytes
@@ -4462,7 +4463,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Ingest Zip Handler
 
-        Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (``report.zip`` -> ``report/``), with the ZIP's directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out ``workflow_id`` (poll ``GET /v1/system-jobs/zip-ingestions/{workflow_id}`` for per-member outcomes). ``skipped`` carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and ``workflow_id`` is null.  Whole-archive failures (not a ZIP, zip-bomb, >500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there.
+        Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (``report.zip`` -> ``report/``), with the ZIP's directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out ``workflow_id`` (poll ``GET /v1/system-jobs/zip-ingestions/{workflow_id}`` for per-member outcomes). ``skipped`` carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and ``workflow_id`` is null.  Whole-archive failures (not a ZIP, zip-bomb, >500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there. Into an approved folder, or below one, returns 409 ``sealed`` before any folder is created.
 
         :param file: (required)
         :type file: bytes
@@ -4722,6 +4723,422 @@ class DocumentsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v1/documents/ingest-zip',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def list_citing_documents(
+        self,
+        document_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PaginatedResponseCitingDocumentResponse:
+        """List Citing Documents Handler
+
+        List the documents whose citations name this one, newest citation first.  Answers \"what was written from this document?\". Every version of a citing document counts; ``current_version_cites`` says whether its active version still does, since a re-upload outside the agent records no citations. Like search, it lists only documents in ``/shared`` and the caller's own folder that they may read, for every role. Documents outside that, trashed documents, the document itself and documents inside a workflow run are left out of both ``items`` and ``total``. Only agent-written documents record citations.
+
+        :param document_id: (required)
+        :type document_id: UUID
+        :param limit: Number of items per page
+        :type limit: int
+        :param offset: Number of items to skip
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_citing_documents_serialize(
+            document_id=document_id,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResponseCitingDocumentResponse",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def list_citing_documents_with_http_info(
+        self,
+        document_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PaginatedResponseCitingDocumentResponse]:
+        """List Citing Documents Handler
+
+        List the documents whose citations name this one, newest citation first.  Answers \"what was written from this document?\". Every version of a citing document counts; ``current_version_cites`` says whether its active version still does, since a re-upload outside the agent records no citations. Like search, it lists only documents in ``/shared`` and the caller's own folder that they may read, for every role. Documents outside that, trashed documents, the document itself and documents inside a workflow run are left out of both ``items`` and ``total``. Only agent-written documents record citations.
+
+        :param document_id: (required)
+        :type document_id: UUID
+        :param limit: Number of items per page
+        :type limit: int
+        :param offset: Number of items to skip
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_citing_documents_serialize(
+            document_id=document_id,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResponseCitingDocumentResponse",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def list_citing_documents_without_preload_content(
+        self,
+        document_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Citing Documents Handler
+
+        List the documents whose citations name this one, newest citation first.  Answers \"what was written from this document?\". Every version of a citing document counts; ``current_version_cites`` says whether its active version still does, since a re-upload outside the agent records no citations. Like search, it lists only documents in ``/shared`` and the caller's own folder that they may read, for every role. Documents outside that, trashed documents, the document itself and documents inside a workflow run are left out of both ``items`` and ``total``. Only agent-written documents record citations.
+
+        :param document_id: (required)
+        :type document_id: UUID
+        :param limit: Number of items per page
+        :type limit: int
+        :param offset: Number of items to skip
+        :type offset: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_citing_documents_serialize(
+            document_id=document_id,
+            limit=limit,
+            offset=offset,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PaginatedResponseCitingDocumentResponse",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def list_citing_documents_sync(
+        self,
+        document_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PaginatedResponseCitingDocumentResponse:
+        """List Citing Documents Handler (synchronous)
+
+        Synchronous variant of :meth:`list_citing_documents`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_citing_documents(
+                document_id=document_id,
+                limit=limit,
+                offset=offset,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def list_citing_documents_sync_with_http_info(
+        self,
+        document_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PaginatedResponseCitingDocumentResponse]:
+        """List Citing Documents Handler (synchronous)
+
+        Synchronous variant of :meth:`list_citing_documents_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_citing_documents_with_http_info(
+                document_id=document_id,
+                limit=limit,
+                offset=offset,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def list_citing_documents_sync_without_preload_content(
+        self,
+        document_id: UUID,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List Citing Documents Handler (synchronous)
+
+        Synchronous variant of :meth:`list_citing_documents_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.list_citing_documents_without_preload_content(
+                document_id=document_id,
+                limit=limit,
+                offset=offset,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _list_citing_documents_serialize(
+        self,
+        document_id,
+        limit,
+        offset,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if document_id is not None:
+            _path_params['document_id'] = document_id
+        # process the query parameters
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/documents/{document_id}/citing_documents',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5836,7 +6253,7 @@ class DocumentsApi:
     ) -> DocumentResponse:
         """Update Document Handler
 
-        Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To change active version: provide `active_version_id` field. To toggle Qdrant exclusion: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.
+        Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To change active version: provide `active_version_id` field. To toggle Qdrant exclusion: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.  A move into an approved folder, or below one, returns 409 ``sealed``; ``sealed_by`` names the approved folder.
 
         :param document_id: (required)
         :type document_id: UUID
@@ -5909,7 +6326,7 @@ class DocumentsApi:
     ) -> ApiResponse[DocumentResponse]:
         """Update Document Handler
 
-        Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To change active version: provide `active_version_id` field. To toggle Qdrant exclusion: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.
+        Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To change active version: provide `active_version_id` field. To toggle Qdrant exclusion: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.  A move into an approved folder, or below one, returns 409 ``sealed``; ``sealed_by`` names the approved folder.
 
         :param document_id: (required)
         :type document_id: UUID
@@ -5982,7 +6399,7 @@ class DocumentsApi:
     ) -> RESTResponseType:
         """Update Document Handler
 
-        Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To change active version: provide `active_version_id` field. To toggle Qdrant exclusion: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.
+        Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To change active version: provide `active_version_id` field. To toggle Qdrant exclusion: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.  A move into an approved folder, or below one, returns 409 ``sealed``; ``sealed_by`` names the approved folder.
 
         :param document_id: (required)
         :type document_id: UUID

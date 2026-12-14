@@ -80,6 +80,8 @@ class TestWorkflowRunResponse(unittest.TestCase):
                 failure_code = 'TIMED_OUT',
                 auto_start = True,
                 auto_start_user_message = '',
+                auto_publish = True,
+                auto_publish_warning = 'DESTINATION_MISSING',
                 inputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
                     path_part_id = '', 
@@ -92,7 +94,9 @@ class TestWorkflowRunResponse(unittest.TestCase):
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 outputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -106,7 +110,9 @@ class TestWorkflowRunResponse(unittest.TestCase):
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 discussions = ksapi.models.run_folder_ref.RunFolderRef(
                     id = '', 
@@ -176,6 +182,7 @@ class TestWorkflowRunResponse(unittest.TestCase):
                     repo = null, ),
                 error = '',
                 auto_start = True,
+                auto_publish = True,
                 inputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
                     path_part_id = '', 
@@ -188,7 +195,9 @@ class TestWorkflowRunResponse(unittest.TestCase):
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 outputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -202,7 +211,9 @@ class TestWorkflowRunResponse(unittest.TestCase):
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 discussions = ksapi.models.run_folder_ref.RunFolderRef(
                     id = '', 

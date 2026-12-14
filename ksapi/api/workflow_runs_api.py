@@ -21,8 +21,10 @@ from typing import List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
 from ksapi.models.clone_workflow_run_request import CloneWorkflowRunRequest
+from ksapi.models.output_publication import OutputPublication
 from ksapi.models.paginated_response_workflow_run_response import PaginatedResponseWorkflowRunResponse
 from ksapi.models.path_part_approval_state import PathPartApprovalState
+from ksapi.models.publish_output_request import PublishOutputRequest
 from ksapi.models.set_workflow_run_approval_request import SetWorkflowRunApprovalRequest
 from ksapi.models.sort_direction import SortDirection
 from ksapi.models.start_workflow_run_request import StartWorkflowRunRequest
@@ -73,7 +75,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Clone Workflow Run Handler
 
-        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start.
+        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's ``auto_publish`` while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -146,7 +148,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Clone Workflow Run Handler
 
-        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start.
+        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's ``auto_publish`` while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -219,7 +221,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Clone Workflow Run Handler
 
-        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start.
+        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's ``auto_publish`` while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -476,6 +478,7 @@ class WorkflowRunsApi:
     ) -> None:
         """Delete Workflow Run Handler
 
+        Move a terminal or draft workflow run, with everything in it, to trash.  Only its triggerer or an OWNER/ADMIN may (403). 409 while the run is ``IN_PROGRESS``. 409 ``sealed`` while an approved folder above it, or its approved workflow, holds the run, naming that item only to a caller who can read the run; the run's own approval does not stop it. Outputs with live published copies do not stop it: the copies stay, and a restore brings the run back. Only purging the run from the trash asks what to do with them.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -544,6 +547,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[None]:
         """Delete Workflow Run Handler
 
+        Move a terminal or draft workflow run, with everything in it, to trash.  Only its triggerer or an OWNER/ADMIN may (403). 409 while the run is ``IN_PROGRESS``. 409 ``sealed`` while an approved folder above it, or its approved workflow, holds the run, naming that item only to a caller who can read the run; the run's own approval does not stop it. Outputs with live published copies do not stop it: the copies stay, and a restore brings the run back. Only purging the run from the trash asks what to do with them.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -612,6 +616,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Delete Workflow Run Handler
 
+        Move a terminal or draft workflow run, with everything in it, to trash.  Only its triggerer or an OWNER/ADMIN may (403). 409 while the run is ``IN_PROGRESS``. 409 ``sealed`` while an approved folder above it, or its approved workflow, holds the run, naming that item only to a caller who can read the run; the run's own approval does not stop it. Outputs with live published copies do not stop it: the copies stay, and a restore brings the run back. Only purging the run from the trash asks what to do with them.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -2408,6 +2413,431 @@ class WorkflowRunsApi:
 
 
     @validate_call
+    async def publish_workflow_run_output(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        publish_output_request: PublishOutputRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> OutputPublication:
+        """Publish Workflow Run Output Handler
+
+        Publish a run output into a knowledge-base folder as an independent copy.  Copies the output's latest version, with its citations and approval, into ``folder_id`` and starts the copy's ingestion, charged as an upload. The run must be ``COMPLETED`` with the output approved, or need no approval. A ``FAILED`` (or stopped) run's outputs may be published here only when its workflow needs no approval; they are never published automatically. The copy keeps the output's name, numbered if taken (``报告 (2).docx``). It is owned by the output's reviewer while they are a tenant member, else by the tenant owner; a copy of an output that needed no approval is owned by its publisher.  The copy is approved and read-only: it takes the output's approval, or, for an output that needed no approval, its publisher's. While the copy is live the copy seals the output as an approval would: a write to it is refused with 409 ``sealed`` naming the output (\"is published; unpublish it first\"), never the copy, unless the output's or its run's own approval refuses it first (the approval's message), and publishing again is refused (409 ``already_published``). Unapproving the output, its run or the copy moves the copy to the trash and unlinks it, so the output can be edited and published again. Moving the copy to the trash any other way (its folder, or a folder above it) unlinks it too: a restore brings it back as an ordinary document. An output type no ingestion takes is refused first (400 ``bad_request``). A plan with no ingestion left refuses before anything is copied (429 ``quota_exceeded``, 403 ``feature_not_available``); the refusal is recorded on the output's ``publication`` unless the output was published before (its copy live, or taken down, moved to the trash or purged since) or its publication holds a failure other than a plan refusal, when it is only returned here. 409 ``conflict`` when concurrent writes took each of the five free names the copy tried; publish again. Requires read on the output and write on the folder, and a person: an agent is refused (403). Approve on the output is not needed; an output that needs approval must be approved first (409 ``approval_required``). ``document_id`` is the output's document id.
+
+        :param run_id: (required)
+        :type run_id: UUID
+        :param document_id: (required)
+        :type document_id: UUID
+        :param publish_output_request: (required)
+        :type publish_output_request: PublishOutputRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._publish_workflow_run_output_serialize(
+            run_id=run_id,
+            document_id=document_id,
+            publish_output_request=publish_output_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "OutputPublication",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def publish_workflow_run_output_with_http_info(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        publish_output_request: PublishOutputRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[OutputPublication]:
+        """Publish Workflow Run Output Handler
+
+        Publish a run output into a knowledge-base folder as an independent copy.  Copies the output's latest version, with its citations and approval, into ``folder_id`` and starts the copy's ingestion, charged as an upload. The run must be ``COMPLETED`` with the output approved, or need no approval. A ``FAILED`` (or stopped) run's outputs may be published here only when its workflow needs no approval; they are never published automatically. The copy keeps the output's name, numbered if taken (``报告 (2).docx``). It is owned by the output's reviewer while they are a tenant member, else by the tenant owner; a copy of an output that needed no approval is owned by its publisher.  The copy is approved and read-only: it takes the output's approval, or, for an output that needed no approval, its publisher's. While the copy is live the copy seals the output as an approval would: a write to it is refused with 409 ``sealed`` naming the output (\"is published; unpublish it first\"), never the copy, unless the output's or its run's own approval refuses it first (the approval's message), and publishing again is refused (409 ``already_published``). Unapproving the output, its run or the copy moves the copy to the trash and unlinks it, so the output can be edited and published again. Moving the copy to the trash any other way (its folder, or a folder above it) unlinks it too: a restore brings it back as an ordinary document. An output type no ingestion takes is refused first (400 ``bad_request``). A plan with no ingestion left refuses before anything is copied (429 ``quota_exceeded``, 403 ``feature_not_available``); the refusal is recorded on the output's ``publication`` unless the output was published before (its copy live, or taken down, moved to the trash or purged since) or its publication holds a failure other than a plan refusal, when it is only returned here. 409 ``conflict`` when concurrent writes took each of the five free names the copy tried; publish again. Requires read on the output and write on the folder, and a person: an agent is refused (403). Approve on the output is not needed; an output that needs approval must be approved first (409 ``approval_required``). ``document_id`` is the output's document id.
+
+        :param run_id: (required)
+        :type run_id: UUID
+        :param document_id: (required)
+        :type document_id: UUID
+        :param publish_output_request: (required)
+        :type publish_output_request: PublishOutputRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._publish_workflow_run_output_serialize(
+            run_id=run_id,
+            document_id=document_id,
+            publish_output_request=publish_output_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "OutputPublication",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def publish_workflow_run_output_without_preload_content(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        publish_output_request: PublishOutputRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Publish Workflow Run Output Handler
+
+        Publish a run output into a knowledge-base folder as an independent copy.  Copies the output's latest version, with its citations and approval, into ``folder_id`` and starts the copy's ingestion, charged as an upload. The run must be ``COMPLETED`` with the output approved, or need no approval. A ``FAILED`` (or stopped) run's outputs may be published here only when its workflow needs no approval; they are never published automatically. The copy keeps the output's name, numbered if taken (``报告 (2).docx``). It is owned by the output's reviewer while they are a tenant member, else by the tenant owner; a copy of an output that needed no approval is owned by its publisher.  The copy is approved and read-only: it takes the output's approval, or, for an output that needed no approval, its publisher's. While the copy is live the copy seals the output as an approval would: a write to it is refused with 409 ``sealed`` naming the output (\"is published; unpublish it first\"), never the copy, unless the output's or its run's own approval refuses it first (the approval's message), and publishing again is refused (409 ``already_published``). Unapproving the output, its run or the copy moves the copy to the trash and unlinks it, so the output can be edited and published again. Moving the copy to the trash any other way (its folder, or a folder above it) unlinks it too: a restore brings it back as an ordinary document. An output type no ingestion takes is refused first (400 ``bad_request``). A plan with no ingestion left refuses before anything is copied (429 ``quota_exceeded``, 403 ``feature_not_available``); the refusal is recorded on the output's ``publication`` unless the output was published before (its copy live, or taken down, moved to the trash or purged since) or its publication holds a failure other than a plan refusal, when it is only returned here. 409 ``conflict`` when concurrent writes took each of the five free names the copy tried; publish again. Requires read on the output and write on the folder, and a person: an agent is refused (403). Approve on the output is not needed; an output that needs approval must be approved first (409 ``approval_required``). ``document_id`` is the output's document id.
+
+        :param run_id: (required)
+        :type run_id: UUID
+        :param document_id: (required)
+        :type document_id: UUID
+        :param publish_output_request: (required)
+        :type publish_output_request: PublishOutputRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._publish_workflow_run_output_serialize(
+            run_id=run_id,
+            document_id=document_id,
+            publish_output_request=publish_output_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "OutputPublication",
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def publish_workflow_run_output_sync(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        publish_output_request: PublishOutputRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> OutputPublication:
+        """Publish Workflow Run Output Handler (synchronous)
+
+        Synchronous variant of :meth:`publish_workflow_run_output`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.publish_workflow_run_output(
+                run_id=run_id,
+                document_id=document_id,
+                publish_output_request=publish_output_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def publish_workflow_run_output_sync_with_http_info(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        publish_output_request: PublishOutputRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[OutputPublication]:
+        """Publish Workflow Run Output Handler (synchronous)
+
+        Synchronous variant of :meth:`publish_workflow_run_output_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.publish_workflow_run_output_with_http_info(
+                run_id=run_id,
+                document_id=document_id,
+                publish_output_request=publish_output_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def publish_workflow_run_output_sync_without_preload_content(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        publish_output_request: PublishOutputRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Publish Workflow Run Output Handler (synchronous)
+
+        Synchronous variant of :meth:`publish_workflow_run_output_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.publish_workflow_run_output_without_preload_content(
+                run_id=run_id,
+                document_id=document_id,
+                publish_output_request=publish_output_request,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _publish_workflow_run_output_serialize(
+        self,
+        run_id,
+        document_id,
+        publish_output_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if run_id is not None:
+            _path_params['run_id'] = run_id
+        if document_id is not None:
+            _path_params['document_id'] = document_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if publish_output_request is not None:
+            _body_params = publish_output_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v1/workflow-runs/{run_id}/outputs/{document_id}/publish',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def resume_workflow_run(
         self,
         run_id: UUID,
@@ -2796,7 +3226,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Retry Workflow Run Handler
 
-        Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's existing snapshot and re-dispatches with empty history. Use ``resume`` to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. Triggerer or OWNER/ADMIN only.  Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED.
+        Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's existing snapshot and re-dispatches with empty history. Use ``resume`` to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. 409 ``sealed`` if the workflow is approved or sits below an approved folder. Triggerer or OWNER/ADMIN only.  Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -2865,7 +3295,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Retry Workflow Run Handler
 
-        Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's existing snapshot and re-dispatches with empty history. Use ``resume`` to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. Triggerer or OWNER/ADMIN only.  Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED.
+        Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's existing snapshot and re-dispatches with empty history. Use ``resume`` to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. 409 ``sealed`` if the workflow is approved or sits below an approved folder. Triggerer or OWNER/ADMIN only.  Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -2934,7 +3364,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Retry Workflow Run Handler
 
-        Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's existing snapshot and re-dispatches with empty history. Use ``resume`` to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. Triggerer or OWNER/ADMIN only.  Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED.
+        Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's existing snapshot and re-dispatches with empty history. Use ``resume`` to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. 409 ``sealed`` if the workflow is approved or sits below an approved folder. Triggerer or OWNER/ADMIN only.  Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -3167,7 +3597,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Set Workflow Run Approval Handler
 
-        Approve an entire completed run in one call.  Approves every output document under ``outputs/`` then the run folder. The run must be ``COMPLETED`` and its definition must have required approval. Requires approve access to the run folder and refuses agents (assumed identities) — approval is human-in-the-loop. ``run_id`` is the WorkflowRun id.
+        Approve an entire completed run in one call, or take its approval back.  ``approved`` approves every output document under ``outputs/`` then the run folder. The run must be ``COMPLETED`` and its definition must have required approval. A run that auto-publishes then publishes its outputs, and the response shows each output's publication. ``pending`` takes an approved run's approval back, and its approved outputs', moving each live published copy to the trash; it is for OWNER/ADMIN and the run's reviewer. A USER caller needs approve access to the run folder (OWNER/ADMIN bypass path permissions). Agents (assumed identities) are refused — approval is human-in-the-loop. ``run_id`` is the WorkflowRun id.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -3240,7 +3670,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Set Workflow Run Approval Handler
 
-        Approve an entire completed run in one call.  Approves every output document under ``outputs/`` then the run folder. The run must be ``COMPLETED`` and its definition must have required approval. Requires approve access to the run folder and refuses agents (assumed identities) — approval is human-in-the-loop. ``run_id`` is the WorkflowRun id.
+        Approve an entire completed run in one call, or take its approval back.  ``approved`` approves every output document under ``outputs/`` then the run folder. The run must be ``COMPLETED`` and its definition must have required approval. A run that auto-publishes then publishes its outputs, and the response shows each output's publication. ``pending`` takes an approved run's approval back, and its approved outputs', moving each live published copy to the trash; it is for OWNER/ADMIN and the run's reviewer. A USER caller needs approve access to the run folder (OWNER/ADMIN bypass path permissions). Agents (assumed identities) are refused — approval is human-in-the-loop. ``run_id`` is the WorkflowRun id.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -3313,7 +3743,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Set Workflow Run Approval Handler
 
-        Approve an entire completed run in one call.  Approves every output document under ``outputs/`` then the run folder. The run must be ``COMPLETED`` and its definition must have required approval. Requires approve access to the run folder and refuses agents (assumed identities) — approval is human-in-the-loop. ``run_id`` is the WorkflowRun id.
+        Approve an entire completed run in one call, or take its approval back.  ``approved`` approves every output document under ``outputs/`` then the run folder. The run must be ``COMPLETED`` and its definition must have required approval. A run that auto-publishes then publishes its outputs, and the response shows each output's publication. ``pending`` takes an approved run's approval back, and its approved outputs', moving each live published copy to the trash; it is for OWNER/ADMIN and the run's reviewer. A USER caller needs approve access to the run folder (OWNER/ADMIN bypass path permissions). Agents (assumed identities) are refused — approval is human-in-the-loop. ``run_id`` is the WorkflowRun id.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -3571,7 +4001,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Start Workflow Run Handler
 
-        Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; ``user_message`` (when sent) is pinned into the snapshot and shown in the run thread (see ``StartWorkflowRunRequest``).  The run executes in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED. There is no completion webhook.
+        Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. A run of a workflow that is approved, or sits below an approved folder → 409 ``sealed``, before anything is charged. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; ``user_message`` (when sent) is pinned into the snapshot and shown in the run thread (see ``StartWorkflowRunRequest``).  The run executes in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED. There is no completion webhook.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -3644,7 +4074,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Start Workflow Run Handler
 
-        Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; ``user_message`` (when sent) is pinned into the snapshot and shown in the run thread (see ``StartWorkflowRunRequest``).  The run executes in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED. There is no completion webhook.
+        Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. A run of a workflow that is approved, or sits below an approved folder → 409 ``sealed``, before anything is charged. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; ``user_message`` (when sent) is pinned into the snapshot and shown in the run thread (see ``StartWorkflowRunRequest``).  The run executes in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED. There is no completion webhook.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -3717,7 +4147,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Start Workflow Run Handler
 
-        Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; ``user_message`` (when sent) is pinned into the snapshot and shown in the run thread (see ``StartWorkflowRunRequest``).  The run executes in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED. There is no completion webhook.
+        Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. A run of a workflow that is approved, or sits below an approved folder → 409 ``sealed``, before anything is charged. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; ``user_message`` (when sent) is pinned into the snapshot and shown in the run thread (see ``StartWorkflowRunRequest``).  The run executes in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given in the ``Location`` header) until ``execution_state`` is COMPLETED or FAILED. There is no completion webhook.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4326,6 +4756,397 @@ class WorkflowRunsApi:
 
 
     @validate_call
+    async def unpublish_workflow_run_output(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Unpublish Workflow Run Output Handler
+
+        Unpublish a run output: it goes back to approved, or to unpublished.  An output that needs no approval goes back to unpublished. Moves the output's live published copy to the trash and unlinks it, as unapproving the copy does, but leaves the output's approval in place, so it can be published again (charged again). Unapproving the output, its run or the copy unpublishes too. Needs a person (agents get 403) who can read the output and is OWNER/ADMIN, has approve on the output, or is the copy's reviewer (the output's approver, or the publisher of an output that needed no approval) or its publisher, who need no approve grant. 404 when the document is not an output of the run; 403 before 409 ``conflict`` when the output has no copy (never published, or its copy was taken down or moved to the trash); 409 ``sealed`` when an approved folder holds the copy. ``document_id`` is the output's document id.
+
+        :param run_id: (required)
+        :type run_id: UUID
+        :param document_id: (required)
+        :type document_id: UUID
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._unpublish_workflow_run_output_serialize(
+            run_id=run_id,
+            document_id=document_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def unpublish_workflow_run_output_with_http_info(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Unpublish Workflow Run Output Handler
+
+        Unpublish a run output: it goes back to approved, or to unpublished.  An output that needs no approval goes back to unpublished. Moves the output's live published copy to the trash and unlinks it, as unapproving the copy does, but leaves the output's approval in place, so it can be published again (charged again). Unapproving the output, its run or the copy unpublishes too. Needs a person (agents get 403) who can read the output and is OWNER/ADMIN, has approve on the output, or is the copy's reviewer (the output's approver, or the publisher of an output that needed no approval) or its publisher, who need no approve grant. 404 when the document is not an output of the run; 403 before 409 ``conflict`` when the output has no copy (never published, or its copy was taken down or moved to the trash); 409 ``sealed`` when an approved folder holds the copy. ``document_id`` is the output's document id.
+
+        :param run_id: (required)
+        :type run_id: UUID
+        :param document_id: (required)
+        :type document_id: UUID
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._unpublish_workflow_run_output_serialize(
+            run_id=run_id,
+            document_id=document_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def unpublish_workflow_run_output_without_preload_content(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Unpublish Workflow Run Output Handler
+
+        Unpublish a run output: it goes back to approved, or to unpublished.  An output that needs no approval goes back to unpublished. Moves the output's live published copy to the trash and unlinks it, as unapproving the copy does, but leaves the output's approval in place, so it can be published again (charged again). Unapproving the output, its run or the copy unpublishes too. Needs a person (agents get 403) who can read the output and is OWNER/ADMIN, has approve on the output, or is the copy's reviewer (the output's approver, or the publisher of an output that needed no approval) or its publisher, who need no approve grant. 404 when the document is not an output of the run; 403 before 409 ``conflict`` when the output has no copy (never published, or its copy was taken down or moved to the trash); 409 ``sealed`` when an approved folder holds the copy. ``document_id`` is the output's document id.
+
+        :param run_id: (required)
+        :type run_id: UUID
+        :param document_id: (required)
+        :type document_id: UUID
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._unpublish_workflow_run_output_serialize(
+            run_id=run_id,
+            document_id=document_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '204': None,
+            '422': "HTTPValidationError",
+            'default': "ErrorResponse",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    @validate_call
+    def unpublish_workflow_run_output_sync(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> None:
+        """Unpublish Workflow Run Output Handler (synchronous)
+
+        Synchronous variant of :meth:`unpublish_workflow_run_output`. It calls the asynchronous
+        method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.unpublish_workflow_run_output(
+                run_id=run_id,
+                document_id=document_id,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def unpublish_workflow_run_output_sync_with_http_info(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[None]:
+        """Unpublish Workflow Run Output Handler (synchronous)
+
+        Synchronous variant of :meth:`unpublish_workflow_run_output_with_http_info`. It calls the
+        asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.unpublish_workflow_run_output_with_http_info(
+                run_id=run_id,
+                document_id=document_id,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    @validate_call
+    def unpublish_workflow_run_output_sync_without_preload_content(
+        self,
+        run_id: UUID,
+        document_id: UUID,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Unpublish Workflow Run Output Handler (synchronous)
+
+        Synchronous variant of :meth:`unpublish_workflow_run_output_without_preload_content`. It calls
+        the asynchronous method and blocks until it completes.
+        """ # noqa: E501
+        return run_sync(
+            self.unpublish_workflow_run_output_without_preload_content(
+                run_id=run_id,
+                document_id=document_id,
+                _request_timeout=_request_timeout,
+                _request_auth=_request_auth,
+                _content_type=_content_type,
+                _headers=_headers,
+                _host_index=_host_index,
+            )
+        )
+
+
+    def _unpublish_workflow_run_output_serialize(
+        self,
+        run_id,
+        document_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if run_id is not None:
+            _path_params['run_id'] = run_id
+        if document_id is not None:
+            _path_params['document_id'] = document_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'cookieAuth', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/v1/workflow-runs/{run_id}/outputs/{document_id}/publish',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def update_workflow_run(
         self,
         run_id: UUID,
@@ -4345,7 +5166,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Update Workflow Run Handler
 
-        Edit a NOT_STARTED run's KB scope, name, and / or auto_start.  Both body fields are optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
+        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4418,7 +5239,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Update Workflow Run Handler
 
-        Edit a NOT_STARTED run's KB scope, name, and / or auto_start.  Both body fields are optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
+        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4491,7 +5312,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Update Workflow Run Handler
 
-        Edit a NOT_STARTED run's KB scope, name, and / or auto_start.  Both body fields are optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
+        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4749,7 +5570,7 @@ class WorkflowRunsApi:
     ) -> WorkflowCallbackResponse:
         """Workflow Run Callback Handler
 
-        Terminal-state write seam for the in-process agent runner.  The gating Temporal activities ``mark_run_completed_activity`` and ``mark_run_failed_activity`` authenticate as the triggering user (via ``assume_user``) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns ``already_terminal`` and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run's triggering user (``run.user_id``) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.
+        Terminal-state write seam for the in-process agent runner.  The gating Temporal activities ``mark_run_completed_activity`` and ``mark_run_failed_activity`` authenticate as the triggering user (via ``assume_user``) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns ``already_terminal`` and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run's triggering user (``run.user_id``) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.  A completed run that auto-publishes then publishes its outputs; a repeated callback repeats that, which publishes only what is still unpublished.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4822,7 +5643,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowCallbackResponse]:
         """Workflow Run Callback Handler
 
-        Terminal-state write seam for the in-process agent runner.  The gating Temporal activities ``mark_run_completed_activity`` and ``mark_run_failed_activity`` authenticate as the triggering user (via ``assume_user``) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns ``already_terminal`` and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run's triggering user (``run.user_id``) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.
+        Terminal-state write seam for the in-process agent runner.  The gating Temporal activities ``mark_run_completed_activity`` and ``mark_run_failed_activity`` authenticate as the triggering user (via ``assume_user``) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns ``already_terminal`` and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run's triggering user (``run.user_id``) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.  A completed run that auto-publishes then publishes its outputs; a repeated callback repeats that, which publishes only what is still unpublished.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4895,7 +5716,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Workflow Run Callback Handler
 
-        Terminal-state write seam for the in-process agent runner.  The gating Temporal activities ``mark_run_completed_activity`` and ``mark_run_failed_activity`` authenticate as the triggering user (via ``assume_user``) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns ``already_terminal`` and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run's triggering user (``run.user_id``) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.
+        Terminal-state write seam for the in-process agent runner.  The gating Temporal activities ``mark_run_completed_activity`` and ``mark_run_failed_activity`` authenticate as the triggering user (via ``assume_user``) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns ``already_terminal`` and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run's triggering user (``run.user_id``) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.  A completed run that auto-publishes then publishes its outputs; a repeated callback repeats that, which publishes only what is still unpublished.
 
         :param run_id: (required)
         :type run_id: UUID

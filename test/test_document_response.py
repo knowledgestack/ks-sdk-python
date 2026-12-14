@@ -135,7 +135,29 @@ class TestDocumentResponse(unittest.TestCase):
                         user_id = '', 
                         first_name = '', 
                         last_name = '', ), 
-                    acquired_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                    acquired_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
+                published_from = ksapi.models.publication_link.PublicationLink(
+                    published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    document_id = '', 
+                    materialized_path = '', 
+                    workflow_run_id = '', 
+                    workflow_run_name = '', 
+                    workflow_definition_id = '', 
+                    workflow_definition_name = '', 
+                    copy_edited = True, ),
+                published_to = ksapi.models.publication_link.PublicationLink(
+                    published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    document_id = '', 
+                    materialized_path = '', 
+                    workflow_run_id = '', 
+                    workflow_run_name = '', 
+                    workflow_definition_id = '', 
+                    workflow_definition_name = '', 
+                    copy_edited = True, ),
+                approval = ksapi.models.document_approval.DocumentApproval(
+                    status = 'pending', 
+                    reviewer = null, 
+                    reviewed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
             )
         else:
             return DocumentResponse(

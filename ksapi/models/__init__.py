@@ -74,7 +74,10 @@ from ksapi.models.chunk_response import ChunkResponse
 from ksapi.models.chunk_search_request import ChunkSearchRequest
 from ksapi.models.chunk_type import ChunkType
 from ksapi.models.citation import Citation
+from ksapi.models.citation_source_state import CitationSourceState
 from ksapi.models.cited_chunk import CitedChunk
+from ksapi.models.cited_document_response import CitedDocumentResponse
+from ksapi.models.citing_document_response import CitingDocumentResponse
 from ksapi.models.clear_version_contents_response import ClearVersionContentsResponse
 from ksapi.models.clone_workflow_run_request import CloneWorkflowRunRequest
 from ksapi.models.column_config import ColumnConfig
@@ -138,6 +141,7 @@ from ksapi.models.directory_sync_response import DirectorySyncResponse
 from ksapi.models.display_name_format import DisplayNameFormat
 from ksapi.models.dissolve_section_response import DissolveSectionResponse
 from ksapi.models.doc_edit_part import DocEditPart
+from ksapi.models.document_approval import DocumentApproval
 from ksapi.models.document_block_change import DocumentBlockChange
 from ksapi.models.document_checkout_response import DocumentCheckoutResponse
 from ksapi.models.document_diff import DocumentDiff
@@ -271,8 +275,12 @@ from ksapi.models.non_filesystem_reference_type import NonFilesystemReferenceTyp
 from ksapi.models.onboarding_state import OnboardingState
 from ksapi.models.onboarding_state_update import OnboardingStateUpdate
 from ksapi.models.onboarding_step import OnboardingStep
+from ksapi.models.output_publication import OutputPublication
+from ksapi.models.output_status import OutputStatus
 from ksapi.models.paginated_response_annotated_union_folder_response_document_response_workflow_definition_response_workflow_run_response_dat import PaginatedResponseAnnotatedUnionFolderResponseDocumentResponseWorkflowDefinitionResponseWorkflowRunResponseDat
 from ksapi.models.paginated_response_annotated_union_section_content_item_chunk_content_item_discriminator import PaginatedResponseAnnotatedUnionSectionContentItemChunkContentItemDiscriminator
+from ksapi.models.paginated_response_cited_document_response import PaginatedResponseCitedDocumentResponse
+from ksapi.models.paginated_response_citing_document_response import PaginatedResponseCitingDocumentResponse
 from ksapi.models.paginated_response_document_response import PaginatedResponseDocumentResponse
 from ksapi.models.paginated_response_document_version_response import PaginatedResponseDocumentVersionResponse
 from ksapi.models.paginated_response_email_message_response import PaginatedResponseEmailMessageResponse
@@ -332,6 +340,12 @@ from ksapi.models.plan_response import PlanResponse
 from ksapi.models.polygon import Polygon
 from ksapi.models.polygon_reference import PolygonReference
 from ksapi.models.propose_memory_chunk_request import ProposeMemoryChunkRequest
+from ksapi.models.publication_link import PublicationLink
+from ksapi.models.publish_failure_code import PublishFailureCode
+from ksapi.models.publish_output_request import PublishOutputRequest
+from ksapi.models.published_copies import PublishedCopies
+from ksapi.models.published_copies_choice import PublishedCopiesChoice
+from ksapi.models.published_copy import PublishedCopy
 from ksapi.models.rate_limit import RateLimit
 from ksapi.models.rate_limit_usage import RateLimitUsage
 from ksapi.models.reasoning_part import ReasoningPart
@@ -366,6 +380,7 @@ from ksapi.models.save_turn_responses_request import SaveTurnResponsesRequest
 from ksapi.models.schedule_cadence import ScheduleCadence
 from ksapi.models.scheduled_change import ScheduledChange
 from ksapi.models.scored_chunk_response import ScoredChunkResponse
+from ksapi.models.sealed_by import SealedBy
 from ksapi.models.search_items_response import SearchItemsResponse
 from ksapi.models.search_skills_request import SearchSkillsRequest
 from ksapi.models.search_skills_response import SearchSkillsResponse

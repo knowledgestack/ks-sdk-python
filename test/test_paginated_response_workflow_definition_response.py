@@ -56,6 +56,8 @@ class TestPaginatedResponseWorkflowDefinitionResponse(unittest.TestCase):
                         common_file_path_part_ids = [
                             ''
                             ], 
+                        default_publish_path_part_id = '', 
+                        auto_publish = True, 
                         created_from_id = '', 
                         copy_count = 56, 
                         last_run = null, 
@@ -97,6 +99,8 @@ class TestPaginatedResponseWorkflowDefinitionResponse(unittest.TestCase):
                         common_file_path_part_ids = [
                             ''
                             ], 
+                        default_publish_path_part_id = '', 
+                        auto_publish = True, 
                         created_from_id = '', 
                         copy_count = 56, 
                         last_run = null, 

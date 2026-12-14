@@ -31,6 +31,7 @@ class RunFailureCode(str, Enum):
     USAGE_LIMIT = 'USAGE_LIMIT'
     INPUT_UNREADABLE = 'INPUT_UNREADABLE'
     STOPPED = 'STOPPED'
+    SEALED = 'SEALED'
     INTERNAL = 'INTERNAL'
 
     @classmethod

@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from ksapi.models.published_copies_choice import PublishedCopiesChoice
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,8 @@ class BulkTrashRequest(BaseModel):
     Restore or permanently delete the selected trashed objects by PDO id.
     """ # noqa: E501
     object_ids: Optional[List[UUID]] = None
-    __properties: ClassVar[List[str]] = ["object_ids"]
+    published_copies: Optional[PublishedCopiesChoice] = None
+    __properties: ClassVar[List[str]] = ["object_ids", "published_copies"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +84,8 @@ class BulkTrashRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "object_ids": obj.get("object_ids")
+            "object_ids": obj.get("object_ids"),
+            "published_copies": obj.get("published_copies")
         })
         return _obj
 

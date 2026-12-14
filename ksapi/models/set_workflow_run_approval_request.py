@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class SetWorkflowRunApprovalRequest(BaseModel):
     """
-    Body for ``POST /v1/workflow-runs/{run_id}/approval``.  Approves an entire completed run in one call — every output document under ``outputs/`` plus the run folder itself. ``reason`` is an optional reviewer note persisted on each approval audit row.
+    Body for ``POST /v1/workflow-runs/{run_id}/approval``.  ``approved`` approves an entire completed run in one call — every output document under ``outputs/`` plus the run folder itself. ``pending`` takes an approved run's approval back, with its approved outputs', and moves each live published copy to the trash and unlinks it. ``reason`` is an optional reviewer note persisted on each approval audit row or unapproval event.
     """ # noqa: E501
     state: StrictStr
     reason: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Optional reviewer note attached to the decision.")
@@ -35,8 +35,8 @@ class SetWorkflowRunApprovalRequest(BaseModel):
     @field_validator('state')
     def state_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['approved']):
-            raise ValueError("must be one of enum values ('approved')")
+        if value not in set(['approved', 'pending']):
+            raise ValueError("must be one of enum values ('approved', 'pending')")
         return value
 
     model_config = ConfigDict(

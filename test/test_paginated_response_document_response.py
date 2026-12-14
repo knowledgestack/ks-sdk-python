@@ -122,7 +122,10 @@ class TestPaginatedResponseDocumentResponse(unittest.TestCase):
                             ], 
                         pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         permissions = null, 
-                        checkout = null, )
+                        checkout = null, 
+                        published_from = null, 
+                        published_to = null, 
+                        approval = null, )
                     ],
                 total = 0.0,
                 limit = 1.0,
@@ -217,7 +220,10 @@ class TestPaginatedResponseDocumentResponse(unittest.TestCase):
                             ], 
                         pinned_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         permissions = null, 
-                        checkout = null, )
+                        checkout = null, 
+                        published_from = null, 
+                        published_to = null, 
+                        approval = null, )
                     ],
                 total = 0.0,
                 limit = 1.0,

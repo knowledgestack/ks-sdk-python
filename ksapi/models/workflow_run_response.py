@@ -24,6 +24,7 @@ from uuid import UUID
 from ksapi.models.excluded_common_file import ExcludedCommonFile
 from ksapi.models.item_permissions import ItemPermissions
 from ksapi.models.path_part_approval_state import PathPartApprovalState
+from ksapi.models.publish_failure_code import PublishFailureCode
 from ksapi.models.run_failure_code import RunFailureCode
 from ksapi.models.run_folder import RunFolder
 from ksapi.models.run_folder_ref import RunFolderRef
@@ -56,6 +57,8 @@ class WorkflowRunResponse(BaseModel):
     failure_code: Optional[RunFailureCode] = None
     auto_start: StrictBool = Field(description="Whether the run dispatches itself once its ``inputs/`` uploads finish ingesting, with no separate Start call.")
     auto_start_user_message: Optional[StrictStr] = Field(default=None, description="The note applied when this run auto-starts (set via create / PATCH ``user_message``); null when none was supplied.")
+    auto_publish: StrictBool = Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own.")
+    auto_publish_warning: Optional[PublishFailureCode] = None
     inputs: RunFolder
     outputs: RunFolder
     discussions: RunFolderRef
@@ -66,7 +69,7 @@ class WorkflowRunResponse(BaseModel):
     updated_at: datetime
     pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: Optional[ItemPermissions] = Field(default=None, description="Caller's effective rights; null on mutation responses.")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "workflow_definition_id", "triggered_by", "execution_state", "approval_state", "started_at", "completed_at", "run_snapshot", "error", "failure_code", "auto_start", "auto_start_user_message", "inputs", "outputs", "discussions", "excluded_common_files", "run_thread_id", "owner", "created_at", "updated_at", "pinned_at", "permissions"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "workflow_definition_id", "triggered_by", "execution_state", "approval_state", "started_at", "completed_at", "run_snapshot", "error", "failure_code", "auto_start", "auto_start_user_message", "auto_publish", "auto_publish_warning", "inputs", "outputs", "discussions", "excluded_common_files", "run_thread_id", "owner", "created_at", "updated_at", "pinned_at", "permissions"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -224,6 +227,8 @@ class WorkflowRunResponse(BaseModel):
             "failure_code": obj.get("failure_code"),
             "auto_start": obj.get("auto_start"),
             "auto_start_user_message": obj.get("auto_start_user_message"),
+            "auto_publish": obj.get("auto_publish"),
+            "auto_publish_warning": obj.get("auto_publish_warning"),
             "inputs": RunFolder.from_dict(obj["inputs"]) if obj.get("inputs") is not None else None,
             "outputs": RunFolder.from_dict(obj["outputs"]) if obj.get("outputs") is not None else None,
             "discussions": RunFolderRef.from_dict(obj["discussions"]) if obj.get("discussions") is not None else None,

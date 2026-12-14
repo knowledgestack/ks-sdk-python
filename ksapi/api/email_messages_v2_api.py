@@ -75,6 +75,7 @@ class EmailMessagesV2Api:
     ) -> CreateEmailMessageV2Response:
         """Create Email Message V2 Handler
 
+        Store one mail under a folder or thread the caller can write to.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its mail there.
 
         :param parent_path_part_id: (required)
         :type parent_path_part_id: UUID
@@ -187,6 +188,7 @@ class EmailMessagesV2Api:
     ) -> ApiResponse[CreateEmailMessageV2Response]:
         """Create Email Message V2 Handler
 
+        Store one mail under a folder or thread the caller can write to.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its mail there.
 
         :param parent_path_part_id: (required)
         :type parent_path_part_id: UUID
@@ -299,6 +301,7 @@ class EmailMessagesV2Api:
     ) -> RESTResponseType:
         """Create Email Message V2 Handler
 
+        Store one mail under a folder or thread the caller can write to.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its mail there.
 
         :param parent_path_part_id: (required)
         :type parent_path_part_id: UUID
@@ -679,6 +682,7 @@ class EmailMessagesV2Api:
     ) -> None:
         """Delete Email Message V2 Handler
 
+        Move a mail and its attachments to trash.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param message_id: (required)
         :type message_id: UUID
@@ -747,6 +751,7 @@ class EmailMessagesV2Api:
     ) -> ApiResponse[None]:
         """Delete Email Message V2 Handler
 
+        Move a mail and its attachments to trash.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param message_id: (required)
         :type message_id: UUID
@@ -815,6 +820,7 @@ class EmailMessagesV2Api:
     ) -> RESTResponseType:
         """Delete Email Message V2 Handler
 
+        Move a mail and its attachments to trash.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param message_id: (required)
         :type message_id: UUID
@@ -1414,7 +1420,7 @@ class EmailMessagesV2Api:
     ) -> CreateEmailMessageV2Response:
         """Store one uploaded .msg/.eml as a mail
 
-        Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail.
+        Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail. Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param file: A .msg or .eml mail file (required)
         :type file: bytes
@@ -1487,7 +1493,7 @@ class EmailMessagesV2Api:
     ) -> ApiResponse[CreateEmailMessageV2Response]:
         """Store one uploaded .msg/.eml as a mail
 
-        Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail.
+        Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail. Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param file: A .msg or .eml mail file (required)
         :type file: bytes
@@ -1560,7 +1566,7 @@ class EmailMessagesV2Api:
     ) -> RESTResponseType:
         """Store one uploaded .msg/.eml as a mail
 
-        Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail.
+        Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail. Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param file: A .msg or .eml mail file (required)
         :type file: bytes

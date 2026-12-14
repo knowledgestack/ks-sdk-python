@@ -46,7 +46,9 @@ class TestRunFolder(unittest.TestCase):
                         part_type = 'FOLDER', 
                         materialized_path = '', 
                         approval_state = 'not_required', 
-                        origin = 'DEFINITION_COMMON', )
+                        origin = 'DEFINITION_COMMON', 
+                        publication = null, 
+                        status = 'PENDING_APPROVAL', )
                     ]
             )
         else:

@@ -64,7 +64,7 @@ class EmailThreadsApi:
     ) -> EmailThreadResponse:
         """Create Email Thread Handler
 
-        Ensure a conversation exists under a parent the caller can write to.  Find-or-create, not create: 201 when this call made it, 200 when it was already there. A conversation is identified by the id its provider gives every message (Graph's ``conversationId``, Gmail's ``threadId``), so the caller syncing a mailbox does not know, and cannot cheaply find out, whether the conversation a new message belongs to was stored on an earlier run. Creating unconditionally would add a fresh thread on every sync that brought one more reply.  The id is only matched against conversations under the same parent, so a conversation two connected mailboxes are both on keeps one thread per mailbox: permissions follow the connector's path, and merging the two would hang mail one side cannot read under a thread the other side can.
+        Ensure a conversation exists under a parent the caller can write to.  Find-or-create, not create: 201 when this call made it, 200 when it was already there. A conversation is identified by the id its provider gives every message (Graph's ``conversationId``, Gmail's ``threadId``), so the caller syncing a mailbox does not know, and cannot cheaply find out, whether the conversation a new message belongs to was stored on an earlier run. Creating unconditionally would add a fresh thread on every sync that brought one more reply.  The id is only matched against conversations under the same parent, so a conversation two connected mailboxes are both on keeps one thread per mailbox: permissions follow the connector's path, and merging the two would hang mail one side cannot read under a thread the other side can.  A person's new conversation under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its own there.
 
         :param create_email_thread_request: (required)
         :type create_email_thread_request: CreateEmailThreadRequest
@@ -134,7 +134,7 @@ class EmailThreadsApi:
     ) -> ApiResponse[EmailThreadResponse]:
         """Create Email Thread Handler
 
-        Ensure a conversation exists under a parent the caller can write to.  Find-or-create, not create: 201 when this call made it, 200 when it was already there. A conversation is identified by the id its provider gives every message (Graph's ``conversationId``, Gmail's ``threadId``), so the caller syncing a mailbox does not know, and cannot cheaply find out, whether the conversation a new message belongs to was stored on an earlier run. Creating unconditionally would add a fresh thread on every sync that brought one more reply.  The id is only matched against conversations under the same parent, so a conversation two connected mailboxes are both on keeps one thread per mailbox: permissions follow the connector's path, and merging the two would hang mail one side cannot read under a thread the other side can.
+        Ensure a conversation exists under a parent the caller can write to.  Find-or-create, not create: 201 when this call made it, 200 when it was already there. A conversation is identified by the id its provider gives every message (Graph's ``conversationId``, Gmail's ``threadId``), so the caller syncing a mailbox does not know, and cannot cheaply find out, whether the conversation a new message belongs to was stored on an earlier run. Creating unconditionally would add a fresh thread on every sync that brought one more reply.  The id is only matched against conversations under the same parent, so a conversation two connected mailboxes are both on keeps one thread per mailbox: permissions follow the connector's path, and merging the two would hang mail one side cannot read under a thread the other side can.  A person's new conversation under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its own there.
 
         :param create_email_thread_request: (required)
         :type create_email_thread_request: CreateEmailThreadRequest
@@ -204,7 +204,7 @@ class EmailThreadsApi:
     ) -> RESTResponseType:
         """Create Email Thread Handler
 
-        Ensure a conversation exists under a parent the caller can write to.  Find-or-create, not create: 201 when this call made it, 200 when it was already there. A conversation is identified by the id its provider gives every message (Graph's ``conversationId``, Gmail's ``threadId``), so the caller syncing a mailbox does not know, and cannot cheaply find out, whether the conversation a new message belongs to was stored on an earlier run. Creating unconditionally would add a fresh thread on every sync that brought one more reply.  The id is only matched against conversations under the same parent, so a conversation two connected mailboxes are both on keeps one thread per mailbox: permissions follow the connector's path, and merging the two would hang mail one side cannot read under a thread the other side can.
+        Ensure a conversation exists under a parent the caller can write to.  Find-or-create, not create: 201 when this call made it, 200 when it was already there. A conversation is identified by the id its provider gives every message (Graph's ``conversationId``, Gmail's ``threadId``), so the caller syncing a mailbox does not know, and cannot cheaply find out, whether the conversation a new message belongs to was stored on an earlier run. Creating unconditionally would add a fresh thread on every sync that brought one more reply.  The id is only matched against conversations under the same parent, so a conversation two connected mailboxes are both on keeps one thread per mailbox: permissions follow the connector's path, and merging the two would hang mail one side cannot read under a thread the other side can.  A person's new conversation under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its own there.
 
         :param create_email_thread_request: (required)
         :type create_email_thread_request: CreateEmailThreadRequest
@@ -450,7 +450,7 @@ class EmailThreadsApi:
     ) -> None:
         """Delete Email Thread Handler
 
-        Move a conversation and its messages to trash. Not exposed on the FE.  Returns 409 for a conversation synced from a mailbox; the path system refuses to trash a system-managed subtree anyway, and this says so first.
+        Move a conversation and its messages to trash. Not exposed on the FE.  Returns 409 for a conversation synced from a mailbox; the path system refuses to trash a system-managed subtree anyway, and this says so first. A person's conversation under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param thread_id: (required)
         :type thread_id: UUID
@@ -519,7 +519,7 @@ class EmailThreadsApi:
     ) -> ApiResponse[None]:
         """Delete Email Thread Handler
 
-        Move a conversation and its messages to trash. Not exposed on the FE.  Returns 409 for a conversation synced from a mailbox; the path system refuses to trash a system-managed subtree anyway, and this says so first.
+        Move a conversation and its messages to trash. Not exposed on the FE.  Returns 409 for a conversation synced from a mailbox; the path system refuses to trash a system-managed subtree anyway, and this says so first. A person's conversation under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param thread_id: (required)
         :type thread_id: UUID
@@ -588,7 +588,7 @@ class EmailThreadsApi:
     ) -> RESTResponseType:
         """Delete Email Thread Handler
 
-        Move a conversation and its messages to trash. Not exposed on the FE.  Returns 409 for a conversation synced from a mailbox; the path system refuses to trash a system-managed subtree anyway, and this says so first.
+        Move a conversation and its messages to trash. Not exposed on the FE.  Returns 409 for a conversation synced from a mailbox; the path system refuses to trash a system-managed subtree anyway, and this says so first. A person's conversation under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param thread_id: (required)
         :type thread_id: UUID

@@ -136,6 +136,28 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                         first_name = '', 
                         last_name = '', ), 
                     acquired_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
+                published_from = ksapi.models.publication_link.PublicationLink(
+                    published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    document_id = '', 
+                    materialized_path = '', 
+                    workflow_run_id = '', 
+                    workflow_run_name = '', 
+                    workflow_definition_id = '', 
+                    workflow_definition_name = '', 
+                    copy_edited = True, ),
+                published_to = ksapi.models.publication_link.PublicationLink(
+                    published_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    document_id = '', 
+                    materialized_path = '', 
+                    workflow_run_id = '', 
+                    workflow_run_name = '', 
+                    workflow_definition_id = '', 
+                    workflow_definition_name = '', 
+                    copy_edited = True, ),
+                approval = ksapi.models.document_approval.DocumentApproval(
+                    status = 'pending', 
+                    reviewer = null, 
+                    reviewed_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
                 description = '',
                 max_run_duration_seconds = 56,
                 instruction_path_part_id = '',
@@ -148,6 +170,8 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                 common_file_path_part_ids = [
                     ''
                     ],
+                default_publish_path_part_id = '',
+                auto_publish = True,
                 created_from_id = '',
                 copy_count = 56,
                 last_run = ksapi.models.last_run_summary.LastRunSummary(
@@ -199,6 +223,7 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                 failure_code = 'TIMED_OUT',
                 auto_start = True,
                 auto_start_user_message = '',
+                auto_publish_warning = 'DESTINATION_MISSING',
                 inputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
                     path_part_id = '', 
@@ -211,7 +236,9 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 outputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -225,7 +252,9 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 discussions = ksapi.models.run_folder_ref.RunFolderRef(
                     id = '', 
@@ -456,6 +485,7 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                 is_active = True,
                 approval_required = True,
                 is_template = True,
+                auto_publish = True,
                 created_from_id = '',
                 workflow_definition_id = '',
                 triggered_by = ksapi.models.user_info.UserInfo(
@@ -504,7 +534,9 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 outputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -518,7 +550,9 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             part_type = 'FOLDER', 
                             materialized_path = '', 
                             approval_state = 'not_required', 
-                            origin = 'DEFINITION_COMMON', )
+                            origin = 'DEFINITION_COMMON', 
+                            publication = null, 
+                            status = 'PENDING_APPROVAL', )
                         ], ),
                 discussions = ksapi.models.run_folder_ref.RunFolderRef(
                     id = '', 

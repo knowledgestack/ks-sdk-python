@@ -74,7 +74,7 @@ class FoldersApi:
     ) -> FolderResponse:
         """Create Folder Handler
 
-        Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent's children list.
+        Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent's children list. Nothing new goes into an approved folder or below it (409 ``sealed``).
 
         :param create_folder_request: (required)
         :type create_folder_request: CreateFolderRequest
@@ -143,7 +143,7 @@ class FoldersApi:
     ) -> ApiResponse[FolderResponse]:
         """Create Folder Handler
 
-        Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent's children list.
+        Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent's children list. Nothing new goes into an approved folder or below it (409 ``sealed``).
 
         :param create_folder_request: (required)
         :type create_folder_request: CreateFolderRequest
@@ -212,7 +212,7 @@ class FoldersApi:
     ) -> RESTResponseType:
         """Create Folder Handler
 
-        Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent's children list.
+        Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent's children list. Nothing new goes into an approved folder or below it (409 ``sealed``).
 
         :param create_folder_request: (required)
         :type create_folder_request: CreateFolderRequest
@@ -457,7 +457,7 @@ class FoldersApi:
     ) -> None:
         """Delete Folder Handler
 
-        Move a folder and all its contents to trash.
+        Move a folder and all its contents to trash.  A run output inside with a live published copy outside does not stop it: the copy stays, and a restore brings the output back. Only purging the folder from the trash asks what to do with such copies. A published copy inside is unlinked from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.  409 ``sealed`` while an approved folder above it seals the folder; the folder's own approval does not stop trashing it.
 
         :param folder_id: (required)
         :type folder_id: UUID
@@ -526,7 +526,7 @@ class FoldersApi:
     ) -> ApiResponse[None]:
         """Delete Folder Handler
 
-        Move a folder and all its contents to trash.
+        Move a folder and all its contents to trash.  A run output inside with a live published copy outside does not stop it: the copy stays, and a restore brings the output back. Only purging the folder from the trash asks what to do with such copies. A published copy inside is unlinked from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.  409 ``sealed`` while an approved folder above it seals the folder; the folder's own approval does not stop trashing it.
 
         :param folder_id: (required)
         :type folder_id: UUID
@@ -595,7 +595,7 @@ class FoldersApi:
     ) -> RESTResponseType:
         """Delete Folder Handler
 
-        Move a folder and all its contents to trash.
+        Move a folder and all its contents to trash.  A run output inside with a live published copy outside does not stop it: the copy stays, and a restore brings the output back. Only purging the folder from the trash asks what to do with such copies. A published copy inside is unlinked from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.  409 ``sealed`` while an approved folder above it seals the folder; the folder's own approval does not stop trashing it.
 
         :param folder_id: (required)
         :type folder_id: UUID
@@ -2991,6 +2991,7 @@ class FoldersApi:
         sort_order: Annotated[Optional[SearchSortOrder], Field(description="Sort order for results (default: RELEVANCE)")] = None,
         with_tags: Annotated[Optional[StrictBool], Field(description="Include tags in the response (default: false)")] = None,
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Scope search to descendants of this folder's path part")] = None,
+        run_path_part_id: Annotated[Optional[UUID], Field(description="The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         document_type: Annotated[Optional[List[DocumentType]], Field(description="Only documents of these types; repeat the parameter to select several (default: every type, every item kind)")] = None,
@@ -3028,6 +3029,8 @@ class FoldersApi:
         :type with_tags: bool
         :param parent_path_part_id: Scope search to descendants of this folder's path part
         :type parent_path_part_id: UUID
+        :param run_path_part_id: The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.
+        :type run_path_part_id: UUID
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -3076,6 +3079,7 @@ class FoldersApi:
             sort_order=sort_order,
             with_tags=with_tags,
             parent_path_part_id=parent_path_part_id,
+            run_path_part_id=run_path_part_id,
             limit=limit,
             offset=offset,
             document_type=document_type,
@@ -3116,6 +3120,7 @@ class FoldersApi:
         sort_order: Annotated[Optional[SearchSortOrder], Field(description="Sort order for results (default: RELEVANCE)")] = None,
         with_tags: Annotated[Optional[StrictBool], Field(description="Include tags in the response (default: false)")] = None,
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Scope search to descendants of this folder's path part")] = None,
+        run_path_part_id: Annotated[Optional[UUID], Field(description="The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         document_type: Annotated[Optional[List[DocumentType]], Field(description="Only documents of these types; repeat the parameter to select several (default: every type, every item kind)")] = None,
@@ -3153,6 +3158,8 @@ class FoldersApi:
         :type with_tags: bool
         :param parent_path_part_id: Scope search to descendants of this folder's path part
         :type parent_path_part_id: UUID
+        :param run_path_part_id: The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.
+        :type run_path_part_id: UUID
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -3201,6 +3208,7 @@ class FoldersApi:
             sort_order=sort_order,
             with_tags=with_tags,
             parent_path_part_id=parent_path_part_id,
+            run_path_part_id=run_path_part_id,
             limit=limit,
             offset=offset,
             document_type=document_type,
@@ -3241,6 +3249,7 @@ class FoldersApi:
         sort_order: Annotated[Optional[SearchSortOrder], Field(description="Sort order for results (default: RELEVANCE)")] = None,
         with_tags: Annotated[Optional[StrictBool], Field(description="Include tags in the response (default: false)")] = None,
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Scope search to descendants of this folder's path part")] = None,
+        run_path_part_id: Annotated[Optional[UUID], Field(description="The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         document_type: Annotated[Optional[List[DocumentType]], Field(description="Only documents of these types; repeat the parameter to select several (default: every type, every item kind)")] = None,
@@ -3278,6 +3287,8 @@ class FoldersApi:
         :type with_tags: bool
         :param parent_path_part_id: Scope search to descendants of this folder's path part
         :type parent_path_part_id: UUID
+        :param run_path_part_id: The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.
+        :type run_path_part_id: UUID
         :param limit: Number of items per page
         :type limit: int
         :param offset: Number of items to skip
@@ -3326,6 +3337,7 @@ class FoldersApi:
             sort_order=sort_order,
             with_tags=with_tags,
             parent_path_part_id=parent_path_part_id,
+            run_path_part_id=run_path_part_id,
             limit=limit,
             offset=offset,
             document_type=document_type,
@@ -3362,6 +3374,7 @@ class FoldersApi:
         sort_order: Annotated[Optional[SearchSortOrder], Field(description="Sort order for results (default: RELEVANCE)")] = None,
         with_tags: Annotated[Optional[StrictBool], Field(description="Include tags in the response (default: false)")] = None,
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Scope search to descendants of this folder's path part")] = None,
+        run_path_part_id: Annotated[Optional[UUID], Field(description="The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         document_type: Annotated[Optional[List[DocumentType]], Field(description="Only documents of these types; repeat the parameter to select several (default: every type, every item kind)")] = None,
@@ -3397,6 +3410,7 @@ class FoldersApi:
                 sort_order=sort_order,
                 with_tags=with_tags,
                 parent_path_part_id=parent_path_part_id,
+                run_path_part_id=run_path_part_id,
                 limit=limit,
                 offset=offset,
                 document_type=document_type,
@@ -3424,6 +3438,7 @@ class FoldersApi:
         sort_order: Annotated[Optional[SearchSortOrder], Field(description="Sort order for results (default: RELEVANCE)")] = None,
         with_tags: Annotated[Optional[StrictBool], Field(description="Include tags in the response (default: false)")] = None,
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Scope search to descendants of this folder's path part")] = None,
+        run_path_part_id: Annotated[Optional[UUID], Field(description="The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         document_type: Annotated[Optional[List[DocumentType]], Field(description="Only documents of these types; repeat the parameter to select several (default: every type, every item kind)")] = None,
@@ -3459,6 +3474,7 @@ class FoldersApi:
                 sort_order=sort_order,
                 with_tags=with_tags,
                 parent_path_part_id=parent_path_part_id,
+                run_path_part_id=run_path_part_id,
                 limit=limit,
                 offset=offset,
                 document_type=document_type,
@@ -3486,6 +3502,7 @@ class FoldersApi:
         sort_order: Annotated[Optional[SearchSortOrder], Field(description="Sort order for results (default: RELEVANCE)")] = None,
         with_tags: Annotated[Optional[StrictBool], Field(description="Include tags in the response (default: false)")] = None,
         parent_path_part_id: Annotated[Optional[UUID], Field(description="Scope search to descendants of this folder's path part")] = None,
+        run_path_part_id: Annotated[Optional[UUID], Field(description="The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         document_type: Annotated[Optional[List[DocumentType]], Field(description="Only documents of these types; repeat the parameter to select several (default: every type, every item kind)")] = None,
@@ -3521,6 +3538,7 @@ class FoldersApi:
                 sort_order=sort_order,
                 with_tags=with_tags,
                 parent_path_part_id=parent_path_part_id,
+                run_path_part_id=run_path_part_id,
                 limit=limit,
                 offset=offset,
                 document_type=document_type,
@@ -3547,6 +3565,7 @@ class FoldersApi:
         sort_order,
         with_tags,
         parent_path_part_id,
+        run_path_part_id,
         limit,
         offset,
         document_type,
@@ -3602,6 +3621,10 @@ class FoldersApi:
         if parent_path_part_id is not None:
             
             _query_params.append(('parent_path_part_id', parent_path_part_id))
+            
+        if run_path_part_id is not None:
+            
+            _query_params.append(('run_path_part_id', run_path_part_id))
             
         if limit is not None:
             
@@ -3737,7 +3760,7 @@ class FoldersApi:
     ) -> FolderResponse:
         """Update Folder Handler
 
-        Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To toggle Qdrant exclusion for this folder and its descendants: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.
+        Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To toggle Qdrant exclusion for this folder and its descendants: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.  A rename or move returns 409 ``sealed`` while an approved folder above it seals the folder, and a move to a different parent also while the folder is approved itself or the destination is in an approved folder; ``sealed_by`` names the approved folder. Toggling Qdrant exclusion is not sealed.
 
         :param folder_id: (required)
         :type folder_id: UUID
@@ -3810,7 +3833,7 @@ class FoldersApi:
     ) -> ApiResponse[FolderResponse]:
         """Update Folder Handler
 
-        Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To toggle Qdrant exclusion for this folder and its descendants: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.
+        Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To toggle Qdrant exclusion for this folder and its descendants: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.  A rename or move returns 409 ``sealed`` while an approved folder above it seals the folder, and a move to a different parent also while the folder is approved itself or the destination is in an approved folder; ``sealed_by`` names the approved folder. Toggling Qdrant exclusion is not sealed.
 
         :param folder_id: (required)
         :type folder_id: UUID
@@ -3883,7 +3906,7 @@ class FoldersApi:
     ) -> RESTResponseType:
         """Update Folder Handler
 
-        Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To toggle Qdrant exclusion for this folder and its descendants: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.
+        Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide `name` field. To move: provide `parent_path_part_id` field. To toggle Qdrant exclusion for this folder and its descendants: provide `exclude_from_qdrant` field. Any combination can be sent in a single request.  A rename or move returns 409 ``sealed`` while an approved folder above it seals the folder, and a move to a different parent also while the folder is approved itself or the destination is in an approved folder; ``sealed_by`` names the approved folder. Toggling Qdrant exclusion is not sealed.
 
         :param folder_id: (required)
         :type folder_id: UUID

@@ -41,7 +41,8 @@ class TestBulkOperationResponse(unittest.TestCase):
                 failed = [
                     ksapi.models.bulk_item_failure.BulkItemFailure(
                         id = '', 
-                        reason = 'not_found', )
+                        reason = 'not_found', 
+                        published_copies = null, )
                     ]
             )
         else:

@@ -36,7 +36,17 @@ class TestBulkItemFailure(unittest.TestCase):
         if include_optional:
             return BulkItemFailure(
                 id = '',
-                reason = 'not_found'
+                reason = 'not_found',
+                published_copies = ksapi.models.published_copies.PublishedCopies(
+                    copies = [
+                        ksapi.models.published_copy.PublishedCopy(
+                            document_id = '', 
+                            name = '', 
+                            folder_path = '', 
+                            output_name = '', )
+                        ], 
+                    total = 56, 
+                    unreadable = 56, )
             )
         else:
             return BulkItemFailure(

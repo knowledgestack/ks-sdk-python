@@ -96,6 +96,20 @@ class TestWorkflowRunsApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_publish_workflow_run_output(self) -> None:
+        """Test case for publish_workflow_run_output
+
+        Publish Workflow Run Output Handler
+        """
+        pass
+
+    def test_publish_workflow_run_output_sync(self) -> None:
+        """Test case for publish_workflow_run_output (synchronous)
+
+        Publish Workflow Run Output Handler
+        """
+        pass
+
     async def test_resume_workflow_run(self) -> None:
         """Test case for resume_workflow_run
 
@@ -163,6 +177,20 @@ class TestWorkflowRunsApi(unittest.IsolatedAsyncioTestCase):
         """Test case for stop_workflow_run (synchronous)
 
         Stop Workflow Run Handler
+        """
+        pass
+
+    async def test_unpublish_workflow_run_output(self) -> None:
+        """Test case for unpublish_workflow_run_output
+
+        Unpublish Workflow Run Output Handler
+        """
+        pass
+
+    def test_unpublish_workflow_run_output_sync(self) -> None:
+        """Test case for unpublish_workflow_run_output (synchronous)
+
+        Unpublish Workflow Run Output Handler
         """
         pass
 

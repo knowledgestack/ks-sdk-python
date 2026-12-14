@@ -75,6 +75,7 @@ class EmailMessagesApi:
     ) -> CreateEmailMessageResponse:
         """Create Email Message Handler
 
+        Store one mail under a conversation or folder the caller can write to.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its mail there.
 
         :param parent_path_part_id: (required)
         :type parent_path_part_id: UUID
@@ -184,6 +185,7 @@ class EmailMessagesApi:
     ) -> ApiResponse[CreateEmailMessageResponse]:
         """Create Email Message Handler
 
+        Store one mail under a conversation or folder the caller can write to.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its mail there.
 
         :param parent_path_part_id: (required)
         :type parent_path_part_id: UUID
@@ -293,6 +295,7 @@ class EmailMessagesApi:
     ) -> RESTResponseType:
         """Create Email Message Handler
 
+        Store one mail under a conversation or folder the caller can write to.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; a mailbox sync still files its mail there.
 
         :param parent_path_part_id: (required)
         :type parent_path_part_id: UUID
@@ -662,6 +665,7 @@ class EmailMessagesApi:
     ) -> None:
         """Delete Email Message Handler
 
+        Move a mail and its attachments to trash.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param message_id: (required)
         :type message_id: UUID
@@ -730,6 +734,7 @@ class EmailMessagesApi:
     ) -> ApiResponse[None]:
         """Delete Email Message Handler
 
+        Move a mail and its attachments to trash.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param message_id: (required)
         :type message_id: UUID
@@ -798,6 +803,7 @@ class EmailMessagesApi:
     ) -> RESTResponseType:
         """Delete Email Message Handler
 
+        Move a mail and its attachments to trash.  A person's mail under an approved folder, or below one, returns 409 ``sealed``; the mailbox sync's own removals do not come through here.
 
         :param message_id: (required)
         :type message_id: UUID

@@ -152,6 +152,20 @@ class TestDocumentVersionsApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_list_cited_documents(self) -> None:
+        """Test case for list_cited_documents
+
+        List Cited Documents Handler
+        """
+        pass
+
+    def test_list_cited_documents_sync(self) -> None:
+        """Test case for list_cited_documents (synchronous)
+
+        List Cited Documents Handler
+        """
+        pass
+
     async def test_list_document_versions(self) -> None:
         """Test case for list_document_versions
 

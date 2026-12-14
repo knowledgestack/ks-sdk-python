@@ -58,7 +58,20 @@ class TestErrorResponse(unittest.TestCase):
                 scheduled_change = ksapi.models.scheduled_change.ScheduledChange(
                     plan = '', 
                     seats = 56, 
-                    at = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), )
+                    at = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), ),
+                sealed_by = ksapi.models.sealed_by.SealedBy(
+                    name = '', 
+                    path_part_id = '', ),
+                published_copies = ksapi.models.published_copies.PublishedCopies(
+                    copies = [
+                        ksapi.models.published_copy.PublishedCopy(
+                            document_id = '', 
+                            name = '', 
+                            folder_path = '', 
+                            output_name = '', )
+                        ], 
+                    total = 56, 
+                    unreadable = 56, )
             )
         else:
             return ErrorResponse(

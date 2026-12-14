@@ -25,6 +25,7 @@ from ksapi.models.bulk_trash_request import BulkTrashRequest
 from ksapi.models.paginated_response_trash_item_response import PaginatedResponseTrashItemResponse
 from ksapi.models.part_type import PartType
 from ksapi.models.path_order import PathOrder
+from ksapi.models.published_copies_choice import PublishedCopiesChoice
 from ksapi.models.sort_direction import SortDirection
 from ksapi.models.trash_item_detail_response import TrashItemDetailResponse
 
@@ -66,7 +67,7 @@ class TrashApi:
     ) -> BulkOperationResponse:
         """Bulk Permanently Delete Trash Handler
 
-        Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller's trash scope lands in ``failed`` as ``not_found``; the rest are hard-deleted and their Qdrant points purged.
+        Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller's trash scope lands in ``failed`` as ``not_found``. One holding run outputs with live published copies outside it is purged when ``published_copies`` says what to do with them (``keep`` or ``delete``, as on the single purge); without it, it lands as ``has_published_copy`` with the copies listed in its ``published_copies``. When ``delete`` cannot move a copy to the trash it lands as ``forbidden``, ``sealed`` or ``checked_out``. The rest are hard-deleted and their Qdrant points purged.
 
         :param bulk_trash_request: (required)
         :type bulk_trash_request: BulkTrashRequest
@@ -135,7 +136,7 @@ class TrashApi:
     ) -> ApiResponse[BulkOperationResponse]:
         """Bulk Permanently Delete Trash Handler
 
-        Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller's trash scope lands in ``failed`` as ``not_found``; the rest are hard-deleted and their Qdrant points purged.
+        Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller's trash scope lands in ``failed`` as ``not_found``. One holding run outputs with live published copies outside it is purged when ``published_copies`` says what to do with them (``keep`` or ``delete``, as on the single purge); without it, it lands as ``has_published_copy`` with the copies listed in its ``published_copies``. When ``delete`` cannot move a copy to the trash it lands as ``forbidden``, ``sealed`` or ``checked_out``. The rest are hard-deleted and their Qdrant points purged.
 
         :param bulk_trash_request: (required)
         :type bulk_trash_request: BulkTrashRequest
@@ -204,7 +205,7 @@ class TrashApi:
     ) -> RESTResponseType:
         """Bulk Permanently Delete Trash Handler
 
-        Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller's trash scope lands in ``failed`` as ``not_found``; the rest are hard-deleted and their Qdrant points purged.
+        Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller's trash scope lands in ``failed`` as ``not_found``. One holding run outputs with live published copies outside it is purged when ``published_copies`` says what to do with them (``keep`` or ``delete``, as on the single purge); without it, it lands as ``has_published_copy`` with the copies listed in its ``published_copies``. When ``delete`` cannot move a copy to the trash it lands as ``forbidden``, ``sealed`` or ``checked_out``. The rest are hard-deleted and their Qdrant points purged.
 
         :param bulk_trash_request: (required)
         :type bulk_trash_request: BulkTrashRequest
@@ -1826,6 +1827,7 @@ class TrashApi:
     async def permanently_delete_trash_item(
         self,
         path_part_id: Annotated[UUID, Field(description="Trashed PathPart ID")],
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1841,10 +1843,12 @@ class TrashApi:
     ) -> None:
         """Permanently Delete Trash Item Handler
 
-        Permanently delete a top-level trash item.
+        Permanently delete a top-level trash item.  When run outputs inside it have live published copies outside it, the caller chooses with ``published_copies``: ``keep`` leaves the copies in the knowledge base without their link to the run, ``delete`` moves them to the trash too. Without a choice: 409 ``has_published_copy``, whose ``published_copies`` lists each copy the caller can open (where it is and its output) and counts the rest. When ``delete`` cannot move a copy to the trash, the request fails with that copy's error (403, 409 ``sealed``, or 409 ``conflict`` for another person's checkout) and nothing is deleted. A copy already in the trash never asks.
 
         :param path_part_id: Trashed PathPart ID (required)
         :type path_part_id: UUID
+        :param published_copies: What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.
+        :type published_copies: PublishedCopiesChoice
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1869,6 +1873,7 @@ class TrashApi:
 
         _param = self._permanently_delete_trash_item_serialize(
             path_part_id=path_part_id,
+            published_copies=published_copies,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1895,6 +1900,7 @@ class TrashApi:
     async def permanently_delete_trash_item_with_http_info(
         self,
         path_part_id: Annotated[UUID, Field(description="Trashed PathPart ID")],
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1910,10 +1916,12 @@ class TrashApi:
     ) -> ApiResponse[None]:
         """Permanently Delete Trash Item Handler
 
-        Permanently delete a top-level trash item.
+        Permanently delete a top-level trash item.  When run outputs inside it have live published copies outside it, the caller chooses with ``published_copies``: ``keep`` leaves the copies in the knowledge base without their link to the run, ``delete`` moves them to the trash too. Without a choice: 409 ``has_published_copy``, whose ``published_copies`` lists each copy the caller can open (where it is and its output) and counts the rest. When ``delete`` cannot move a copy to the trash, the request fails with that copy's error (403, 409 ``sealed``, or 409 ``conflict`` for another person's checkout) and nothing is deleted. A copy already in the trash never asks.
 
         :param path_part_id: Trashed PathPart ID (required)
         :type path_part_id: UUID
+        :param published_copies: What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.
+        :type published_copies: PublishedCopiesChoice
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1938,6 +1946,7 @@ class TrashApi:
 
         _param = self._permanently_delete_trash_item_serialize(
             path_part_id=path_part_id,
+            published_copies=published_copies,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1964,6 +1973,7 @@ class TrashApi:
     async def permanently_delete_trash_item_without_preload_content(
         self,
         path_part_id: Annotated[UUID, Field(description="Trashed PathPart ID")],
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1979,10 +1989,12 @@ class TrashApi:
     ) -> RESTResponseType:
         """Permanently Delete Trash Item Handler
 
-        Permanently delete a top-level trash item.
+        Permanently delete a top-level trash item.  When run outputs inside it have live published copies outside it, the caller chooses with ``published_copies``: ``keep`` leaves the copies in the knowledge base without their link to the run, ``delete`` moves them to the trash too. Without a choice: 409 ``has_published_copy``, whose ``published_copies`` lists each copy the caller can open (where it is and its output) and counts the rest. When ``delete`` cannot move a copy to the trash, the request fails with that copy's error (403, 409 ``sealed``, or 409 ``conflict`` for another person's checkout) and nothing is deleted. A copy already in the trash never asks.
 
         :param path_part_id: Trashed PathPart ID (required)
         :type path_part_id: UUID
+        :param published_copies: What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.
+        :type published_copies: PublishedCopiesChoice
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2007,6 +2019,7 @@ class TrashApi:
 
         _param = self._permanently_delete_trash_item_serialize(
             path_part_id=path_part_id,
+            published_copies=published_copies,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2029,6 +2042,7 @@ class TrashApi:
     def permanently_delete_trash_item_sync(
         self,
         path_part_id: Annotated[UUID, Field(description="Trashed PathPart ID")],
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2050,6 +2064,7 @@ class TrashApi:
         return run_sync(
             self.permanently_delete_trash_item(
                 path_part_id=path_part_id,
+                published_copies=published_copies,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2063,6 +2078,7 @@ class TrashApi:
     def permanently_delete_trash_item_sync_with_http_info(
         self,
         path_part_id: Annotated[UUID, Field(description="Trashed PathPart ID")],
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2084,6 +2100,7 @@ class TrashApi:
         return run_sync(
             self.permanently_delete_trash_item_with_http_info(
                 path_part_id=path_part_id,
+                published_copies=published_copies,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2097,6 +2114,7 @@ class TrashApi:
     def permanently_delete_trash_item_sync_without_preload_content(
         self,
         path_part_id: Annotated[UUID, Field(description="Trashed PathPart ID")],
+        published_copies: Annotated[Optional[PublishedCopiesChoice], Field(description="What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2118,6 +2136,7 @@ class TrashApi:
         return run_sync(
             self.permanently_delete_trash_item_without_preload_content(
                 path_part_id=path_part_id,
+                published_copies=published_copies,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2130,6 +2149,7 @@ class TrashApi:
     def _permanently_delete_trash_item_serialize(
         self,
         path_part_id,
+        published_copies,
         _request_auth,
         _content_type,
         _headers,
@@ -2154,6 +2174,10 @@ class TrashApi:
         if path_part_id is not None:
             _path_params['path_part_id'] = path_part_id
         # process the query parameters
+        if published_copies is not None:
+            
+            _query_params.append(('published_copies', published_copies.value))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

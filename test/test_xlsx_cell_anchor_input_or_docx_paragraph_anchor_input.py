@@ -45,7 +45,8 @@ class TestXlsxCellAnchorInputOrDocxParagraphAnchorInput(unittest.TestCase):
                         document_name = '', 
                         document_type = 'PDF', 
                         document_version_id = '', 
-                        version_number = 56, )
+                        version_number = 56, 
+                        source_state = 'READABLE', )
                     ],
                 anchor_text = '',
                 paragraph_index = 0.0,
@@ -62,7 +63,8 @@ class TestXlsxCellAnchorInputOrDocxParagraphAnchorInput(unittest.TestCase):
                         document_name = '', 
                         document_type = 'PDF', 
                         document_version_id = '', 
-                        version_number = 56, )
+                        version_number = 56, 
+                        source_state = 'READABLE', )
                     ],
                 paragraph_index = 0.0,
                 comment_id = 56,

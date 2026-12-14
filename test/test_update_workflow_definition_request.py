@@ -50,7 +50,9 @@ class TestUpdateWorkflowDefinitionRequest(unittest.TestCase):
                     ],
                 common_file_path_part_ids = [
                     ''
-                    ]
+                    ],
+                default_publish_path_part_id = '',
+                auto_publish = True
             )
         else:
             return UpdateWorkflowDefinitionRequest(

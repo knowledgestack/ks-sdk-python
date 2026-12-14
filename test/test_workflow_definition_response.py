@@ -54,6 +54,8 @@ class TestWorkflowDefinitionResponse(unittest.TestCase):
                 common_file_path_part_ids = [
                     ''
                     ],
+                default_publish_path_part_id = '',
+                auto_publish = True,
                 created_from_id = '',
                 copy_count = 56,
                 last_run = ksapi.models.last_run_summary.LastRunSummary(
@@ -97,6 +99,7 @@ class TestWorkflowDefinitionResponse(unittest.TestCase):
                 is_active = True,
                 approval_required = True,
                 is_template = True,
+                auto_publish = True,
                 created_from_id = '',
                 approval_state = 'not_required',
                 created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),

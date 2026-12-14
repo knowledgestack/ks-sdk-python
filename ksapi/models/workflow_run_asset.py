@@ -21,6 +21,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from ksapi.models.input_origin import InputOrigin
+from ksapi.models.output_publication import OutputPublication
+from ksapi.models.output_status import OutputStatus
 from ksapi.models.part_type import PartType
 from ksapi.models.path_part_approval_state import PathPartApprovalState
 from typing import Optional, Set
@@ -38,7 +40,9 @@ class WorkflowRunAsset(BaseModel):
     materialized_path: StrictStr
     approval_state: PathPartApprovalState
     origin: Optional[InputOrigin] = None
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "name", "part_type", "materialized_path", "approval_state", "origin"]
+    publication: Optional[OutputPublication] = Field(default=None, description="Where an output was published, or why its automatic publish failed. ``null`` when it has no live copy and no failure, and on input assets. The copy's ids are null when the caller cannot read it.")
+    status: Optional[OutputStatus] = None
+    __properties: ClassVar[List[str]] = ["id", "path_part_id", "name", "part_type", "materialized_path", "approval_state", "origin", "publication", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +83,14 @@ class WorkflowRunAsset(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of publication
+        if self.publication:
+            _dict['publication'] = self.publication.to_dict()
+        # set to None if publication (nullable) is None
+        # and model_fields_set contains the field
+        if self.publication is None and "publication" in self.model_fields_set:
+            _dict['publication'] = None
+
         return _dict
 
     @classmethod
@@ -97,7 +109,9 @@ class WorkflowRunAsset(BaseModel):
             "part_type": obj.get("part_type"),
             "materialized_path": obj.get("materialized_path"),
             "approval_state": obj.get("approval_state"),
-            "origin": obj.get("origin")
+            "origin": obj.get("origin"),
+            "publication": OutputPublication.from_dict(obj["publication"]) if obj.get("publication") is not None else None,
+            "status": obj.get("status")
         })
         return _obj
 

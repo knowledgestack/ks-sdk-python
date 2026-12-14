@@ -20,7 +20,9 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from ksapi.models.entitlement_error import EntitlementError
+from ksapi.models.published_copies import PublishedCopies
 from ksapi.models.scheduled_change import ScheduledChange
+from ksapi.models.sealed_by import SealedBy
 from ksapi.models.seats_error import SeatsError
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,14 +38,16 @@ class ErrorResponse(BaseModel):
     entitlement: Optional[EntitlementError] = Field(default=None, description="Set on 'quota_exceeded' and 'feature_not_available': which entitlement refused the request and what grants more of it.")
     seats: Optional[SeatsError] = Field(default=None, description="Set on 'members_exceed_seats' and 'seats_above_plan_limit': the seats asked for and what refused them.")
     scheduled_change: Optional[ScheduledChange] = Field(default=None, description="Set on 'subscription_change_scheduled': the change it waits for.")
+    sealed_by: Optional[SealedBy] = Field(default=None, description="Set on 'sealed': the approved item to unapprove first, or the published run output to unpublish. Absent when the sealing folder is one the caller cannot open.")
+    published_copies: Optional[PublishedCopies] = Field(default=None, description="Set on 'has_published_copy': the live published copies the permanent delete would cut loose. Send the request again with published_copies=keep or delete.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["detail", "code", "request_id", "entitlement", "seats", "scheduled_change"]
+    __properties: ClassVar[List[str]] = ["detail", "code", "request_id", "entitlement", "seats", "scheduled_change", "sealed_by", "published_copies"]
 
     @field_validator('code')
     def code_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['error', 'bad_request', 'permission_limit', 'sso_user_cannot_set_password', 'unauthorized', 'forbidden', 'no_workspace', 'not_found', 'conflict', 'tenant_deactivated', 'only_workspace', 'consent_refused', 'no_code', 'wrong_account', 'mailbox_in_use', 'run_busy', 'workflow_attempt_stopped', 'managed_path', 'no_subscription', 'live_subscription', 'plan_unchanged', 'subscription_change_scheduled', 'contracted_plan', 'billed_plan', 'members_exceed_seats', 'plan_held', 'plan_name_taken', 'plan_already_grants', 'configured_plan', 'seats_above_plan_limit', 'topup_not_on_sale', 'not_tenant_owner', 'billing_disabled', 'payload_too_large', 'unsupported_media_type', 'unprocessable_entity', 'repo_head_moved', 'repo_not_fast_forward', 'repo_run_mismatch', 'repo_commit_not_found', 'repo_invalid_bundle', 'repo_too_large', 'repo_unsafe_path', 'too_many_requests', 'quota_exceeded', 'feature_not_available', 'not_implemented', 'service_configuration_error', 'quota_period_missing', 'internal_error', 'service_unavailable']):
-            raise ValueError("must be one of enum values ('error', 'bad_request', 'permission_limit', 'sso_user_cannot_set_password', 'unauthorized', 'forbidden', 'no_workspace', 'not_found', 'conflict', 'tenant_deactivated', 'only_workspace', 'consent_refused', 'no_code', 'wrong_account', 'mailbox_in_use', 'run_busy', 'workflow_attempt_stopped', 'managed_path', 'no_subscription', 'live_subscription', 'plan_unchanged', 'subscription_change_scheduled', 'contracted_plan', 'billed_plan', 'members_exceed_seats', 'plan_held', 'plan_name_taken', 'plan_already_grants', 'configured_plan', 'seats_above_plan_limit', 'topup_not_on_sale', 'not_tenant_owner', 'billing_disabled', 'payload_too_large', 'unsupported_media_type', 'unprocessable_entity', 'repo_head_moved', 'repo_not_fast_forward', 'repo_run_mismatch', 'repo_commit_not_found', 'repo_invalid_bundle', 'repo_too_large', 'repo_unsafe_path', 'too_many_requests', 'quota_exceeded', 'feature_not_available', 'not_implemented', 'service_configuration_error', 'quota_period_missing', 'internal_error', 'service_unavailable')")
+        if value not in set(['error', 'bad_request', 'permission_limit', 'sso_user_cannot_set_password', 'unauthorized', 'forbidden', 'no_workspace', 'not_found', 'conflict', 'sealed', 'tenant_deactivated', 'only_workspace', 'consent_refused', 'no_code', 'wrong_account', 'mailbox_in_use', 'run_busy', 'run_boundary_move_refused', 'connector_in_run_refused', 'workflow_attempt_stopped', 'managed_path', 'already_published', 'approval_required', 'run_not_completed', 'xlsx_recalc_pending', 'source_changed', 'source_unavailable', 'has_published_copy', 'input_is_draft', 'no_subscription', 'live_subscription', 'plan_unchanged', 'subscription_change_scheduled', 'contracted_plan', 'billed_plan', 'members_exceed_seats', 'plan_held', 'plan_name_taken', 'plan_already_grants', 'configured_plan', 'seats_above_plan_limit', 'topup_not_on_sale', 'not_tenant_owner', 'billing_disabled', 'payload_too_large', 'unsupported_media_type', 'unprocessable_entity', 'invalid_publish_destination', 'repo_head_moved', 'repo_not_fast_forward', 'repo_run_mismatch', 'repo_commit_not_found', 'repo_invalid_bundle', 'repo_too_large', 'repo_unsafe_path', 'too_many_requests', 'quota_exceeded', 'feature_not_available', 'not_implemented', 'service_configuration_error', 'quota_period_missing', 'internal_error', 'service_unavailable']):
+            raise ValueError("must be one of enum values ('error', 'bad_request', 'permission_limit', 'sso_user_cannot_set_password', 'unauthorized', 'forbidden', 'no_workspace', 'not_found', 'conflict', 'sealed', 'tenant_deactivated', 'only_workspace', 'consent_refused', 'no_code', 'wrong_account', 'mailbox_in_use', 'run_busy', 'run_boundary_move_refused', 'connector_in_run_refused', 'workflow_attempt_stopped', 'managed_path', 'already_published', 'approval_required', 'run_not_completed', 'xlsx_recalc_pending', 'source_changed', 'source_unavailable', 'has_published_copy', 'input_is_draft', 'no_subscription', 'live_subscription', 'plan_unchanged', 'subscription_change_scheduled', 'contracted_plan', 'billed_plan', 'members_exceed_seats', 'plan_held', 'plan_name_taken', 'plan_already_grants', 'configured_plan', 'seats_above_plan_limit', 'topup_not_on_sale', 'not_tenant_owner', 'billing_disabled', 'payload_too_large', 'unsupported_media_type', 'unprocessable_entity', 'invalid_publish_destination', 'repo_head_moved', 'repo_not_fast_forward', 'repo_run_mismatch', 'repo_commit_not_found', 'repo_invalid_bundle', 'repo_too_large', 'repo_unsafe_path', 'too_many_requests', 'quota_exceeded', 'feature_not_available', 'not_implemented', 'service_configuration_error', 'quota_period_missing', 'internal_error', 'service_unavailable')")
         return value
 
     model_config = ConfigDict(
@@ -96,6 +100,12 @@ class ErrorResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of scheduled_change
         if self.scheduled_change:
             _dict['scheduled_change'] = self.scheduled_change.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sealed_by
+        if self.sealed_by:
+            _dict['sealed_by'] = self.sealed_by.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of published_copies
+        if self.published_copies:
+            _dict['published_copies'] = self.published_copies.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -121,6 +131,16 @@ class ErrorResponse(BaseModel):
         if self.scheduled_change is None and "scheduled_change" in self.model_fields_set:
             _dict['scheduled_change'] = None
 
+        # set to None if sealed_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.sealed_by is None and "sealed_by" in self.model_fields_set:
+            _dict['sealed_by'] = None
+
+        # set to None if published_copies (nullable) is None
+        # and model_fields_set contains the field
+        if self.published_copies is None and "published_copies" in self.model_fields_set:
+            _dict['published_copies'] = None
+
         return _dict
 
     @classmethod
@@ -138,7 +158,9 @@ class ErrorResponse(BaseModel):
             "request_id": obj.get("request_id"),
             "entitlement": EntitlementError.from_dict(obj["entitlement"]) if obj.get("entitlement") is not None else None,
             "seats": SeatsError.from_dict(obj["seats"]) if obj.get("seats") is not None else None,
-            "scheduled_change": ScheduledChange.from_dict(obj["scheduled_change"]) if obj.get("scheduled_change") is not None else None
+            "scheduled_change": ScheduledChange.from_dict(obj["scheduled_change"]) if obj.get("scheduled_change") is not None else None,
+            "sealed_by": SealedBy.from_dict(obj["sealed_by"]) if obj.get("sealed_by") is not None else None,
+            "published_copies": PublishedCopies.from_dict(obj["published_copies"]) if obj.get("published_copies") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

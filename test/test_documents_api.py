@@ -180,6 +180,20 @@ class TestDocumentsApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_list_citing_documents(self) -> None:
+        """Test case for list_citing_documents
+
+        List Citing Documents Handler
+        """
+        pass
+
+    def test_list_citing_documents_sync(self) -> None:
+        """Test case for list_citing_documents (synchronous)
+
+        List Citing Documents Handler
+        """
+        pass
+
     async def test_list_documents(self) -> None:
         """Test case for list_documents
 

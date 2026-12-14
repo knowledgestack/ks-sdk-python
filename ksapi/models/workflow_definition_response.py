@@ -49,6 +49,8 @@ class WorkflowDefinitionResponse(BaseModel):
     is_template: StrictBool = Field(description="Whether this definition is a non-runnable template")
     selected_skill_ids: Optional[List[UUID]] = Field(default=None, description="Skill PDO ids force-loaded into every run by default. The FE prefills these as the run's selected skills.")
     common_file_path_part_ids: Optional[List[UUID]] = Field(default=None, description="Common files attached to every run (path_part ids). The FE renders these as 'attached to every run' on the workflow page.")
+    default_publish_path_part_id: Optional[UUID] = Field(default=None, description="FOLDER path_part that run outputs are published into; null when none is set, or the folder was purged.")
+    auto_publish: StrictBool = Field(description="Whether a new run publishes its outputs on its own by default. A purged folder leaves it as stored, for a folder set later, but while ``default_publish_path_part_id`` is null runs that omit their own ``auto_publish`` (and scheduled runs) get false. Clients should show it off and disabled while ``default_publish_path_part_id`` is null. A run made before the purge keeps its own value, and each of its outputs records ``DESTINATION_MISSING``.")
     created_from_id: Optional[UUID] = Field(description="Source definition this workflow was copied from (a template or any other workflow); null if hand-authored.")
     copy_count: Optional[StrictInt] = Field(default=0, description="Number of workflows copied from this definition.")
     last_run: Optional[LastRunSummary] = Field(default=None, description="The definition's most recent run, or null if never run.")
@@ -62,7 +64,7 @@ class WorkflowDefinitionResponse(BaseModel):
     updated_at: datetime
     pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned")
     permissions: Optional[ItemPermissions] = Field(default=None, description="Caller's effective rights; null on mutation responses.")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "description", "max_run_duration_seconds", "instruction_path_part_id", "is_active", "approval_required", "is_template", "selected_skill_ids", "common_file_path_part_ids", "created_from_id", "copy_count", "last_run", "pending_approval_count", "approval_state", "owner", "schedule_cadence", "schedule_start_at", "schedule_timezone", "created_at", "updated_at", "pinned_at", "permissions"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "description", "max_run_duration_seconds", "instruction_path_part_id", "is_active", "approval_required", "is_template", "selected_skill_ids", "common_file_path_part_ids", "default_publish_path_part_id", "auto_publish", "created_from_id", "copy_count", "last_run", "pending_approval_count", "approval_state", "owner", "schedule_cadence", "schedule_start_at", "schedule_timezone", "created_at", "updated_at", "pinned_at", "permissions"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -132,6 +134,11 @@ class WorkflowDefinitionResponse(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if default_publish_path_part_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.default_publish_path_part_id is None and "default_publish_path_part_id" in self.model_fields_set:
+            _dict['default_publish_path_part_id'] = None
+
         # set to None if created_from_id (nullable) is None
         # and model_fields_set contains the field
         if self.created_from_id is None and "created_from_id" in self.model_fields_set:
@@ -194,6 +201,8 @@ class WorkflowDefinitionResponse(BaseModel):
             "is_template": obj.get("is_template"),
             "selected_skill_ids": obj.get("selected_skill_ids"),
             "common_file_path_part_ids": obj.get("common_file_path_part_ids"),
+            "default_publish_path_part_id": obj.get("default_publish_path_part_id"),
+            "auto_publish": obj.get("auto_publish"),
             "created_from_id": obj.get("created_from_id"),
             "copy_count": obj.get("copy_count") if obj.get("copy_count") is not None else 0,
             "last_run": LastRunSummary.from_dict(obj["last_run"]) if obj.get("last_run") is not None else None,

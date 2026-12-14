@@ -35,11 +35,13 @@ class BulkFailureReason(str, Enum):
     SEALED = 'sealed'
     CHECKED_OUT = 'checked_out'
     NAME_CONFLICT = 'name_conflict'
+    RUN_BOUNDARY = 'run_boundary'
     IN_PROGRESS_WORKFLOW = 'in_progress_workflow'
     PERMISSION_LIMIT = 'permission_limit'
     ALREADY_INGESTED = 'already_ingested'
     UNSUPPORTED_DOCUMENT_TYPE = 'unsupported_document_type'
     SUPERSEDED = 'superseded'
+    HAS_PUBLISHED_COPY = 'has_published_copy'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

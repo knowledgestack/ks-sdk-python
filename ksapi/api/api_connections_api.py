@@ -465,7 +465,7 @@ class ApiConnectionsApi:
     ) -> ApiConnectionResponse:
         """Create Api Connection Handler
 
-        Create a connection under a writable folder (Admin/Owner; egress on).
+        Create a connection under a writable folder (Admin/Owner; egress on).  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param create_api_connection_request: (required)
         :type create_api_connection_request: CreateApiConnectionRequest
@@ -534,7 +534,7 @@ class ApiConnectionsApi:
     ) -> ApiResponse[ApiConnectionResponse]:
         """Create Api Connection Handler
 
-        Create a connection under a writable folder (Admin/Owner; egress on).
+        Create a connection under a writable folder (Admin/Owner; egress on).  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param create_api_connection_request: (required)
         :type create_api_connection_request: CreateApiConnectionRequest
@@ -603,7 +603,7 @@ class ApiConnectionsApi:
     ) -> RESTResponseType:
         """Create Api Connection Handler
 
-        Create a connection under a writable folder (Admin/Owner; egress on).
+        Create a connection under a writable folder (Admin/Owner; egress on).  Under an approved folder, or below one, returns 409 ``sealed``.
 
         :param create_api_connection_request: (required)
         :type create_api_connection_request: CreateApiConnectionRequest
@@ -848,7 +848,7 @@ class ApiConnectionsApi:
     ) -> None:
         """Delete Api Connection Handler
 
-        Move a connection to trash; requires ``can_delete``.
+        Move a connection to trash; requires ``can_delete``.  One an approved folder holds, or one below it, returns 409 ``sealed``, as a folder there does.
 
         :param connection_id: (required)
         :type connection_id: UUID
@@ -917,7 +917,7 @@ class ApiConnectionsApi:
     ) -> ApiResponse[None]:
         """Delete Api Connection Handler
 
-        Move a connection to trash; requires ``can_delete``.
+        Move a connection to trash; requires ``can_delete``.  One an approved folder holds, or one below it, returns 409 ``sealed``, as a folder there does.
 
         :param connection_id: (required)
         :type connection_id: UUID
@@ -986,7 +986,7 @@ class ApiConnectionsApi:
     ) -> RESTResponseType:
         """Delete Api Connection Handler
 
-        Move a connection to trash; requires ``can_delete``.
+        Move a connection to trash; requires ``can_delete``.  One an approved folder holds, or one below it, returns 409 ``sealed``, as a folder there does.
 
         :param connection_id: (required)
         :type connection_id: UUID
@@ -1993,7 +1993,7 @@ class ApiConnectionsApi:
     ) -> ApiConnectionResponse:
         """Update Api Connection Handler
 
-        Update a connection; changing its egress envelope needs Admin/Owner.
+        Update a connection; changing its egress envelope needs Admin/Owner.  A move into an approved folder, or below one, returns 409 ``sealed``, and so does renaming or moving out a connection an approved folder holds.
 
         :param connection_id: (required)
         :type connection_id: UUID
@@ -2066,7 +2066,7 @@ class ApiConnectionsApi:
     ) -> ApiResponse[ApiConnectionResponse]:
         """Update Api Connection Handler
 
-        Update a connection; changing its egress envelope needs Admin/Owner.
+        Update a connection; changing its egress envelope needs Admin/Owner.  A move into an approved folder, or below one, returns 409 ``sealed``, and so does renaming or moving out a connection an approved folder holds.
 
         :param connection_id: (required)
         :type connection_id: UUID
@@ -2139,7 +2139,7 @@ class ApiConnectionsApi:
     ) -> RESTResponseType:
         """Update Api Connection Handler
 
-        Update a connection; changing its egress envelope needs Admin/Owner.
+        Update a connection; changing its egress envelope needs Admin/Owner.  A move into an approved folder, or below one, returns 409 ``sealed``, and so does renaming or moving out a connection an approved folder holds.
 
         :param connection_id: (required)
         :type connection_id: UUID
