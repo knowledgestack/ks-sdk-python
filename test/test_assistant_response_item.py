@@ -67,6 +67,18 @@ class TestAssistantResponseItem(unittest.TestCase):
                             display_name = '', 
                             materialized_path = '', 
                             document_type = 'PDF', )
+                        ], 
+                    dashboard_citations = [
+                        ksapi.models.dashboard_tile_citation.DashboardTileCitation(
+                            receipt_id = '', 
+                            dashboard_id = '', 
+                            version_id = '', 
+                            version = 0.0, 
+                            tile_id = '', 
+                            tile_title = '', 
+                            filter_values = { }, 
+                            queried_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            quote = '', )
                         ], ),
                 details = ksapi.models.thread_message_details.ThreadMessageDetails(
                     parts = [
@@ -120,6 +132,18 @@ class TestAssistantResponseItem(unittest.TestCase):
                             display_name = '', 
                             materialized_path = '', 
                             document_type = 'PDF', )
+                        ], 
+                    dashboard_citations = [
+                        ksapi.models.dashboard_tile_citation.DashboardTileCitation(
+                            receipt_id = '', 
+                            dashboard_id = '', 
+                            version_id = '', 
+                            version = 0.0, 
+                            tile_id = '', 
+                            tile_title = '', 
+                            filter_values = { }, 
+                            queried_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                            quote = '', )
                         ], ),
                 details = ksapi.models.thread_message_details.ThreadMessageDetails(
                     parts = [

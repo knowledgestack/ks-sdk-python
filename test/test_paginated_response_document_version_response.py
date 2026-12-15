@@ -67,6 +67,7 @@ class TestPaginatedResponseDocumentVersionResponse(unittest.TestCase):
                             fast_plaintext_s3 = '', 
                             transcript_s3 = '', 
                             hash = '', 
+                            change_note = '', 
                             index_activation = null, 
                             pipeline_state = null, 
                             total_pages = 56, 
@@ -92,7 +93,8 @@ class TestPaginatedResponseDocumentVersionResponse(unittest.TestCase):
                             quota_media_seconds = 56, 
                             quota_idempotency_key = 'UNSET', 
                             file_md5 = 'UNSET', 
-                            idempotency_key = '', ), )
+                            idempotency_key = '', ), 
+                        usable_as_run_input = True, )
                     ],
                 total = 0.0,
                 limit = 1.0,
@@ -132,6 +134,7 @@ class TestPaginatedResponseDocumentVersionResponse(unittest.TestCase):
                             fast_plaintext_s3 = '', 
                             transcript_s3 = '', 
                             hash = '', 
+                            change_note = '', 
                             index_activation = null, 
                             pipeline_state = null, 
                             total_pages = 56, 
@@ -157,7 +160,8 @@ class TestPaginatedResponseDocumentVersionResponse(unittest.TestCase):
                             quota_media_seconds = 56, 
                             quota_idempotency_key = 'UNSET', 
                             file_md5 = 'UNSET', 
-                            idempotency_key = '', ), )
+                            idempotency_key = '', ), 
+                        usable_as_run_input = True, )
                     ],
                 total = 0.0,
                 limit = 1.0,

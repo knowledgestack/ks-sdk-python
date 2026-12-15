@@ -39,6 +39,7 @@ class ToolDisplayType(str, Enum):
     API_RESPONSE = 'api_response'
     WORKFLOW_RUN = 'workflow_run'
     NODE_INFO = 'node_info'
+    DASHBOARD = 'dashboard'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

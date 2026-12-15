@@ -3127,7 +3127,7 @@ class TenantsApi:
         tenant_id: UUID,
         sort_by: Annotated[Optional[TenantUserOrder], Field(description="Field to sort members by (default: active-first)")] = None,
         role: Annotated[Optional[TenantUserRole], Field(description="Filter to members with this role")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on first/last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         active_only: Annotated[Optional[StrictBool], Field(description="Exclude deactivated members")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
@@ -3155,7 +3155,7 @@ class TenantsApi:
         :type sort_by: TenantUserOrder
         :param role: Filter to members with this role
         :type role: TenantUserRole
-        :param username_like: Case-insensitive substring filter on first/last name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param active_only: Exclude deactivated members
         :type active_only: bool
@@ -3224,7 +3224,7 @@ class TenantsApi:
         tenant_id: UUID,
         sort_by: Annotated[Optional[TenantUserOrder], Field(description="Field to sort members by (default: active-first)")] = None,
         role: Annotated[Optional[TenantUserRole], Field(description="Filter to members with this role")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on first/last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         active_only: Annotated[Optional[StrictBool], Field(description="Exclude deactivated members")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
@@ -3252,7 +3252,7 @@ class TenantsApi:
         :type sort_by: TenantUserOrder
         :param role: Filter to members with this role
         :type role: TenantUserRole
-        :param username_like: Case-insensitive substring filter on first/last name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param active_only: Exclude deactivated members
         :type active_only: bool
@@ -3321,7 +3321,7 @@ class TenantsApi:
         tenant_id: UUID,
         sort_by: Annotated[Optional[TenantUserOrder], Field(description="Field to sort members by (default: active-first)")] = None,
         role: Annotated[Optional[TenantUserRole], Field(description="Filter to members with this role")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on first/last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         active_only: Annotated[Optional[StrictBool], Field(description="Exclude deactivated members")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
@@ -3349,7 +3349,7 @@ class TenantsApi:
         :type sort_by: TenantUserOrder
         :param role: Filter to members with this role
         :type role: TenantUserRole
-        :param username_like: Case-insensitive substring filter on first/last name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param active_only: Exclude deactivated members
         :type active_only: bool
@@ -3414,7 +3414,7 @@ class TenantsApi:
         tenant_id: UUID,
         sort_by: Annotated[Optional[TenantUserOrder], Field(description="Field to sort members by (default: active-first)")] = None,
         role: Annotated[Optional[TenantUserRole], Field(description="Filter to members with this role")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on first/last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         active_only: Annotated[Optional[StrictBool], Field(description="Exclude deactivated members")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
@@ -3462,7 +3462,7 @@ class TenantsApi:
         tenant_id: UUID,
         sort_by: Annotated[Optional[TenantUserOrder], Field(description="Field to sort members by (default: active-first)")] = None,
         role: Annotated[Optional[TenantUserRole], Field(description="Filter to members with this role")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on first/last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         active_only: Annotated[Optional[StrictBool], Field(description="Exclude deactivated members")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
@@ -3510,7 +3510,7 @@ class TenantsApi:
         tenant_id: UUID,
         sort_by: Annotated[Optional[TenantUserOrder], Field(description="Field to sort members by (default: active-first)")] = None,
         role: Annotated[Optional[TenantUserRole], Field(description="Filter to members with this role")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on first/last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         active_only: Annotated[Optional[StrictBool], Field(description="Exclude deactivated members")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,

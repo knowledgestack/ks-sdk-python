@@ -39,6 +39,7 @@ class DocumentType(str, Enum):
     AUDIO = 'AUDIO'
     VIDEO = 'VIDEO'
     EMAIL = 'EMAIL'
+    DASHBOARD = 'DASHBOARD'
     UNKNOWN = 'UNKNOWN'
 
     @classmethod

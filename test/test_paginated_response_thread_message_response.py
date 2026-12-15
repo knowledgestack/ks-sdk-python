@@ -77,6 +77,19 @@ class TestPaginatedResponseThreadMessageResponse(unittest.TestCase):
                                     display_name = '', 
                                     materialized_path = '', 
                                     document_type = 'PDF', )
+                                ], 
+                            dashboard_citations = [
+                                ksapi.models.enriched_dashboard_tile_citation.EnrichedDashboardTileCitation(
+                                    receipt_id = '', 
+                                    dashboard_id = '', 
+                                    version_id = '', 
+                                    version = 0.0, 
+                                    tile_id = '', 
+                                    tile_title = '', 
+                                    filter_values = { }, 
+                                    queried_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                                    quote = '', 
+                                    dashboard_name = '', )
                                 ], ), 
                         details = null, 
                         parent_path_id = '', 
@@ -134,6 +147,19 @@ class TestPaginatedResponseThreadMessageResponse(unittest.TestCase):
                                     display_name = '', 
                                     materialized_path = '', 
                                     document_type = 'PDF', )
+                                ], 
+                            dashboard_citations = [
+                                ksapi.models.enriched_dashboard_tile_citation.EnrichedDashboardTileCitation(
+                                    receipt_id = '', 
+                                    dashboard_id = '', 
+                                    version_id = '', 
+                                    version = 0.0, 
+                                    tile_id = '', 
+                                    tile_title = '', 
+                                    filter_values = { }, 
+                                    queried_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                                    quote = '', 
+                                    dashboard_name = '', )
                                 ], ), 
                         details = null, 
                         parent_path_id = '', 

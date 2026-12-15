@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
+from ksapi.models.document_type import DocumentType
 from ksapi.models.input_origin import InputOrigin
 from ksapi.models.output_publication import OutputPublication
 from ksapi.models.output_status import OutputStatus
@@ -31,18 +32,19 @@ from pydantic_core import to_jsonable_python
 
 class WorkflowRunAsset(BaseModel):
     """
-    One input or output file/reference of a run, actionable in one call.  ``id`` is the PDO id (``path_part.metadata_obj_id``); ``path_part_id`` is the underlying path part (kept for approval-state / path-part lookups). Route on ``part_type`` to pick the API that takes ``id``: ``DOCUMENT`` → download_document / bulk-download (active version); ``DOCUMENT_VERSION`` → download_document_version (a version-pinned input, e.g. a cloned run's inputs); ``FOLDER`` / ``DATA_SOURCE`` / ``API_CONNECTION`` → list/query via that type's endpoint. Output assets are always ``DOCUMENT``.  ``origin`` tags an input's provenance. A ``DEFINITION_COMMON`` document is surfaced as a ``DOCUMENT`` (resolved from its pinned version to the parent document) so it routes to the doc page like a run-picked reference.
+    One input or output file/reference of a run, actionable in one call.  ``id`` is the PDO id (``path_part.metadata_obj_id``); ``path_part_id`` is the underlying path part (kept for approval-state / path-part lookups). Route on ``part_type`` to pick the API that takes ``id``: ``DOCUMENT`` → download_document / bulk-download (active version), or get_dashboard when its ``document_type`` is ``DASHBOARD``; ``DOCUMENT_VERSION`` → download_document_version (a version-pinned input, e.g. a cloned run's inputs); ``FOLDER`` / ``DATA_SOURCE`` / ``API_CONNECTION`` → list/query via that type's endpoint. Output assets are always ``DOCUMENT``.  ``origin`` tags an input's provenance. A ``DEFINITION_COMMON`` document is surfaced as a ``DOCUMENT`` (resolved from its pinned version to the parent document) so it routes to the doc page like a run-picked reference.
     """ # noqa: E501
     id: UUID = Field(description="PDO id accepted by the download / list-contents APIs")
     path_part_id: UUID
     name: StrictStr
     part_type: PartType
+    document_type: Optional[DocumentType] = None
     materialized_path: StrictStr
     approval_state: PathPartApprovalState
     origin: Optional[InputOrigin] = None
     publication: Optional[OutputPublication] = Field(default=None, description="Where an output was published, or why its automatic publish failed. ``null`` when it has no live copy and no failure, and on input assets. The copy's ids are null when the caller cannot read it.")
     status: Optional[OutputStatus] = None
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "name", "part_type", "materialized_path", "approval_state", "origin", "publication", "status"]
+    __properties: ClassVar[List[str]] = ["id", "path_part_id", "name", "part_type", "document_type", "materialized_path", "approval_state", "origin", "publication", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +109,7 @@ class WorkflowRunAsset(BaseModel):
             "path_part_id": obj.get("path_part_id"),
             "name": obj.get("name"),
             "part_type": obj.get("part_type"),
+            "document_type": obj.get("document_type"),
             "materialized_path": obj.get("materialized_path"),
             "approval_state": obj.get("approval_state"),
             "origin": obj.get("origin"),

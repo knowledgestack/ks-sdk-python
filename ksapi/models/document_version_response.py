@@ -49,7 +49,8 @@ class DocumentVersionResponse(BaseModel):
     transcript_url: Optional[StrictStr] = Field(default=None, description="Presigned URL (6-hour validity) to the ASR transcript JSON with per-segment start_ms/end_ms/text; null for non-media. Chunks pack many segments into one, so this is what a client reads to follow a recording line by line.")
     page_screenshot_urls: Optional[List[StrictStr]] = Field(default=None, description="Presigned URLs (6-hour validity) to per-page WEBP screenshots in page order: index 0 is page 1, index N-1 is page N. Populated only when the request includes include_page_screenshots=true; null otherwise.")
     system_metadata: Optional[DocumentVersionMetadata] = None
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "version", "name", "parent_path_id", "materialized_path", "system_managed", "tenant_id", "uploader", "created_at", "updated_at", "asset_s3_url", "searchable_preview_url", "cited_asset_s3_url", "fast_plaintext_url", "transcript_url", "page_screenshot_urls", "system_metadata"]
+    usable_as_run_input: Optional[StrictBool] = Field(default=None, description="For a workflow run's output: whether later runs may use this version as an input. True once it is the output's active version, its file is ready, and the output is approved or, needing no approval, its run completed; a dashboard also needs a published version and no unpublished changes. Pinning plays no part. Populated on GET /v1/document_versions/{version_id} and on GET /v1/documents/{document_id}'s active_version, and null on every other response, so null there says nothing. On those two it is null for a version that is no draft at all: one outside every run's outputs, an output ingested in full, or a file output with no pipeline state; later runs take those as any input.")
+    __properties: ClassVar[List[str]] = ["id", "path_part_id", "version", "name", "parent_path_id", "materialized_path", "system_managed", "tenant_id", "uploader", "created_at", "updated_at", "asset_s3_url", "searchable_preview_url", "cited_asset_s3_url", "fast_plaintext_url", "transcript_url", "page_screenshot_urls", "system_metadata", "usable_as_run_input"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -131,6 +132,11 @@ class DocumentVersionResponse(BaseModel):
         if self.page_screenshot_urls is None and "page_screenshot_urls" in self.model_fields_set:
             _dict['page_screenshot_urls'] = None
 
+        # set to None if usable_as_run_input (nullable) is None
+        # and model_fields_set contains the field
+        if self.usable_as_run_input is None and "usable_as_run_input" in self.model_fields_set:
+            _dict['usable_as_run_input'] = None
+
         return _dict
 
     @classmethod
@@ -160,7 +166,8 @@ class DocumentVersionResponse(BaseModel):
             "fast_plaintext_url": obj.get("fast_plaintext_url"),
             "transcript_url": obj.get("transcript_url"),
             "page_screenshot_urls": obj.get("page_screenshot_urls"),
-            "system_metadata": DocumentVersionMetadata.from_dict(obj["system_metadata"]) if obj.get("system_metadata") is not None else None
+            "system_metadata": DocumentVersionMetadata.from_dict(obj["system_metadata"]) if obj.get("system_metadata") is not None else None,
+            "usable_as_run_input": obj.get("usable_as_run_input")
         })
         return _obj
 

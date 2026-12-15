@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from ksapi.models.enriched_citation import EnrichedCitation
+from ksapi.models.enriched_dashboard_tile_citation import EnrichedDashboardTileCitation
 from ksapi.models.resolved_reference_output import ResolvedReferenceOutput
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +35,8 @@ class EnrichedThreadMessageContent(BaseModel):
     is_error: Optional[StrictBool] = Field(default=None, description="Whether this message represents a terminal assistant error")
     citations: Optional[List[EnrichedCitation]] = Field(default=None, description="A list of citations with document context")
     references: Optional[List[ResolvedReferenceOutput]] = Field(default=None, description="Resolved inline references attached to this message")
-    __properties: ClassVar[List[str]] = ["text", "is_interrupted", "is_error", "citations", "references"]
+    dashboard_citations: Optional[List[EnrichedDashboardTileCitation]] = Field(default=None, description="Dashboard tiles the message cites, each as it was when queried. Only those whose dashboard the reader can read; the text carries a [dashboard:<receipt_id>] marker for each")
+    __properties: ClassVar[List[str]] = ["text", "is_interrupted", "is_error", "citations", "references", "dashboard_citations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +89,12 @@ class EnrichedThreadMessageContent(BaseModel):
             for _item_references in self.references:
                 _items.append(_item_references.to_dict() if _item_references is not None else None)
             _dict['references'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in dashboard_citations (list)
+        _items = []
+        if self.dashboard_citations:
+            for _item_dashboard_citations in self.dashboard_citations:
+                _items.append(_item_dashboard_citations.to_dict() if _item_dashboard_citations is not None else None)
+            _dict['dashboard_citations'] = _items
         # set to None if is_interrupted (nullable) is None
         # and model_fields_set contains the field
         if self.is_interrupted is None and "is_interrupted" in self.model_fields_set:
@@ -107,6 +115,11 @@ class EnrichedThreadMessageContent(BaseModel):
         if self.references is None and "references" in self.model_fields_set:
             _dict['references'] = None
 
+        # set to None if dashboard_citations (nullable) is None
+        # and model_fields_set contains the field
+        if self.dashboard_citations is None and "dashboard_citations" in self.model_fields_set:
+            _dict['dashboard_citations'] = None
+
         return _dict
 
     @classmethod
@@ -123,7 +136,8 @@ class EnrichedThreadMessageContent(BaseModel):
             "is_interrupted": obj.get("is_interrupted"),
             "is_error": obj.get("is_error"),
             "citations": [EnrichedCitation.from_dict(_item) for _item in obj["citations"]] if obj.get("citations") is not None else None,
-            "references": [ResolvedReferenceOutput.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None
+            "references": [ResolvedReferenceOutput.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None,
+            "dashboard_citations": [EnrichedDashboardTileCitation.from_dict(_item) for _item in obj["dashboard_citations"]] if obj.get("dashboard_citations") is not None else None
         })
         return _obj
 

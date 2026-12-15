@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from ksapi.models.citation import Citation
+from ksapi.models.dashboard_tile_citation import DashboardTileCitation
 from ksapi.models.resolved_reference_input import ResolvedReferenceInput
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,7 +37,8 @@ class ThreadMessageContent(BaseModel):
     is_interrupted: Optional[StrictBool] = Field(default=None, description="Whether the reply contains saved output from an interrupted turn")
     citations: Optional[List[Citation]] = Field(default=None, description="A list of citations from the message")
     references: Optional[List[ResolvedReferenceInput]] = Field(default=None, description="Resolved inline references attached to this message")
-    __properties: ClassVar[List[str]] = ["text", "is_error", "turn_id", "is_interrupted", "citations", "references"]
+    dashboard_citations: Optional[List[DashboardTileCitation]] = Field(default=None, description="Dashboard tiles the message cites, one per [dashboard:...] marker")
+    __properties: ClassVar[List[str]] = ["text", "is_error", "turn_id", "is_interrupted", "citations", "references", "dashboard_citations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +91,12 @@ class ThreadMessageContent(BaseModel):
             for _item_references in self.references:
                 _items.append(_item_references.to_dict() if _item_references is not None else None)
             _dict['references'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in dashboard_citations (list)
+        _items = []
+        if self.dashboard_citations:
+            for _item_dashboard_citations in self.dashboard_citations:
+                _items.append(_item_dashboard_citations.to_dict() if _item_dashboard_citations is not None else None)
+            _dict['dashboard_citations'] = _items
         # set to None if is_error (nullable) is None
         # and model_fields_set contains the field
         if self.is_error is None and "is_error" in self.model_fields_set:
@@ -114,6 +122,11 @@ class ThreadMessageContent(BaseModel):
         if self.references is None and "references" in self.model_fields_set:
             _dict['references'] = None
 
+        # set to None if dashboard_citations (nullable) is None
+        # and model_fields_set contains the field
+        if self.dashboard_citations is None and "dashboard_citations" in self.model_fields_set:
+            _dict['dashboard_citations'] = None
+
         return _dict
 
     @classmethod
@@ -131,7 +144,8 @@ class ThreadMessageContent(BaseModel):
             "turn_id": obj.get("turn_id"),
             "is_interrupted": obj.get("is_interrupted"),
             "citations": [Citation.from_dict(_item) for _item in obj["citations"]] if obj.get("citations") is not None else None,
-            "references": [ResolvedReferenceInput.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None
+            "references": [ResolvedReferenceInput.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None,
+            "dashboard_citations": [DashboardTileCitation.from_dict(_item) for _item in obj["dashboard_citations"]] if obj.get("dashboard_citations") is not None else None
         })
         return _obj
 

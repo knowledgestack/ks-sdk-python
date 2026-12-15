@@ -42,6 +42,7 @@ class TestDocumentVersionMetadata(unittest.TestCase):
                 fast_plaintext_s3 = '',
                 transcript_s3 = '',
                 hash = '',
+                change_note = '',
                 index_activation = ksapi.models.index_activation.IndexActivation(
                     revision = 56, 
                     active = True, ),

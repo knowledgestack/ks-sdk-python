@@ -124,6 +124,34 @@ class TestDataSourcesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_get_spreadsheet_table(self) -> None:
+        """Test case for get_spreadsheet_table
+
+        Get Spreadsheet Table Handler
+        """
+        pass
+
+    def test_get_spreadsheet_table_sync(self) -> None:
+        """Test case for get_spreadsheet_table (synchronous)
+
+        Get Spreadsheet Table Handler
+        """
+        pass
+
+    async def test_land_spreadsheet_table(self) -> None:
+        """Test case for land_spreadsheet_table
+
+        Land Spreadsheet Table Handler
+        """
+        pass
+
+    def test_land_spreadsheet_table_sync(self) -> None:
+        """Test case for land_spreadsheet_table (synchronous)
+
+        Land Spreadsheet Table Handler
+        """
+        pass
+
     async def test_list_data_source_schemas(self) -> None:
         """Test case for list_data_source_schemas
 
@@ -177,6 +205,20 @@ class TestDataSourcesApi(unittest.IsolatedAsyncioTestCase):
         """Test case for query_data_source (synchronous)
 
         Query Data Source Handler
+        """
+        pass
+
+    async def test_refresh_spreadsheet_table(self) -> None:
+        """Test case for refresh_spreadsheet_table
+
+        Refresh Spreadsheet Table Handler
+        """
+        pass
+
+    def test_refresh_spreadsheet_table_sync(self) -> None:
+        """Test case for refresh_spreadsheet_table (synchronous)
+
+        Refresh Spreadsheet Table Handler
         """
         pass
 

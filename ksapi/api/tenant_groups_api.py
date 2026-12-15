@@ -2382,7 +2382,7 @@ class TenantGroupsApi:
         self,
         group_id: UUID,
         sort_by: Annotated[Optional[GroupMemberOrder], Field(description="Field to sort members by (default: ADDED_AT)")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on member name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         sort_dir: Annotated[Optional[SortDirection], Field(description="Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions.")] = None,
@@ -2407,7 +2407,7 @@ class TenantGroupsApi:
         :type group_id: UUID
         :param sort_by: Field to sort members by (default: ADDED_AT)
         :type sort_by: GroupMemberOrder
-        :param username_like: Case-insensitive substring filter on member name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param limit: Number of items per page
         :type limit: int
@@ -2471,7 +2471,7 @@ class TenantGroupsApi:
         self,
         group_id: UUID,
         sort_by: Annotated[Optional[GroupMemberOrder], Field(description="Field to sort members by (default: ADDED_AT)")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on member name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         sort_dir: Annotated[Optional[SortDirection], Field(description="Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions.")] = None,
@@ -2496,7 +2496,7 @@ class TenantGroupsApi:
         :type group_id: UUID
         :param sort_by: Field to sort members by (default: ADDED_AT)
         :type sort_by: GroupMemberOrder
-        :param username_like: Case-insensitive substring filter on member name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param limit: Number of items per page
         :type limit: int
@@ -2560,7 +2560,7 @@ class TenantGroupsApi:
         self,
         group_id: UUID,
         sort_by: Annotated[Optional[GroupMemberOrder], Field(description="Field to sort members by (default: ADDED_AT)")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on member name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         sort_dir: Annotated[Optional[SortDirection], Field(description="Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions.")] = None,
@@ -2585,7 +2585,7 @@ class TenantGroupsApi:
         :type group_id: UUID
         :param sort_by: Field to sort members by (default: ADDED_AT)
         :type sort_by: GroupMemberOrder
-        :param username_like: Case-insensitive substring filter on member name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param limit: Number of items per page
         :type limit: int
@@ -2645,7 +2645,7 @@ class TenantGroupsApi:
         self,
         group_id: UUID,
         sort_by: Annotated[Optional[GroupMemberOrder], Field(description="Field to sort members by (default: ADDED_AT)")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on member name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         sort_dir: Annotated[Optional[SortDirection], Field(description="Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions.")] = None,
@@ -2689,7 +2689,7 @@ class TenantGroupsApi:
         self,
         group_id: UUID,
         sort_by: Annotated[Optional[GroupMemberOrder], Field(description="Field to sort members by (default: ADDED_AT)")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on member name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         sort_dir: Annotated[Optional[SortDirection], Field(description="Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions.")] = None,
@@ -2733,7 +2733,7 @@ class TenantGroupsApi:
         self,
         group_id: UUID,
         sort_by: Annotated[Optional[GroupMemberOrder], Field(description="Field to sort members by (default: ADDED_AT)")] = None,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring filter on member name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         sort_dir: Annotated[Optional[SortDirection], Field(description="Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions.")] = None,

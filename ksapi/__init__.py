@@ -14,11 +14,12 @@
 """  # noqa: E501
 
 
-__version__ = "3.47.1"
+__version__ = "3.48.0"
 
 # Define package exports
 __all__ = [
     "AgentApi",
+    "DashboardsApi",
     "DiagnosticsApi",
     "FeedbackApi",
     "MemoryApi",
@@ -157,6 +158,7 @@ __all__ = [
     "CreateApiKeyResponse",
     "CreateChunkLineageRequest",
     "CreateChunkRequest",
+    "CreateDashboardRequest",
     "CreateDataSourceRequest",
     "CreateDocumentRequest",
     "CreateEmailMessageResponse",
@@ -178,6 +180,64 @@ __all__ = [
     "CreateUploadResponse",
     "CreateWorkflowDefinitionRequest",
     "CurrentUserResponse",
+    "DashboardAreaView",
+    "DashboardArrangeTiles",
+    "DashboardBarView",
+    "DashboardChangedIds",
+    "DashboardComboView",
+    "DashboardDataResponse",
+    "DashboardDataset",
+    "DashboardDatasetResult",
+    "DashboardDatasetRun",
+    "DashboardDatasetStatus",
+    "DashboardDiagramView",
+    "DashboardDraftResponse",
+    "DashboardFilter",
+    "DashboardFilterKind",
+    "DashboardFunnelView",
+    "DashboardGaugeView",
+    "DashboardHeatmapView",
+    "DashboardKpiView",
+    "DashboardLayout",
+    "DashboardLineView",
+    "DashboardMissingDataSource",
+    "DashboardMissingTable",
+    "DashboardMoveSection",
+    "DashboardOperation",
+    "DashboardOptionsSource",
+    "DashboardPieView",
+    "DashboardPlaceTiles",
+    "DashboardPlaceholderView",
+    "DashboardPlacement",
+    "DashboardRadarView",
+    "DashboardRangeValue",
+    "DashboardRemoveDataset",
+    "DashboardRemoveFilter",
+    "DashboardRemoveSection",
+    "DashboardRemoveTile",
+    "DashboardResponse",
+    "DashboardScatterView",
+    "DashboardSearchResult",
+    "DashboardSection",
+    "DashboardSetMeta",
+    "DashboardSetSections",
+    "DashboardShareCheckRequest",
+    "DashboardShareCheckResponse",
+    "DashboardShareRecipient",
+    "DashboardSpec",
+    "DashboardTableColumn",
+    "DashboardTableSort",
+    "DashboardTableView",
+    "DashboardTextView",
+    "DashboardTile",
+    "DashboardTileCitation",
+    "DashboardTileSize",
+    "DashboardUnreadableTable",
+    "DashboardUpsertDataset",
+    "DashboardUpsertFilter",
+    "DashboardUpsertTile",
+    "DashboardValueFormat",
+    "DashboardView",
     "DataSourceCatalogResponse",
     "DataSourceDescribeResponse",
     "DataSourceDetailResponse",
@@ -221,6 +281,7 @@ __all__ = [
     "DocxParagraphAnchorInput",
     "DocxParagraphAnchorOutput",
     "DownloadArtifact",
+    "EditDashboardDraftRequest",
     "EditMemoryChunkRequest",
     "EmailAccessToken",
     "EmailAttachmentError",
@@ -248,6 +309,7 @@ __all__ = [
     "EmailUnfinishedRequest",
     "EmailVerificationRequest",
     "EnrichedCitation",
+    "EnrichedDashboardTileCitation",
     "EnrichedThreadMessageContent",
     "EntitlementDefinitionResponse",
     "EntitlementError",
@@ -311,6 +373,7 @@ __all__ = [
     "KbSummaryResponse",
     "KbTimeseriesResponse",
     "LabeledSeries",
+    "LandSpreadsheetTableRequest",
     "LastRunSummary",
     "LeaderboardEntry",
     "LineageEdgeResponse",
@@ -403,11 +466,13 @@ __all__ = [
     "PolygonReference",
     "ProposeMemoryChunkRequest",
     "PublicationLink",
+    "PublishDashboardRequest",
     "PublishFailureCode",
     "PublishOutputRequest",
     "PublishedCopies",
     "PublishedCopiesChoice",
     "PublishedCopy",
+    "QueryDashboardDataRequest",
     "RateLimit",
     "RateLimitUsage",
     "ReasoningPart",
@@ -443,6 +508,8 @@ __all__ = [
     "ScheduledChange",
     "ScoredChunkResponse",
     "SealedBy",
+    "SearchDashboardsRequest",
+    "SearchDashboardsResponse",
     "SearchItemsResponse",
     "SearchSkillsRequest",
     "SearchSkillsResponse",
@@ -473,6 +540,11 @@ __all__ = [
     "SortDirection",
     "SourceConfigSummary",
     "SourceType",
+    "SpreadsheetColumn",
+    "SpreadsheetColumnRequest",
+    "SpreadsheetColumnType",
+    "SpreadsheetTableResponse",
+    "SpreadsheetTableStatus",
     "StartAuthorizationResponse",
     "StartWorkflowRunRequest",
     "Step",
@@ -595,6 +667,7 @@ __all__ = [
 
 # import apis into sdk package
 from ksapi.api.agent_api import AgentApi as AgentApi
+from ksapi.api.dashboards_api import DashboardsApi as DashboardsApi
 from ksapi.api.diagnostics_api import DiagnosticsApi as DiagnosticsApi
 from ksapi.api.feedback_api import FeedbackApi as FeedbackApi
 from ksapi.api.memory_api import MemoryApi as MemoryApi
@@ -737,6 +810,7 @@ from ksapi.models.create_api_key_request import CreateApiKeyRequest as CreateApi
 from ksapi.models.create_api_key_response import CreateApiKeyResponse as CreateApiKeyResponse
 from ksapi.models.create_chunk_lineage_request import CreateChunkLineageRequest as CreateChunkLineageRequest
 from ksapi.models.create_chunk_request import CreateChunkRequest as CreateChunkRequest
+from ksapi.models.create_dashboard_request import CreateDashboardRequest as CreateDashboardRequest
 from ksapi.models.create_data_source_request import CreateDataSourceRequest as CreateDataSourceRequest
 from ksapi.models.create_document_request import CreateDocumentRequest as CreateDocumentRequest
 from ksapi.models.create_email_message_response import CreateEmailMessageResponse as CreateEmailMessageResponse
@@ -758,6 +832,64 @@ from ksapi.models.create_upload_request import CreateUploadRequest as CreateUplo
 from ksapi.models.create_upload_response import CreateUploadResponse as CreateUploadResponse
 from ksapi.models.create_workflow_definition_request import CreateWorkflowDefinitionRequest as CreateWorkflowDefinitionRequest
 from ksapi.models.current_user_response import CurrentUserResponse as CurrentUserResponse
+from ksapi.models.dashboard_area_view import DashboardAreaView as DashboardAreaView
+from ksapi.models.dashboard_arrange_tiles import DashboardArrangeTiles as DashboardArrangeTiles
+from ksapi.models.dashboard_bar_view import DashboardBarView as DashboardBarView
+from ksapi.models.dashboard_changed_ids import DashboardChangedIds as DashboardChangedIds
+from ksapi.models.dashboard_combo_view import DashboardComboView as DashboardComboView
+from ksapi.models.dashboard_data_response import DashboardDataResponse as DashboardDataResponse
+from ksapi.models.dashboard_dataset import DashboardDataset as DashboardDataset
+from ksapi.models.dashboard_dataset_result import DashboardDatasetResult as DashboardDatasetResult
+from ksapi.models.dashboard_dataset_run import DashboardDatasetRun as DashboardDatasetRun
+from ksapi.models.dashboard_dataset_status import DashboardDatasetStatus as DashboardDatasetStatus
+from ksapi.models.dashboard_diagram_view import DashboardDiagramView as DashboardDiagramView
+from ksapi.models.dashboard_draft_response import DashboardDraftResponse as DashboardDraftResponse
+from ksapi.models.dashboard_filter import DashboardFilter as DashboardFilter
+from ksapi.models.dashboard_filter_kind import DashboardFilterKind as DashboardFilterKind
+from ksapi.models.dashboard_funnel_view import DashboardFunnelView as DashboardFunnelView
+from ksapi.models.dashboard_gauge_view import DashboardGaugeView as DashboardGaugeView
+from ksapi.models.dashboard_heatmap_view import DashboardHeatmapView as DashboardHeatmapView
+from ksapi.models.dashboard_kpi_view import DashboardKpiView as DashboardKpiView
+from ksapi.models.dashboard_layout import DashboardLayout as DashboardLayout
+from ksapi.models.dashboard_line_view import DashboardLineView as DashboardLineView
+from ksapi.models.dashboard_missing_data_source import DashboardMissingDataSource as DashboardMissingDataSource
+from ksapi.models.dashboard_missing_table import DashboardMissingTable as DashboardMissingTable
+from ksapi.models.dashboard_move_section import DashboardMoveSection as DashboardMoveSection
+from ksapi.models.dashboard_operation import DashboardOperation as DashboardOperation
+from ksapi.models.dashboard_options_source import DashboardOptionsSource as DashboardOptionsSource
+from ksapi.models.dashboard_pie_view import DashboardPieView as DashboardPieView
+from ksapi.models.dashboard_place_tiles import DashboardPlaceTiles as DashboardPlaceTiles
+from ksapi.models.dashboard_placeholder_view import DashboardPlaceholderView as DashboardPlaceholderView
+from ksapi.models.dashboard_placement import DashboardPlacement as DashboardPlacement
+from ksapi.models.dashboard_radar_view import DashboardRadarView as DashboardRadarView
+from ksapi.models.dashboard_range_value import DashboardRangeValue as DashboardRangeValue
+from ksapi.models.dashboard_remove_dataset import DashboardRemoveDataset as DashboardRemoveDataset
+from ksapi.models.dashboard_remove_filter import DashboardRemoveFilter as DashboardRemoveFilter
+from ksapi.models.dashboard_remove_section import DashboardRemoveSection as DashboardRemoveSection
+from ksapi.models.dashboard_remove_tile import DashboardRemoveTile as DashboardRemoveTile
+from ksapi.models.dashboard_response import DashboardResponse as DashboardResponse
+from ksapi.models.dashboard_scatter_view import DashboardScatterView as DashboardScatterView
+from ksapi.models.dashboard_search_result import DashboardSearchResult as DashboardSearchResult
+from ksapi.models.dashboard_section import DashboardSection as DashboardSection
+from ksapi.models.dashboard_set_meta import DashboardSetMeta as DashboardSetMeta
+from ksapi.models.dashboard_set_sections import DashboardSetSections as DashboardSetSections
+from ksapi.models.dashboard_share_check_request import DashboardShareCheckRequest as DashboardShareCheckRequest
+from ksapi.models.dashboard_share_check_response import DashboardShareCheckResponse as DashboardShareCheckResponse
+from ksapi.models.dashboard_share_recipient import DashboardShareRecipient as DashboardShareRecipient
+from ksapi.models.dashboard_spec import DashboardSpec as DashboardSpec
+from ksapi.models.dashboard_table_column import DashboardTableColumn as DashboardTableColumn
+from ksapi.models.dashboard_table_sort import DashboardTableSort as DashboardTableSort
+from ksapi.models.dashboard_table_view import DashboardTableView as DashboardTableView
+from ksapi.models.dashboard_text_view import DashboardTextView as DashboardTextView
+from ksapi.models.dashboard_tile import DashboardTile as DashboardTile
+from ksapi.models.dashboard_tile_citation import DashboardTileCitation as DashboardTileCitation
+from ksapi.models.dashboard_tile_size import DashboardTileSize as DashboardTileSize
+from ksapi.models.dashboard_unreadable_table import DashboardUnreadableTable as DashboardUnreadableTable
+from ksapi.models.dashboard_upsert_dataset import DashboardUpsertDataset as DashboardUpsertDataset
+from ksapi.models.dashboard_upsert_filter import DashboardUpsertFilter as DashboardUpsertFilter
+from ksapi.models.dashboard_upsert_tile import DashboardUpsertTile as DashboardUpsertTile
+from ksapi.models.dashboard_value_format import DashboardValueFormat as DashboardValueFormat
+from ksapi.models.dashboard_view import DashboardView as DashboardView
 from ksapi.models.data_source_catalog_response import DataSourceCatalogResponse as DataSourceCatalogResponse
 from ksapi.models.data_source_describe_response import DataSourceDescribeResponse as DataSourceDescribeResponse
 from ksapi.models.data_source_detail_response import DataSourceDetailResponse as DataSourceDetailResponse
@@ -801,6 +933,7 @@ from ksapi.models.document_version_response import DocumentVersionResponse as Do
 from ksapi.models.docx_paragraph_anchor_input import DocxParagraphAnchorInput as DocxParagraphAnchorInput
 from ksapi.models.docx_paragraph_anchor_output import DocxParagraphAnchorOutput as DocxParagraphAnchorOutput
 from ksapi.models.download_artifact import DownloadArtifact as DownloadArtifact
+from ksapi.models.edit_dashboard_draft_request import EditDashboardDraftRequest as EditDashboardDraftRequest
 from ksapi.models.edit_memory_chunk_request import EditMemoryChunkRequest as EditMemoryChunkRequest
 from ksapi.models.email_access_token import EmailAccessToken as EmailAccessToken
 from ksapi.models.email_attachment_error import EmailAttachmentError as EmailAttachmentError
@@ -828,6 +961,7 @@ from ksapi.models.email_thread_response import EmailThreadResponse as EmailThrea
 from ksapi.models.email_unfinished_request import EmailUnfinishedRequest as EmailUnfinishedRequest
 from ksapi.models.email_verification_request import EmailVerificationRequest as EmailVerificationRequest
 from ksapi.models.enriched_citation import EnrichedCitation as EnrichedCitation
+from ksapi.models.enriched_dashboard_tile_citation import EnrichedDashboardTileCitation as EnrichedDashboardTileCitation
 from ksapi.models.enriched_thread_message_content import EnrichedThreadMessageContent as EnrichedThreadMessageContent
 from ksapi.models.entitlement_definition_response import EntitlementDefinitionResponse as EntitlementDefinitionResponse
 from ksapi.models.entitlement_error import EntitlementError as EntitlementError
@@ -891,6 +1025,7 @@ from ksapi.models.kb_metric import KbMetric as KbMetric
 from ksapi.models.kb_summary_response import KbSummaryResponse as KbSummaryResponse
 from ksapi.models.kb_timeseries_response import KbTimeseriesResponse as KbTimeseriesResponse
 from ksapi.models.labeled_series import LabeledSeries as LabeledSeries
+from ksapi.models.land_spreadsheet_table_request import LandSpreadsheetTableRequest as LandSpreadsheetTableRequest
 from ksapi.models.last_run_summary import LastRunSummary as LastRunSummary
 from ksapi.models.leaderboard_entry import LeaderboardEntry as LeaderboardEntry
 from ksapi.models.lineage_edge_response import LineageEdgeResponse as LineageEdgeResponse
@@ -983,11 +1118,13 @@ from ksapi.models.polygon import Polygon as Polygon
 from ksapi.models.polygon_reference import PolygonReference as PolygonReference
 from ksapi.models.propose_memory_chunk_request import ProposeMemoryChunkRequest as ProposeMemoryChunkRequest
 from ksapi.models.publication_link import PublicationLink as PublicationLink
+from ksapi.models.publish_dashboard_request import PublishDashboardRequest as PublishDashboardRequest
 from ksapi.models.publish_failure_code import PublishFailureCode as PublishFailureCode
 from ksapi.models.publish_output_request import PublishOutputRequest as PublishOutputRequest
 from ksapi.models.published_copies import PublishedCopies as PublishedCopies
 from ksapi.models.published_copies_choice import PublishedCopiesChoice as PublishedCopiesChoice
 from ksapi.models.published_copy import PublishedCopy as PublishedCopy
+from ksapi.models.query_dashboard_data_request import QueryDashboardDataRequest as QueryDashboardDataRequest
 from ksapi.models.rate_limit import RateLimit as RateLimit
 from ksapi.models.rate_limit_usage import RateLimitUsage as RateLimitUsage
 from ksapi.models.reasoning_part import ReasoningPart as ReasoningPart
@@ -1023,6 +1160,8 @@ from ksapi.models.schedule_cadence import ScheduleCadence as ScheduleCadence
 from ksapi.models.scheduled_change import ScheduledChange as ScheduledChange
 from ksapi.models.scored_chunk_response import ScoredChunkResponse as ScoredChunkResponse
 from ksapi.models.sealed_by import SealedBy as SealedBy
+from ksapi.models.search_dashboards_request import SearchDashboardsRequest as SearchDashboardsRequest
+from ksapi.models.search_dashboards_response import SearchDashboardsResponse as SearchDashboardsResponse
 from ksapi.models.search_items_response import SearchItemsResponse as SearchItemsResponse
 from ksapi.models.search_skills_request import SearchSkillsRequest as SearchSkillsRequest
 from ksapi.models.search_skills_response import SearchSkillsResponse as SearchSkillsResponse
@@ -1053,6 +1192,11 @@ from ksapi.models.skill_version_response import SkillVersionResponse as SkillVer
 from ksapi.models.sort_direction import SortDirection as SortDirection
 from ksapi.models.source_config_summary import SourceConfigSummary as SourceConfigSummary
 from ksapi.models.source_type import SourceType as SourceType
+from ksapi.models.spreadsheet_column import SpreadsheetColumn as SpreadsheetColumn
+from ksapi.models.spreadsheet_column_request import SpreadsheetColumnRequest as SpreadsheetColumnRequest
+from ksapi.models.spreadsheet_column_type import SpreadsheetColumnType as SpreadsheetColumnType
+from ksapi.models.spreadsheet_table_response import SpreadsheetTableResponse as SpreadsheetTableResponse
+from ksapi.models.spreadsheet_table_status import SpreadsheetTableStatus as SpreadsheetTableStatus
 from ksapi.models.start_authorization_response import StartAuthorizationResponse as StartAuthorizationResponse
 from ksapi.models.start_workflow_run_request import StartWorkflowRunRequest as StartWorkflowRunRequest
 from ksapi.models.step import Step as Step

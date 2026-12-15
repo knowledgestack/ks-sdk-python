@@ -2024,7 +2024,7 @@ class PathPartsApi:
     async def get_path_part_subtree_chunks(
         self,
         path_part_id: UUID,
-        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill cards only")] = None,
+        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill/dashboard cards only")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2040,11 +2040,11 @@ class PathPartsApi:
     ) -> SubtreeChunksResponse:
         """Get Path Part Subtree Chunks Handler
 
-        Resolve hierarchy metadata for chunk, table and skill points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks=false to avoid rewriting document chunks.
+        Resolve hierarchy metadata for chunk, table, skill and dashboard points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks=false to avoid rewriting document chunks.
 
         :param path_part_id: (required)
         :type path_part_id: UUID
-        :param include_chunks: Include document chunks; false resolves table/skill cards only
+        :param include_chunks: Include document chunks; false resolves table/skill/dashboard cards only
         :type include_chunks: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2097,7 +2097,7 @@ class PathPartsApi:
     async def get_path_part_subtree_chunks_with_http_info(
         self,
         path_part_id: UUID,
-        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill cards only")] = None,
+        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill/dashboard cards only")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2113,11 +2113,11 @@ class PathPartsApi:
     ) -> ApiResponse[SubtreeChunksResponse]:
         """Get Path Part Subtree Chunks Handler
 
-        Resolve hierarchy metadata for chunk, table and skill points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks=false to avoid rewriting document chunks.
+        Resolve hierarchy metadata for chunk, table, skill and dashboard points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks=false to avoid rewriting document chunks.
 
         :param path_part_id: (required)
         :type path_part_id: UUID
-        :param include_chunks: Include document chunks; false resolves table/skill cards only
+        :param include_chunks: Include document chunks; false resolves table/skill/dashboard cards only
         :type include_chunks: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2170,7 +2170,7 @@ class PathPartsApi:
     async def get_path_part_subtree_chunks_without_preload_content(
         self,
         path_part_id: UUID,
-        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill cards only")] = None,
+        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill/dashboard cards only")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2186,11 +2186,11 @@ class PathPartsApi:
     ) -> RESTResponseType:
         """Get Path Part Subtree Chunks Handler
 
-        Resolve hierarchy metadata for chunk, table and skill points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks=false to avoid rewriting document chunks.
+        Resolve hierarchy metadata for chunk, table, skill and dashboard points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks=false to avoid rewriting document chunks.
 
         :param path_part_id: (required)
         :type path_part_id: UUID
-        :param include_chunks: Include document chunks; false resolves table/skill cards only
+        :param include_chunks: Include document chunks; false resolves table/skill/dashboard cards only
         :type include_chunks: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2239,7 +2239,7 @@ class PathPartsApi:
     def get_path_part_subtree_chunks_sync(
         self,
         path_part_id: UUID,
-        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill cards only")] = None,
+        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill/dashboard cards only")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2275,7 +2275,7 @@ class PathPartsApi:
     def get_path_part_subtree_chunks_sync_with_http_info(
         self,
         path_part_id: UUID,
-        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill cards only")] = None,
+        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill/dashboard cards only")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2311,7 +2311,7 @@ class PathPartsApi:
     def get_path_part_subtree_chunks_sync_without_preload_content(
         self,
         path_part_id: UUID,
-        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill cards only")] = None,
+        include_chunks: Annotated[Optional[StrictBool], Field(description="Include document chunks; false resolves table/skill/dashboard cards only")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],

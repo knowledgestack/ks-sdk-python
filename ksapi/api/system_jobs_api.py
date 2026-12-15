@@ -2287,7 +2287,7 @@ class SystemJobsApi:
     @validate_call
     async def list_dv_workflow_uploaders(
         self,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the first or last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         _request_timeout: Union[
@@ -2307,7 +2307,7 @@ class SystemJobsApi:
 
         People who uploaded a version the caller can list, for the uploader filter.  Scoped like ``list_dv_workflows``: USER only counts versions under readable paths.
 
-        :param username_like: Case-insensitive substring of the first or last name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param limit: Number of items per page
         :type limit: int
@@ -2364,7 +2364,7 @@ class SystemJobsApi:
     @validate_call
     async def list_dv_workflow_uploaders_with_http_info(
         self,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the first or last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         _request_timeout: Union[
@@ -2384,7 +2384,7 @@ class SystemJobsApi:
 
         People who uploaded a version the caller can list, for the uploader filter.  Scoped like ``list_dv_workflows``: USER only counts versions under readable paths.
 
-        :param username_like: Case-insensitive substring of the first or last name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param limit: Number of items per page
         :type limit: int
@@ -2441,7 +2441,7 @@ class SystemJobsApi:
     @validate_call
     async def list_dv_workflow_uploaders_without_preload_content(
         self,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the first or last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         _request_timeout: Union[
@@ -2461,7 +2461,7 @@ class SystemJobsApi:
 
         People who uploaded a version the caller can list, for the uploader filter.  Scoped like ``list_dv_workflows``: USER only counts versions under readable paths.
 
-        :param username_like: Case-insensitive substring of the first or last name
+        :param username_like: Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')
         :type username_like: str
         :param limit: Number of items per page
         :type limit: int
@@ -2514,7 +2514,7 @@ class SystemJobsApi:
     @validate_call
     def list_dv_workflow_uploaders_sync(
         self,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the first or last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         _request_timeout: Union[
@@ -2552,7 +2552,7 @@ class SystemJobsApi:
     @validate_call
     def list_dv_workflow_uploaders_sync_with_http_info(
         self,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the first or last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         _request_timeout: Union[
@@ -2590,7 +2590,7 @@ class SystemJobsApi:
     @validate_call
     def list_dv_workflow_uploaders_sync_without_preload_content(
         self,
-        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the first or last name")] = None,
+        username_like: Annotated[Optional[StrictStr], Field(description="Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳')")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of items per page")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]], Field(description="Number of items to skip")] = None,
         _request_timeout: Union[

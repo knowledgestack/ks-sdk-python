@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from ksapi.models.index_activation import IndexActivation
 from ksapi.models.information_statistics import InformationStatistics
 from ksapi.models.pipeline_state import PipelineState
@@ -38,6 +39,7 @@ class DocumentVersionMetadata(BaseModel):
     fast_plaintext_s3: Optional[StrictStr] = Field(default=None, description="S3 URL to the fast plaintext export of the document")
     transcript_s3: Optional[StrictStr] = Field(default=None, description="S3 URI of the ASR transcript JSON (per-segment start_ms/end_ms/text); null for non-media. Chunks carry timings too, but at merged-chunk granularity, so this is the only per-segment source.")
     hash: Optional[StrictStr] = Field(default=None, description="Base64-encoded SHA256 hash of the uploaded source file")
+    change_note: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="What this version changes, in its author's words; set when a dashboard is published, null for other versions")
     index_activation: Optional[IndexActivation] = None
     pipeline_state: Optional[PipelineState] = Field(default=None, description="Current state of the ingestion pipeline workflow")
     total_pages: Optional[StrictInt] = Field(default=None, description="Total number of pages in the document")
@@ -59,7 +61,7 @@ class DocumentVersionMetadata(BaseModel):
     file_md5: Optional[StrictStr] = Field(default='UNSET', description="MD5 of source bytes; 'UNSET' for pre-Phase-2 docs, real hex digest after first prep run")
     idempotency_key: Optional[StrictStr] = Field(default=None, description="Opt-in create key. A repeat ingest with the same key at the same (parent, name) replays this document instead of colliding — makes a ZIP fan-out member retry idempotent.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["source_s3", "cleaned_source_s3", "preconversion_source_s3", "cited_source_s3", "fast_plaintext_s3", "transcript_s3", "hash", "index_activation", "pipeline_state", "total_pages", "total_sections", "total_chunks", "duration_ms", "language", "segment_count", "total_formulas", "xlsx_parse_result_s3", "xlsx_named_ranges", "xlsx_kpi_catalog", "citation_anchors", "information_statistics", "quota_charged", "quota_page_count", "quota_media_seconds", "quota_idempotency_key", "file_md5", "idempotency_key"]
+    __properties: ClassVar[List[str]] = ["source_s3", "cleaned_source_s3", "preconversion_source_s3", "cited_source_s3", "fast_plaintext_s3", "transcript_s3", "hash", "change_note", "index_activation", "pipeline_state", "total_pages", "total_sections", "total_chunks", "duration_ms", "language", "segment_count", "total_formulas", "xlsx_parse_result_s3", "xlsx_named_ranges", "xlsx_kpi_catalog", "citation_anchors", "information_statistics", "quota_charged", "quota_page_count", "quota_media_seconds", "quota_idempotency_key", "file_md5", "idempotency_key"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -159,6 +161,11 @@ class DocumentVersionMetadata(BaseModel):
         if self.hash is None and "hash" in self.model_fields_set:
             _dict['hash'] = None
 
+        # set to None if change_note (nullable) is None
+        # and model_fields_set contains the field
+        if self.change_note is None and "change_note" in self.model_fields_set:
+            _dict['change_note'] = None
+
         # set to None if index_activation (nullable) is None
         # and model_fields_set contains the field
         if self.index_activation is None and "index_activation" in self.model_fields_set:
@@ -253,6 +260,7 @@ class DocumentVersionMetadata(BaseModel):
             "fast_plaintext_s3": obj.get("fast_plaintext_s3"),
             "transcript_s3": obj.get("transcript_s3"),
             "hash": obj.get("hash"),
+            "change_note": obj.get("change_note"),
             "index_activation": IndexActivation.from_dict(obj["index_activation"]) if obj.get("index_activation") is not None else None,
             "pipeline_state": PipelineState.from_dict(obj["pipeline_state"]) if obj.get("pipeline_state") is not None else None,
             "total_pages": obj.get("total_pages"),

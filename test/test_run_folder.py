@@ -44,6 +44,7 @@ class TestRunFolder(unittest.TestCase):
                         path_part_id = '', 
                         name = '', 
                         part_type = 'FOLDER', 
+                        document_type = 'PDF', 
                         materialized_path = '', 
                         approval_state = 'not_required', 
                         origin = 'DEFINITION_COMMON', 
