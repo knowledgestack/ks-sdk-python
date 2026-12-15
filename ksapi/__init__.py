@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.48.0"
+__version__ = "3.49.0"
 
 # Define package exports
 __all__ = [
@@ -56,6 +56,7 @@ __all__ = [
     "FoldersApi",
     "InvitesApi",
     "MailCredentialsApi",
+    "NotificationsApi",
     "PathPartApprovalsApi",
     "PathPartsApi",
     "PinsApi",
@@ -380,12 +381,14 @@ __all__ = [
     "LineageGraphResponse",
     "LineageNodeResponse",
     "ListedItem",
+    "LocalizedTextResponse",
     "LocationInner",
     "MailCredentialListResponse",
     "MailCredentialOption",
     "MailCredentialResponse",
     "MailEmbedState",
     "MailIngestionState",
+    "MarkAllNotificationsReadResponse",
     "MembershipResponse",
     "MemoryBodyResponse",
     "MemoryEntryResponse",
@@ -397,6 +400,14 @@ __all__ = [
     "ModelTableResult",
     "NetworkClass",
     "NonFilesystemReferenceType",
+    "NotificationCategoryResponse",
+    "NotificationChannelResponse",
+    "NotificationPreferenceResponse",
+    "NotificationPreferenceUpdate",
+    "NotificationPreferencesResponse",
+    "NotificationResponse",
+    "NotificationSubjectResponse",
+    "NotificationTypeResponse",
     "OnboardingState",
     "OnboardingStateUpdate",
     "OnboardingStep",
@@ -420,6 +431,7 @@ __all__ = [
     "PaginatedResponseListedItem",
     "PaginatedResponseMembershipResponse",
     "PaginatedResponseMemoryEntryResponse",
+    "PaginatedResponseNotificationResponse",
     "PaginatedResponsePathPartResponse",
     "PaginatedResponsePendingMemoryChunkResponse",
     "PaginatedResponsePermissionResponse",
@@ -600,6 +612,7 @@ __all__ = [
     "TrashItemResponse",
     "TurnResponseWrite",
     "UnfinishedMail",
+    "UnreadNotificationCountResponse",
     "UpdateApiConnectionRequest",
     "UpdateChunkContentRequest",
     "UpdateChunkMetadataRequest",
@@ -612,6 +625,7 @@ __all__ = [
     "UpdateGroupRequest",
     "UpdateInviteRequest",
     "UpdateMailCredentialRequest",
+    "UpdateNotificationPreferencesRequest",
     "UpdatePermissionRequest",
     "UpdateSectionRequest",
     "UpdateSkillRequest",
@@ -704,6 +718,7 @@ from ksapi.api.features_api import FeaturesApi as FeaturesApi
 from ksapi.api.folders_api import FoldersApi as FoldersApi
 from ksapi.api.invites_api import InvitesApi as InvitesApi
 from ksapi.api.mail_credentials_api import MailCredentialsApi as MailCredentialsApi
+from ksapi.api.notifications_api import NotificationsApi as NotificationsApi
 from ksapi.api.path_part_approvals_api import PathPartApprovalsApi as PathPartApprovalsApi
 from ksapi.api.path_parts_api import PathPartsApi as PathPartsApi
 from ksapi.api.pins_api import PinsApi as PinsApi
@@ -1032,12 +1047,14 @@ from ksapi.models.lineage_edge_response import LineageEdgeResponse as LineageEdg
 from ksapi.models.lineage_graph_response import LineageGraphResponse as LineageGraphResponse
 from ksapi.models.lineage_node_response import LineageNodeResponse as LineageNodeResponse
 from ksapi.models.listed_item import ListedItem as ListedItem
+from ksapi.models.localized_text_response import LocalizedTextResponse as LocalizedTextResponse
 from ksapi.models.location_inner import LocationInner as LocationInner
 from ksapi.models.mail_credential_list_response import MailCredentialListResponse as MailCredentialListResponse
 from ksapi.models.mail_credential_option import MailCredentialOption as MailCredentialOption
 from ksapi.models.mail_credential_response import MailCredentialResponse as MailCredentialResponse
 from ksapi.models.mail_embed_state import MailEmbedState as MailEmbedState
 from ksapi.models.mail_ingestion_state import MailIngestionState as MailIngestionState
+from ksapi.models.mark_all_notifications_read_response import MarkAllNotificationsReadResponse as MarkAllNotificationsReadResponse
 from ksapi.models.membership_response import MembershipResponse as MembershipResponse
 from ksapi.models.memory_body_response import MemoryBodyResponse as MemoryBodyResponse
 from ksapi.models.memory_entry_response import MemoryEntryResponse as MemoryEntryResponse
@@ -1049,6 +1066,14 @@ from ksapi.models.model_table_request import ModelTableRequest as ModelTableRequ
 from ksapi.models.model_table_result import ModelTableResult as ModelTableResult
 from ksapi.models.network_class import NetworkClass as NetworkClass
 from ksapi.models.non_filesystem_reference_type import NonFilesystemReferenceType as NonFilesystemReferenceType
+from ksapi.models.notification_category_response import NotificationCategoryResponse as NotificationCategoryResponse
+from ksapi.models.notification_channel_response import NotificationChannelResponse as NotificationChannelResponse
+from ksapi.models.notification_preference_response import NotificationPreferenceResponse as NotificationPreferenceResponse
+from ksapi.models.notification_preference_update import NotificationPreferenceUpdate as NotificationPreferenceUpdate
+from ksapi.models.notification_preferences_response import NotificationPreferencesResponse as NotificationPreferencesResponse
+from ksapi.models.notification_response import NotificationResponse as NotificationResponse
+from ksapi.models.notification_subject_response import NotificationSubjectResponse as NotificationSubjectResponse
+from ksapi.models.notification_type_response import NotificationTypeResponse as NotificationTypeResponse
 from ksapi.models.onboarding_state import OnboardingState as OnboardingState
 from ksapi.models.onboarding_state_update import OnboardingStateUpdate as OnboardingStateUpdate
 from ksapi.models.onboarding_step import OnboardingStep as OnboardingStep
@@ -1072,6 +1097,7 @@ from ksapi.models.paginated_response_invite_response import PaginatedResponseInv
 from ksapi.models.paginated_response_listed_item import PaginatedResponseListedItem as PaginatedResponseListedItem
 from ksapi.models.paginated_response_membership_response import PaginatedResponseMembershipResponse as PaginatedResponseMembershipResponse
 from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse as PaginatedResponseMemoryEntryResponse
+from ksapi.models.paginated_response_notification_response import PaginatedResponseNotificationResponse as PaginatedResponseNotificationResponse
 from ksapi.models.paginated_response_path_part_response import PaginatedResponsePathPartResponse as PaginatedResponsePathPartResponse
 from ksapi.models.paginated_response_pending_memory_chunk_response import PaginatedResponsePendingMemoryChunkResponse as PaginatedResponsePendingMemoryChunkResponse
 from ksapi.models.paginated_response_permission_response import PaginatedResponsePermissionResponse as PaginatedResponsePermissionResponse
@@ -1252,6 +1278,7 @@ from ksapi.models.trash_item_detail_response import TrashItemDetailResponse as T
 from ksapi.models.trash_item_response import TrashItemResponse as TrashItemResponse
 from ksapi.models.turn_response_write import TurnResponseWrite as TurnResponseWrite
 from ksapi.models.unfinished_mail import UnfinishedMail as UnfinishedMail
+from ksapi.models.unread_notification_count_response import UnreadNotificationCountResponse as UnreadNotificationCountResponse
 from ksapi.models.update_api_connection_request import UpdateApiConnectionRequest as UpdateApiConnectionRequest
 from ksapi.models.update_chunk_content_request import UpdateChunkContentRequest as UpdateChunkContentRequest
 from ksapi.models.update_chunk_metadata_request import UpdateChunkMetadataRequest as UpdateChunkMetadataRequest
@@ -1264,6 +1291,7 @@ from ksapi.models.update_group_permission_request import UpdateGroupPermissionRe
 from ksapi.models.update_group_request import UpdateGroupRequest as UpdateGroupRequest
 from ksapi.models.update_invite_request import UpdateInviteRequest as UpdateInviteRequest
 from ksapi.models.update_mail_credential_request import UpdateMailCredentialRequest as UpdateMailCredentialRequest
+from ksapi.models.update_notification_preferences_request import UpdateNotificationPreferencesRequest as UpdateNotificationPreferencesRequest
 from ksapi.models.update_permission_request import UpdatePermissionRequest as UpdatePermissionRequest
 from ksapi.models.update_section_request import UpdateSectionRequest as UpdateSectionRequest
 from ksapi.models.update_skill_request import UpdateSkillRequest as UpdateSkillRequest

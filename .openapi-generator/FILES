@@ -336,6 +336,7 @@ docs/LineageEdgeResponse.md
 docs/LineageGraphResponse.md
 docs/LineageNodeResponse.md
 docs/ListedItem.md
+docs/LocalizedTextResponse.md
 docs/LocationInner.md
 docs/MailCredentialListResponse.md
 docs/MailCredentialOption.md
@@ -343,6 +344,7 @@ docs/MailCredentialResponse.md
 docs/MailCredentialsApi.md
 docs/MailEmbedState.md
 docs/MailIngestionState.md
+docs/MarkAllNotificationsReadResponse.md
 docs/MembershipResponse.md
 docs/MemoryApi.md
 docs/MemoryBodyResponse.md
@@ -355,6 +357,15 @@ docs/ModelTableRequest.md
 docs/ModelTableResult.md
 docs/NetworkClass.md
 docs/NonFilesystemReferenceType.md
+docs/NotificationCategoryResponse.md
+docs/NotificationChannelResponse.md
+docs/NotificationPreferenceResponse.md
+docs/NotificationPreferenceUpdate.md
+docs/NotificationPreferencesResponse.md
+docs/NotificationResponse.md
+docs/NotificationSubjectResponse.md
+docs/NotificationTypeResponse.md
+docs/NotificationsApi.md
 docs/OnboardingState.md
 docs/OnboardingStateUpdate.md
 docs/OnboardingStep.md
@@ -378,6 +389,7 @@ docs/PaginatedResponseInviteResponse.md
 docs/PaginatedResponseListedItem.md
 docs/PaginatedResponseMembershipResponse.md
 docs/PaginatedResponseMemoryEntryResponse.md
+docs/PaginatedResponseNotificationResponse.md
 docs/PaginatedResponsePathPartResponse.md
 docs/PaginatedResponsePendingMemoryChunkResponse.md
 docs/PaginatedResponsePermissionResponse.md
@@ -571,6 +583,7 @@ docs/TrashItemDetailResponse.md
 docs/TrashItemResponse.md
 docs/TurnResponseWrite.md
 docs/UnfinishedMail.md
+docs/UnreadNotificationCountResponse.md
 docs/UpdateApiConnectionRequest.md
 docs/UpdateChunkContentRequest.md
 docs/UpdateChunkMetadataRequest.md
@@ -583,6 +596,7 @@ docs/UpdateGroupPermissionRequest.md
 docs/UpdateGroupRequest.md
 docs/UpdateInviteRequest.md
 docs/UpdateMailCredentialRequest.md
+docs/UpdateNotificationPreferencesRequest.md
 docs/UpdatePermissionRequest.md
 docs/UpdateSectionRequest.md
 docs/UpdateSkillRequest.md
@@ -673,6 +687,7 @@ ksapi/api/folders_api.py
 ksapi/api/invites_api.py
 ksapi/api/mail_credentials_api.py
 ksapi/api/memory_api.py
+ksapi/api/notifications_api.py
 ksapi/api/path_part_approvals_api.py
 ksapi/api/path_parts_api.py
 ksapi/api/pins_api.py
@@ -1001,12 +1016,14 @@ ksapi/models/lineage_edge_response.py
 ksapi/models/lineage_graph_response.py
 ksapi/models/lineage_node_response.py
 ksapi/models/listed_item.py
+ksapi/models/localized_text_response.py
 ksapi/models/location_inner.py
 ksapi/models/mail_credential_list_response.py
 ksapi/models/mail_credential_option.py
 ksapi/models/mail_credential_response.py
 ksapi/models/mail_embed_state.py
 ksapi/models/mail_ingestion_state.py
+ksapi/models/mark_all_notifications_read_response.py
 ksapi/models/membership_response.py
 ksapi/models/memory_body_response.py
 ksapi/models/memory_entry_response.py
@@ -1018,6 +1035,14 @@ ksapi/models/model_table_request.py
 ksapi/models/model_table_result.py
 ksapi/models/network_class.py
 ksapi/models/non_filesystem_reference_type.py
+ksapi/models/notification_category_response.py
+ksapi/models/notification_channel_response.py
+ksapi/models/notification_preference_response.py
+ksapi/models/notification_preference_update.py
+ksapi/models/notification_preferences_response.py
+ksapi/models/notification_response.py
+ksapi/models/notification_subject_response.py
+ksapi/models/notification_type_response.py
 ksapi/models/onboarding_state.py
 ksapi/models/onboarding_state_update.py
 ksapi/models/onboarding_step.py
@@ -1041,6 +1066,7 @@ ksapi/models/paginated_response_invite_response.py
 ksapi/models/paginated_response_listed_item.py
 ksapi/models/paginated_response_membership_response.py
 ksapi/models/paginated_response_memory_entry_response.py
+ksapi/models/paginated_response_notification_response.py
 ksapi/models/paginated_response_path_part_response.py
 ksapi/models/paginated_response_pending_memory_chunk_response.py
 ksapi/models/paginated_response_permission_response.py
@@ -1221,6 +1247,7 @@ ksapi/models/trash_item_detail_response.py
 ksapi/models/trash_item_response.py
 ksapi/models/turn_response_write.py
 ksapi/models/unfinished_mail.py
+ksapi/models/unread_notification_count_response.py
 ksapi/models/update_api_connection_request.py
 ksapi/models/update_chunk_content_request.py
 ksapi/models/update_chunk_metadata_request.py
@@ -1233,6 +1260,7 @@ ksapi/models/update_group_permission_request.py
 ksapi/models/update_group_request.py
 ksapi/models/update_invite_request.py
 ksapi/models/update_mail_credential_request.py
+ksapi/models/update_notification_preferences_request.py
 ksapi/models/update_permission_request.py
 ksapi/models/update_section_request.py
 ksapi/models/update_skill_request.py
@@ -1625,6 +1653,7 @@ test/test_lineage_edge_response.py
 test/test_lineage_graph_response.py
 test/test_lineage_node_response.py
 test/test_listed_item.py
+test/test_localized_text_response.py
 test/test_location_inner.py
 test/test_mail_credential_list_response.py
 test/test_mail_credential_option.py
@@ -1632,6 +1661,7 @@ test/test_mail_credential_response.py
 test/test_mail_credentials_api.py
 test/test_mail_embed_state.py
 test/test_mail_ingestion_state.py
+test/test_mark_all_notifications_read_response.py
 test/test_membership_response.py
 test/test_memory_api.py
 test/test_memory_body_response.py
@@ -1644,6 +1674,15 @@ test/test_model_table_request.py
 test/test_model_table_result.py
 test/test_network_class.py
 test/test_non_filesystem_reference_type.py
+test/test_notification_category_response.py
+test/test_notification_channel_response.py
+test/test_notification_preference_response.py
+test/test_notification_preference_update.py
+test/test_notification_preferences_response.py
+test/test_notification_response.py
+test/test_notification_subject_response.py
+test/test_notification_type_response.py
+test/test_notifications_api.py
 test/test_onboarding_state.py
 test/test_onboarding_state_update.py
 test/test_onboarding_step.py
@@ -1667,6 +1706,7 @@ test/test_paginated_response_invite_response.py
 test/test_paginated_response_listed_item.py
 test/test_paginated_response_membership_response.py
 test/test_paginated_response_memory_entry_response.py
+test/test_paginated_response_notification_response.py
 test/test_paginated_response_path_part_response.py
 test/test_paginated_response_pending_memory_chunk_response.py
 test/test_paginated_response_permission_response.py
@@ -1860,6 +1900,7 @@ test/test_trash_item_detail_response.py
 test/test_trash_item_response.py
 test/test_turn_response_write.py
 test/test_unfinished_mail.py
+test/test_unread_notification_count_response.py
 test/test_update_api_connection_request.py
 test/test_update_chunk_content_request.py
 test/test_update_chunk_metadata_request.py
@@ -1872,6 +1913,7 @@ test/test_update_group_permission_request.py
 test/test_update_group_request.py
 test/test_update_invite_request.py
 test/test_update_mail_credential_request.py
+test/test_update_notification_preferences_request.py
 test/test_update_permission_request.py
 test/test_update_section_request.py
 test/test_update_skill_request.py

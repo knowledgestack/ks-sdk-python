@@ -39,6 +39,7 @@ from ksapi.api.features_api import FeaturesApi
 from ksapi.api.folders_api import FoldersApi
 from ksapi.api.invites_api import InvitesApi
 from ksapi.api.mail_credentials_api import MailCredentialsApi
+from ksapi.api.notifications_api import NotificationsApi
 from ksapi.api.path_part_approvals_api import PathPartApprovalsApi
 from ksapi.api.path_parts_api import PathPartsApi
 from ksapi.api.pins_api import PinsApi

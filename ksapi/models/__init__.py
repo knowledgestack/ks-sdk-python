@@ -317,12 +317,14 @@ from ksapi.models.lineage_edge_response import LineageEdgeResponse
 from ksapi.models.lineage_graph_response import LineageGraphResponse
 from ksapi.models.lineage_node_response import LineageNodeResponse
 from ksapi.models.listed_item import ListedItem
+from ksapi.models.localized_text_response import LocalizedTextResponse
 from ksapi.models.location_inner import LocationInner
 from ksapi.models.mail_credential_list_response import MailCredentialListResponse
 from ksapi.models.mail_credential_option import MailCredentialOption
 from ksapi.models.mail_credential_response import MailCredentialResponse
 from ksapi.models.mail_embed_state import MailEmbedState
 from ksapi.models.mail_ingestion_state import MailIngestionState
+from ksapi.models.mark_all_notifications_read_response import MarkAllNotificationsReadResponse
 from ksapi.models.membership_response import MembershipResponse
 from ksapi.models.memory_body_response import MemoryBodyResponse
 from ksapi.models.memory_entry_response import MemoryEntryResponse
@@ -334,6 +336,14 @@ from ksapi.models.model_table_request import ModelTableRequest
 from ksapi.models.model_table_result import ModelTableResult
 from ksapi.models.network_class import NetworkClass
 from ksapi.models.non_filesystem_reference_type import NonFilesystemReferenceType
+from ksapi.models.notification_category_response import NotificationCategoryResponse
+from ksapi.models.notification_channel_response import NotificationChannelResponse
+from ksapi.models.notification_preference_response import NotificationPreferenceResponse
+from ksapi.models.notification_preference_update import NotificationPreferenceUpdate
+from ksapi.models.notification_preferences_response import NotificationPreferencesResponse
+from ksapi.models.notification_response import NotificationResponse
+from ksapi.models.notification_subject_response import NotificationSubjectResponse
+from ksapi.models.notification_type_response import NotificationTypeResponse
 from ksapi.models.onboarding_state import OnboardingState
 from ksapi.models.onboarding_state_update import OnboardingStateUpdate
 from ksapi.models.onboarding_step import OnboardingStep
@@ -357,6 +367,7 @@ from ksapi.models.paginated_response_invite_response import PaginatedResponseInv
 from ksapi.models.paginated_response_listed_item import PaginatedResponseListedItem
 from ksapi.models.paginated_response_membership_response import PaginatedResponseMembershipResponse
 from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse
+from ksapi.models.paginated_response_notification_response import PaginatedResponseNotificationResponse
 from ksapi.models.paginated_response_path_part_response import PaginatedResponsePathPartResponse
 from ksapi.models.paginated_response_pending_memory_chunk_response import PaginatedResponsePendingMemoryChunkResponse
 from ksapi.models.paginated_response_permission_response import PaginatedResponsePermissionResponse
@@ -537,6 +548,7 @@ from ksapi.models.trash_item_detail_response import TrashItemDetailResponse
 from ksapi.models.trash_item_response import TrashItemResponse
 from ksapi.models.turn_response_write import TurnResponseWrite
 from ksapi.models.unfinished_mail import UnfinishedMail
+from ksapi.models.unread_notification_count_response import UnreadNotificationCountResponse
 from ksapi.models.update_api_connection_request import UpdateApiConnectionRequest
 from ksapi.models.update_chunk_content_request import UpdateChunkContentRequest
 from ksapi.models.update_chunk_metadata_request import UpdateChunkMetadataRequest
@@ -549,6 +561,7 @@ from ksapi.models.update_group_permission_request import UpdateGroupPermissionRe
 from ksapi.models.update_group_request import UpdateGroupRequest
 from ksapi.models.update_invite_request import UpdateInviteRequest
 from ksapi.models.update_mail_credential_request import UpdateMailCredentialRequest
+from ksapi.models.update_notification_preferences_request import UpdateNotificationPreferencesRequest
 from ksapi.models.update_permission_request import UpdatePermissionRequest
 from ksapi.models.update_section_request import UpdateSectionRequest
 from ksapi.models.update_skill_request import UpdateSkillRequest
