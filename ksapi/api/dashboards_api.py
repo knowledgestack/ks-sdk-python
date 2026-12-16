@@ -1,7 +1,7 @@
 """
     Knowledge Stack API
 
-    **Git commit** `development`  Knowledge Stack backend API for authentication and knowledge management.  ## Integrating (RPA / machine clients)  **Base URL.** Knowledge Stack is self-hosted — point at your own deployment host (see `servers`). The `localhost` entry is for local development only.  **Authentication.** Send `Authorization: Bearer <api-key>` on every request. Mint an API key once via `POST /v1/api-keys` from a signed-in browser session; the raw `sk-user-...` secret is returned **only** at creation, so store it then. A key inherits its owning user's live tenant role and path permissions — create RPA keys from a least-privilege user, and set `expires_at` for rotation. The `ks_uat` cookie scheme is browser-only and cannot be used by headless clients.  **Async work is polled, not pushed.** There are no outbound webhooks. - `POST /v1/documents/ingest` returns `201` immediately with a `workflow_id`;   poll `GET /v1/system-jobs/document_versions/{workflow_id}` until `status` is   terminal (anything other than `pending`/`processing`). The `Location` response   header points at this poll resource. - `POST /v1/workflow-runs/{run_id}/start` returns `202`; poll   `GET /v1/workflow-runs/{run_id}` until `execution_state` is `COMPLETED` or   `FAILED`. The `Location` header points at the run resource. - `POST /v1/agent/ask` is **synchronous** — it blocks until the agent finishes   and returns the answer inline. Use a generous HTTP timeout.  **Pagination.** List endpoints accept `limit`/`offset` and return `{items, total, limit, offset}`.  **Errors.** Every non-2xx body is `{detail, code, request_id}`. `code` is a stable value from a closed set (see the `ErrorResponse` schema's `code` enum) — branch on it rather than parsing `detail`. Quota rejections return `429` `quota_exceeded`, with a `Retry-After` header unless the limit never resets; a feature the tenant's plan does not include returns `403` `feature_not_available`. Both carry `entitlement`: the key that refused, the plan in force, and either the usage against its cap or the public plans that include it. Transient lock contention returns a retryable `503`. Quote `request_id` (also the `x-request-id` response header) to support.  **Idempotency.** `POST /v1/workflow-runs` accepts an `idempotency_key` to dedupe retried run creation. `agent/ask` charges one message *before* running and does not release a client-cancelled call. 
+    **Git commit** `development`  Knowledge Stack backend API for authentication and knowledge management.  ## Integrating (RPA / machine clients)  **Base URL.** Knowledge Stack is self-hosted — point at your own deployment host (see `servers`). The `localhost` entry is for local development only.  **Authentication.** Send `Authorization: Bearer <api-key>` on every request. Mint an API key once via `POST /v1/api-keys` from a signed-in browser session; the raw `sk-user-...` secret is returned **only** at creation, so store it then. A key inherits its owning user's live tenant role and path permissions — create RPA keys from a least-privilege user, and set `expires_at` for rotation. The `ks_uat` cookie scheme is browser-only and cannot be used by headless clients.  **Async work is polled, not pushed.** There are no outbound webhooks. - `POST /v1/documents/ingest` returns `201` immediately with a `workflow_id`;   poll `GET /v1/system-jobs/document_versions/{workflow_id}` until `status` is   terminal (anything other than `pending`/`processing`). The `Location` response   header points at this poll resource. - `POST /v1/workflow-runs/{run_id}/start` returns `202`; poll   `GET /v1/workflow-runs/{run_id}` until `execution_state` is `COMPLETED` or   `FAILED`. The `Location` header points at the run resource. - `POST /v1/agent/ask` is **synchronous** — it blocks until the agent finishes   and returns the answer inline. Use a generous HTTP timeout.  **Pagination.** List endpoints accept `limit`/`offset` and return `{items, total, limit, offset}`.  **Errors.** Every non-2xx body is `{detail, code, request_id}`. `code` is a stable value from a closed set (see the `ErrorResponse` schema's `code` enum) — branch on it rather than parsing `detail`. `detail` is a sentence, except on a `422` for a request that fails schema validation, where it is the list of field errors (`HTTPValidationError`). Quota rejections return `429` `quota_exceeded`, with a `Retry-After` header unless the limit never resets; a feature the tenant's plan does not include returns `403` `feature_not_available`. Both carry `entitlement`: the key that refused, the plan in force, and either the usage against its cap or the public plans that include it. Transient lock contention returns a retryable `503`. Quote `request_id` (also the `x-request-id` response header) to support.  **Idempotency.** `POST /v1/workflow-runs` and `POST /v1/dashboards` accept an `idempotency_key` in the body to dedupe a retried create. `agent/ask` charges one message *before* running and does not release a client-cancelled call. 
 
     The version of the OpenAPI document: development
     Generated by OpenAPI Generator (https://openapi-generator.tech)
@@ -109,6 +109,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardShareCheckResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -182,6 +185,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardShareCheckResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -255,6 +261,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardShareCheckResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -473,7 +482,7 @@ class DashboardsApi:
     ) -> DashboardResponse:
         """Create Dashboard Handler
 
-        Create an empty dashboard in a folder the caller can write to.  Inside a workflow run only its outputs folder (or a folder below it) is accepted; any other folder in a run is refused with 409 ``connector_in_run_refused``. A run's dashboard reaches people as a published copy, as its other outputs do.
+        Create an empty dashboard in a folder the caller can write to.  Inside a workflow run only its outputs folder (or a folder below it) is accepted; any other folder in a run is refused with 409 ``connector_in_run_refused``. A run's dashboard reaches people as a published copy, as its other outputs do.  A client that may retry (after a timeout or a lost response) sends an ``idempotency_key``. The first create with a key makes the dashboard; the same body with that key again makes nothing and answers 201 with that dashboard as the caller may read it now, and the same ``Location``. Two such requests at once create one dashboard. A create that fails keeps no key, so the retry runs. Without a key every call creates.
 
         :param create_dashboard_request: (required)
         :type create_dashboard_request: CreateDashboardRequest
@@ -509,6 +518,11 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "DashboardResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -542,7 +556,7 @@ class DashboardsApi:
     ) -> ApiResponse[DashboardResponse]:
         """Create Dashboard Handler
 
-        Create an empty dashboard in a folder the caller can write to.  Inside a workflow run only its outputs folder (or a folder below it) is accepted; any other folder in a run is refused with 409 ``connector_in_run_refused``. A run's dashboard reaches people as a published copy, as its other outputs do.
+        Create an empty dashboard in a folder the caller can write to.  Inside a workflow run only its outputs folder (or a folder below it) is accepted; any other folder in a run is refused with 409 ``connector_in_run_refused``. A run's dashboard reaches people as a published copy, as its other outputs do.  A client that may retry (after a timeout or a lost response) sends an ``idempotency_key``. The first create with a key makes the dashboard; the same body with that key again makes nothing and answers 201 with that dashboard as the caller may read it now, and the same ``Location``. Two such requests at once create one dashboard. A create that fails keeps no key, so the retry runs. Without a key every call creates.
 
         :param create_dashboard_request: (required)
         :type create_dashboard_request: CreateDashboardRequest
@@ -578,6 +592,11 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "DashboardResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -611,7 +630,7 @@ class DashboardsApi:
     ) -> RESTResponseType:
         """Create Dashboard Handler
 
-        Create an empty dashboard in a folder the caller can write to.  Inside a workflow run only its outputs folder (or a folder below it) is accepted; any other folder in a run is refused with 409 ``connector_in_run_refused``. A run's dashboard reaches people as a published copy, as its other outputs do.
+        Create an empty dashboard in a folder the caller can write to.  Inside a workflow run only its outputs folder (or a folder below it) is accepted; any other folder in a run is refused with 409 ``connector_in_run_refused``. A run's dashboard reaches people as a published copy, as its other outputs do.  A client that may retry (after a timeout or a lost response) sends an ``idempotency_key``. The first create with a key makes the dashboard; the same body with that key again makes nothing and answers 201 with that dashboard as the caller may read it now, and the same ``Location``. Two such requests at once create one dashboard. A create that fails keeps no key, so the retry runs. Without a key every call creates.
 
         :param create_dashboard_request: (required)
         :type create_dashboard_request: CreateDashboardRequest
@@ -647,6 +666,11 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "DashboardResponse",
+            '400': "ErrorResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -856,7 +880,7 @@ class DashboardsApi:
     ) -> None:
         """Discard Dashboard Draft Handler
 
-        Throw the draft away; the published versions are untouched.
+        Throw the draft away; the published versions are untouched.  204 whether or not there was a draft, so it is safe to send again.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -892,6 +916,10 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -925,7 +953,7 @@ class DashboardsApi:
     ) -> ApiResponse[None]:
         """Discard Dashboard Draft Handler
 
-        Throw the draft away; the published versions are untouched.
+        Throw the draft away; the published versions are untouched.  204 whether or not there was a draft, so it is safe to send again.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -961,6 +989,10 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -994,7 +1026,7 @@ class DashboardsApi:
     ) -> RESTResponseType:
         """Discard Dashboard Draft Handler
 
-        Throw the draft away; the published versions are untouched.
+        Throw the draft away; the published versions are untouched.  204 whether or not there was a draft, so it is safe to send again.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -1030,6 +1062,10 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -1266,7 +1302,12 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDraftResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
+            '503': "ErrorResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -1339,7 +1380,12 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDraftResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
+            '503': "ErrorResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -1412,7 +1458,12 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDraftResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
+            '503': "ErrorResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -1670,6 +1721,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -1743,6 +1797,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -1816,6 +1873,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -2059,6 +2119,10 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDraftResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -2128,6 +2192,10 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDraftResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -2197,6 +2265,10 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDraftResponse",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -2394,7 +2466,7 @@ class DashboardsApi:
     ) -> DashboardResponse:
         """Publish Dashboard Draft Handler
 
-        Make the draft the next version; it is the active one on return.
+        Make the draft the next version; it is the active one on return.  Publishing clears the draft, so a publish sent again after one that succeeded is 409 ``no_draft`` and creates no second version.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -2433,7 +2505,12 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "DashboardResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
+            '503': "ErrorResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -2467,7 +2544,7 @@ class DashboardsApi:
     ) -> ApiResponse[DashboardResponse]:
         """Publish Dashboard Draft Handler
 
-        Make the draft the next version; it is the active one on return.
+        Make the draft the next version; it is the active one on return.  Publishing clears the draft, so a publish sent again after one that succeeded is 409 ``no_draft`` and creates no second version.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -2506,7 +2583,12 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "DashboardResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
+            '503': "ErrorResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -2540,7 +2622,7 @@ class DashboardsApi:
     ) -> RESTResponseType:
         """Publish Dashboard Draft Handler
 
-        Make the draft the next version; it is the active one on return.
+        Make the draft the next version; it is the active one on return.  Publishing clears the draft, so a publish sent again after one that succeeded is 409 ``no_draft`` and creates no second version.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -2579,7 +2661,12 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "DashboardResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
+            '503': "ErrorResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -2798,7 +2885,7 @@ class DashboardsApi:
     ) -> DashboardDataResponse:
         """Query Dashboard Data Handler
 
-        Run the dashboard's saved queries as the caller.  Only filter values come from the request; the SQL is the saved spec's. A dataset the caller may not read, or that fails, is reported in place and does not fail the others.
+        Run the dashboard's saved queries as the caller.  Only filter values come from the request; the SQL is the saved spec's.  Partial failure is part of a 200: every dataset asked for has an entry in ``datasets``, and one the caller may not read, that timed out or that fails carries that ``status`` and a ``message`` with no rows, while the others carry theirs. An HTTP error means the request as a whole was refused and no dataset ran.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -2837,7 +2924,11 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDataResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -2871,7 +2962,7 @@ class DashboardsApi:
     ) -> ApiResponse[DashboardDataResponse]:
         """Query Dashboard Data Handler
 
-        Run the dashboard's saved queries as the caller.  Only filter values come from the request; the SQL is the saved spec's. A dataset the caller may not read, or that fails, is reported in place and does not fail the others.
+        Run the dashboard's saved queries as the caller.  Only filter values come from the request; the SQL is the saved spec's.  Partial failure is part of a 200: every dataset asked for has an entry in ``datasets``, and one the caller may not read, that timed out or that fails carries that ``status`` and a ``message`` with no rows, while the others carry theirs. An HTTP error means the request as a whole was refused and no dataset ran.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -2910,7 +3001,11 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDataResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -2944,7 +3039,7 @@ class DashboardsApi:
     ) -> RESTResponseType:
         """Query Dashboard Data Handler
 
-        Run the dashboard's saved queries as the caller.  Only filter values come from the request; the SQL is the saved spec's. A dataset the caller may not read, or that fails, is reported in place and does not fail the others.
+        Run the dashboard's saved queries as the caller.  Only filter values come from the request; the SQL is the saved spec's.  Partial failure is part of a 200: every dataset asked for has an entry in ``datasets``, and one the caller may not read, that timed out or that fails carries that ``status`` and a ``message`` with no rows, while the others carry theirs. An HTTP error means the request as a whole was refused and no dataset ran.
 
         :param dashboard_id: The dashboard's document id (required)
         :type dashboard_id: UUID
@@ -2983,7 +3078,11 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DashboardDataResponse",
-            '422': "HTTPValidationError",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '409': "ErrorResponse",
+            '422': "UnprocessableEntityResponse",
             'default': "ErrorResponse",
         }
         response_data = await self.api_client.call_api(
@@ -3237,6 +3336,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchDashboardsResponse",
+            '401': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -3306,6 +3408,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchDashboardsResponse",
+            '401': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }
@@ -3375,6 +3480,9 @@ class DashboardsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SearchDashboardsResponse",
+            '401': "ErrorResponse",
+            '500': "ErrorResponse",
+            '503': "ErrorResponse",
             '422': "HTTPValidationError",
             'default': "ErrorResponse",
         }

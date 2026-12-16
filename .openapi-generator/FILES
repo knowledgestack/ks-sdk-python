@@ -229,6 +229,8 @@ docs/DocumentsApi.md
 docs/DocxParagraphAnchorInput.md
 docs/DocxParagraphAnchorOutput.md
 docs/DownloadArtifact.md
+docs/DraftConflict.md
+docs/DraftConflictReason.md
 docs/EditDashboardDraftRequest.md
 docs/EditMemoryChunkRequest.md
 docs/EmailAccessToken.md
@@ -583,6 +585,7 @@ docs/TrashItemDetailResponse.md
 docs/TrashItemResponse.md
 docs/TurnResponseWrite.md
 docs/UnfinishedMail.md
+docs/UnprocessableEntityResponse.md
 docs/UnreadNotificationCountResponse.md
 docs/UpdateApiConnectionRequest.md
 docs/UpdateChunkContentRequest.md
@@ -917,6 +920,8 @@ ksapi/models/document_version_response.py
 ksapi/models/docx_paragraph_anchor_input.py
 ksapi/models/docx_paragraph_anchor_output.py
 ksapi/models/download_artifact.py
+ksapi/models/draft_conflict.py
+ksapi/models/draft_conflict_reason.py
 ksapi/models/edit_dashboard_draft_request.py
 ksapi/models/edit_memory_chunk_request.py
 ksapi/models/email_access_token.py
@@ -1247,6 +1252,7 @@ ksapi/models/trash_item_detail_response.py
 ksapi/models/trash_item_response.py
 ksapi/models/turn_response_write.py
 ksapi/models/unfinished_mail.py
+ksapi/models/unprocessable_entity_response.py
 ksapi/models/unread_notification_count_response.py
 ksapi/models/update_api_connection_request.py
 ksapi/models/update_chunk_content_request.py
@@ -1546,6 +1552,8 @@ test/test_documents_api.py
 test/test_docx_paragraph_anchor_input.py
 test/test_docx_paragraph_anchor_output.py
 test/test_download_artifact.py
+test/test_draft_conflict.py
+test/test_draft_conflict_reason.py
 test/test_edit_dashboard_draft_request.py
 test/test_edit_memory_chunk_request.py
 test/test_email_access_token.py
@@ -1900,6 +1908,7 @@ test/test_trash_item_detail_response.py
 test/test_trash_item_response.py
 test/test_turn_response_write.py
 test/test_unfinished_mail.py
+test/test_unprocessable_entity_response.py
 test/test_unread_notification_count_response.py
 test/test_update_api_connection_request.py
 test/test_update_chunk_content_request.py
