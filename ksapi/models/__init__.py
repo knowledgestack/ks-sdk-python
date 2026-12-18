@@ -399,6 +399,7 @@ from ksapi.models.path_part_approval_state import PathPartApprovalState
 from ksapi.models.path_part_response import PathPartResponse
 from ksapi.models.path_part_tags_response import PathPartTagsResponse
 from ksapi.models.pending_memory_chunk_response import PendingMemoryChunkResponse
+from ksapi.models.pending_steer import PendingSteer
 from ksapi.models.permission_action import PermissionAction
 from ksapi.models.permission_response import PermissionResponse
 from ksapi.models.phone_validation_response import PhoneValidationResponse
@@ -497,6 +498,11 @@ from ksapi.models.spreadsheet_table_response import SpreadsheetTableResponse
 from ksapi.models.spreadsheet_table_status import SpreadsheetTableStatus
 from ksapi.models.start_authorization_response import StartAuthorizationResponse
 from ksapi.models.start_workflow_run_request import StartWorkflowRunRequest
+from ksapi.models.steer_thread_request import SteerThreadRequest
+from ksapi.models.steer_thread_response import SteerThreadResponse
+from ksapi.models.steering_command import SteeringCommand
+from ksapi.models.steering_failure_reason import SteeringFailureReason
+from ksapi.models.steering_status import SteeringStatus
 from ksapi.models.step import Step
 from ksapi.models.step_kind import StepKind
 from ksapi.models.structured_change import StructuredChange

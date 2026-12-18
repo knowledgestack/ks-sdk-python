@@ -38,6 +38,10 @@ class TestThreadMessageResponse(unittest.TestCase):
                 id = '',
                 path_part_id = '',
                 turn_id = '',
+                steering = ksapi.models.steering_status.SteeringStatus(
+                    turn_id = '', 
+                    status = 'accepted', 
+                    reason = 'stopped', ),
                 sequence = 56,
                 role = 'USER',
                 content = ksapi.models.enriched_thread_message_content.EnrichedThreadMessageContent(

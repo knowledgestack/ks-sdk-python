@@ -26,6 +26,20 @@ class TestThreadMessagesApi(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self) -> None:
         await self.api.api_client.close()
 
+    async def test_control_thread_steering(self) -> None:
+        """Test case for control_thread_steering
+
+        Control Thread Steering Handler
+        """
+        pass
+
+    def test_control_thread_steering_sync(self) -> None:
+        """Test case for control_thread_steering (synchronous)
+
+        Control Thread Steering Handler
+        """
+        pass
+
     async def test_create_thread_message(self) -> None:
         """Test case for create_thread_message
 

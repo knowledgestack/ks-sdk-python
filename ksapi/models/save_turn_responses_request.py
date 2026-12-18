@@ -45,8 +45,8 @@ class SaveTurnResponsesRequest(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['checkpoint', 'reset', 'final']):
-            raise ValueError("must be one of enum values ('checkpoint', 'reset', 'final')")
+        if value not in set(['checkpoint', 'reserve', 'reset', 'final']):
+            raise ValueError("must be one of enum values ('checkpoint', 'reserve', 'reset', 'final')")
         return value
 
     model_config = ConfigDict(

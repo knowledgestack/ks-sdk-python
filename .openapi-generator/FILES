@@ -423,6 +423,7 @@ docs/PathPartResponse.md
 docs/PathPartTagsResponse.md
 docs/PathPartsApi.md
 docs/PendingMemoryChunkResponse.md
+docs/PendingSteer.md
 docs/PermissionAction.md
 docs/PermissionResponse.md
 docs/PhoneValidationResponse.md
@@ -524,6 +525,11 @@ docs/SpreadsheetTableResponse.md
 docs/SpreadsheetTableStatus.md
 docs/StartAuthorizationResponse.md
 docs/StartWorkflowRunRequest.md
+docs/SteerThreadRequest.md
+docs/SteerThreadResponse.md
+docs/SteeringCommand.md
+docs/SteeringFailureReason.md
+docs/SteeringStatus.md
 docs/Step.md
 docs/StepKind.md
 docs/StructuredChange.md
@@ -1101,6 +1107,7 @@ ksapi/models/path_part_approval_state.py
 ksapi/models/path_part_response.py
 ksapi/models/path_part_tags_response.py
 ksapi/models/pending_memory_chunk_response.py
+ksapi/models/pending_steer.py
 ksapi/models/permission_action.py
 ksapi/models/permission_response.py
 ksapi/models/phone_validation_response.py
@@ -1199,6 +1206,11 @@ ksapi/models/spreadsheet_table_status.py
 ksapi/models/sso_initiate_response.py
 ksapi/models/start_authorization_response.py
 ksapi/models/start_workflow_run_request.py
+ksapi/models/steer_thread_request.py
+ksapi/models/steer_thread_response.py
+ksapi/models/steering_command.py
+ksapi/models/steering_failure_reason.py
+ksapi/models/steering_status.py
 ksapi/models/step.py
 ksapi/models/step_kind.py
 ksapi/models/structured_change.py
@@ -1746,6 +1758,7 @@ test/test_path_part_response.py
 test/test_path_part_tags_response.py
 test/test_path_parts_api.py
 test/test_pending_memory_chunk_response.py
+test/test_pending_steer.py
 test/test_permission_action.py
 test/test_permission_response.py
 test/test_phone_validation_response.py
@@ -1847,6 +1860,11 @@ test/test_spreadsheet_table_status.py
 test/test_sso_initiate_response.py
 test/test_start_authorization_response.py
 test/test_start_workflow_run_request.py
+test/test_steer_thread_request.py
+test/test_steer_thread_response.py
+test/test_steering_command.py
+test/test_steering_failure_reason.py
+test/test_steering_status.py
 test/test_step.py
 test/test_step_kind.py
 test/test_structured_change.py

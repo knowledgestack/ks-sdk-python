@@ -110,6 +110,20 @@ class TestThreadsApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_steer_thread(self) -> None:
+        """Test case for steer_thread
+
+        Steer Thread Handler
+        """
+        pass
+
+    def test_steer_thread_sync(self) -> None:
+        """Test case for steer_thread (synchronous)
+
+        Steer Thread Handler
+        """
+        pass
+
     async def test_stream_thread(self) -> None:
         """Test case for stream_thread
 

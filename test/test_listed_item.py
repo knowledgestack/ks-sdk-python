@@ -403,7 +403,8 @@ class TestListedItem(unittest.TestCase):
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
                 active_turn = ksapi.models.active_turn.ActiveTurn(
-                    id = '', ),
+                    id = '', 
+                    can_steer = True, ),
                 parent_thread_id = ''
             )
         else:

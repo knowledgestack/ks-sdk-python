@@ -40,6 +40,7 @@ class TestPaginatedResponseThreadMessageResponse(unittest.TestCase):
                         id = '', 
                         path_part_id = '', 
                         turn_id = '', 
+                        steering = null, 
                         sequence = 56, 
                         role = 'USER', 
                         content = ksapi.models.enriched_thread_message_content.EnrichedThreadMessageContent(
@@ -110,6 +111,7 @@ class TestPaginatedResponseThreadMessageResponse(unittest.TestCase):
                         id = '', 
                         path_part_id = '', 
                         turn_id = '', 
+                        steering = null, 
                         sequence = 56, 
                         role = 'USER', 
                         content = ksapi.models.enriched_thread_message_content.EnrichedThreadMessageContent(

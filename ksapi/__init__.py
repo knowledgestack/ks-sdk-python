@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.51.0"
+__version__ = "3.52.0"
 
 # Define package exports
 __all__ = [
@@ -463,6 +463,7 @@ __all__ = [
     "PathPartResponse",
     "PathPartTagsResponse",
     "PendingMemoryChunkResponse",
+    "PendingSteer",
     "PermissionAction",
     "PermissionResponse",
     "PhoneValidationResponse",
@@ -561,6 +562,11 @@ __all__ = [
     "SpreadsheetTableStatus",
     "StartAuthorizationResponse",
     "StartWorkflowRunRequest",
+    "SteerThreadRequest",
+    "SteerThreadResponse",
+    "SteeringCommand",
+    "SteeringFailureReason",
+    "SteeringStatus",
     "Step",
     "StepKind",
     "StructuredChange",
@@ -1132,6 +1138,7 @@ from ksapi.models.path_part_approval_state import PathPartApprovalState as PathP
 from ksapi.models.path_part_response import PathPartResponse as PathPartResponse
 from ksapi.models.path_part_tags_response import PathPartTagsResponse as PathPartTagsResponse
 from ksapi.models.pending_memory_chunk_response import PendingMemoryChunkResponse as PendingMemoryChunkResponse
+from ksapi.models.pending_steer import PendingSteer as PendingSteer
 from ksapi.models.permission_action import PermissionAction as PermissionAction
 from ksapi.models.permission_response import PermissionResponse as PermissionResponse
 from ksapi.models.phone_validation_response import PhoneValidationResponse as PhoneValidationResponse
@@ -1230,6 +1237,11 @@ from ksapi.models.spreadsheet_table_response import SpreadsheetTableResponse as 
 from ksapi.models.spreadsheet_table_status import SpreadsheetTableStatus as SpreadsheetTableStatus
 from ksapi.models.start_authorization_response import StartAuthorizationResponse as StartAuthorizationResponse
 from ksapi.models.start_workflow_run_request import StartWorkflowRunRequest as StartWorkflowRunRequest
+from ksapi.models.steer_thread_request import SteerThreadRequest as SteerThreadRequest
+from ksapi.models.steer_thread_response import SteerThreadResponse as SteerThreadResponse
+from ksapi.models.steering_command import SteeringCommand as SteeringCommand
+from ksapi.models.steering_failure_reason import SteeringFailureReason as SteeringFailureReason
+from ksapi.models.steering_status import SteeringStatus as SteeringStatus
 from ksapi.models.step import Step as Step
 from ksapi.models.step_kind import StepKind as StepKind
 from ksapi.models.structured_change import StructuredChange as StructuredChange

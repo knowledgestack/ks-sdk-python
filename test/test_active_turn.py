@@ -35,7 +35,8 @@ class TestActiveTurn(unittest.TestCase):
         model = ActiveTurn()
         if include_optional:
             return ActiveTurn(
-                id = ''
+                id = '',
+                can_steer = True
             )
         else:
             return ActiveTurn(

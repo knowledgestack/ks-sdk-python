@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, StrictBool
+from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,8 @@ class ActiveTurn(BaseModel):
     ActiveTurn
     """ # noqa: E501
     id: UUID
-    __properties: ClassVar[List[str]] = ["id"]
+    can_steer: Optional[StrictBool] = False
+    __properties: ClassVar[List[str]] = ["id", "can_steer"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +83,8 @@ class ActiveTurn(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id")
+            "id": obj.get("id"),
+            "can_steer": obj.get("can_steer") if obj.get("can_steer") is not None else False
         })
         return _obj
 

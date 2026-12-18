@@ -37,7 +37,8 @@ class TestThreadResponse(unittest.TestCase):
             return ThreadResponse(
                 part_type = 'THREAD',
                 active_turn = ksapi.models.active_turn.ActiveTurn(
-                    id = '', ),
+                    id = '', 
+                    can_steer = True, ),
                 id = '',
                 path_part_id = '',
                 title = '',
