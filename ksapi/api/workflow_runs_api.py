@@ -75,7 +75,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Clone Workflow Run Handler
 
-        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's ``auto_publish`` while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
+        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's publish folder (or takes the workflow's) and, while it has one, ``auto_publish``; off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -148,7 +148,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Clone Workflow Run Handler
 
-        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's ``auto_publish`` while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
+        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's publish folder (or takes the workflow's) and, while it has one, ``auto_publish``; off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -221,7 +221,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Clone Workflow Run Handler
 
-        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's ``auto_publish`` while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
+        Clone a started run into a new NOT_STARTED draft.  ``include_inputs=True`` pins the source's snapshotted inputs onto the new run; uploads stay in the source's ``inputs/`` and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source's publish folder (or takes the workflow's) and, while it has one, ``auto_publish``; off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 ``sealed``, naming the approved item.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -5166,7 +5166,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Update Workflow Run Handler
 
-        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
+        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message, publish folder or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -5239,7 +5239,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Update Workflow Run Handler
 
-        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
+        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message, publish folder or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
 
         :param run_id: (required)
         :type run_id: UUID
@@ -5312,7 +5312,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Update Workflow Run Handler
 
-        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
+        Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message, publish folder or auto_publish.  Every body field is optional but at least one must be present. The run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition's ``runs/`` folder maps to a 409 via ``IntegrityError`` translation.  Arming ``auto_start`` on a run that is already ``NOT_STARTED`` (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A ``PENDING`` run is left to auto-advance when its uploads finish.
 
         :param run_id: (required)
         :type run_id: UUID

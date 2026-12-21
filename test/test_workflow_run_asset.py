@@ -47,8 +47,10 @@ class TestWorkflowRunAsset(unittest.TestCase):
                     source_document_id = '', 
                     published_document_id = '', 
                     published_path_part_id = '', 
+                    published_materialized_path = '', 
                     failure_code = 'DESTINATION_MISSING', ),
-                status = 'PENDING_APPROVAL'
+                status = 'PENDING_APPROVAL',
+                publishes_on_approval = True
             )
         else:
             return WorkflowRunAsset(

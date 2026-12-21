@@ -38,6 +38,7 @@ class TestOutputPublication(unittest.TestCase):
                 source_document_id = '',
                 published_document_id = '',
                 published_path_part_id = '',
+                published_materialized_path = '',
                 failure_code = 'DESTINATION_MISSING'
             )
         else:
@@ -45,6 +46,7 @@ class TestOutputPublication(unittest.TestCase):
                 source_document_id = '',
                 published_document_id = '',
                 published_path_part_id = '',
+                published_materialized_path = '',
         )
         """
 

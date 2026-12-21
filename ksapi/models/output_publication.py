@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from ksapi.models.publish_failure_code import PublishFailureCode
@@ -32,8 +32,9 @@ class OutputPublication(BaseModel):
     source_document_id: UUID = Field(description="The run output's document id")
     published_document_id: Optional[UUID] = Field(description="The copy's document id")
     published_path_part_id: Optional[UUID] = Field(description="The copy's path part id")
+    published_materialized_path: Optional[StrictStr] = Field(description="The copy's full path, its name included; null as its ids are")
     failure_code: Optional[PublishFailureCode] = None
-    __properties: ClassVar[List[str]] = ["source_document_id", "published_document_id", "published_path_part_id", "failure_code"]
+    __properties: ClassVar[List[str]] = ["source_document_id", "published_document_id", "published_path_part_id", "published_materialized_path", "failure_code"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,11 @@ class OutputPublication(BaseModel):
         if self.published_path_part_id is None and "published_path_part_id" in self.model_fields_set:
             _dict['published_path_part_id'] = None
 
+        # set to None if published_materialized_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.published_materialized_path is None and "published_materialized_path" in self.model_fields_set:
+            _dict['published_materialized_path'] = None
+
         return _dict
 
     @classmethod
@@ -99,6 +105,7 @@ class OutputPublication(BaseModel):
             "source_document_id": obj.get("source_document_id"),
             "published_document_id": obj.get("published_document_id"),
             "published_path_part_id": obj.get("published_path_part_id"),
+            "published_materialized_path": obj.get("published_materialized_path"),
             "failure_code": obj.get("failure_code")
         })
         return _obj

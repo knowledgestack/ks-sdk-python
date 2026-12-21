@@ -225,6 +225,7 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                 failure_code = 'TIMED_OUT',
                 auto_start = True,
                 auto_start_user_message = '',
+                publish_path_part_id = '',
                 auto_publish_warning = 'DESTINATION_MISSING',
                 inputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -241,7 +242,8 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             approval_state = 'not_required', 
                             origin = 'DEFINITION_COMMON', 
                             publication = null, 
-                            status = 'PENDING_APPROVAL', )
+                            status = 'PENDING_APPROVAL', 
+                            publishes_on_approval = True, )
                         ], ),
                 outputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -258,7 +260,8 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             approval_state = 'not_required', 
                             origin = 'DEFINITION_COMMON', 
                             publication = null, 
-                            status = 'PENDING_APPROVAL', )
+                            status = 'PENDING_APPROVAL', 
+                            publishes_on_approval = True, )
                         ], ),
                 discussions = ksapi.models.run_folder_ref.RunFolderRef(
                     id = '', 
@@ -528,6 +531,7 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                     repo = null, ),
                 error = '',
                 auto_start = True,
+                publish_path_part_id = '',
                 inputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
                     path_part_id = '', 
@@ -543,7 +547,8 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             approval_state = 'not_required', 
                             origin = 'DEFINITION_COMMON', 
                             publication = null, 
-                            status = 'PENDING_APPROVAL', )
+                            status = 'PENDING_APPROVAL', 
+                            publishes_on_approval = True, )
                         ], ),
                 outputs = ksapi.models.run_folder.RunFolder(
                     id = '', 
@@ -560,7 +565,8 @@ class TestFolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflow
                             approval_state = 'not_required', 
                             origin = 'DEFINITION_COMMON', 
                             publication = null, 
-                            status = 'PENDING_APPROVAL', )
+                            status = 'PENDING_APPROVAL', 
+                            publishes_on_approval = True, )
                         ], ),
                 discussions = ksapi.models.run_folder_ref.RunFolderRef(
                     id = '', 

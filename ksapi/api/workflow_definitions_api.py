@@ -444,7 +444,8 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
-        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
+        publish_path_part_id: Annotated[Optional[UUID], Field(description="FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -478,7 +479,9 @@ class WorkflowDefinitionsApi:
         :type name: str
         :param selected_skill_ids: JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.
         :type selected_skill_ids: str
-        :param auto_publish: Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).
+        :param publish_path_part_id: FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.
+        :type publish_path_part_id: UUID
+        :param auto_publish: Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).
         :type auto_publish: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -511,6 +514,7 @@ class WorkflowDefinitionsApi:
             user_message=user_message,
             name=name,
             selected_skill_ids=selected_skill_ids,
+            publish_path_part_id=publish_path_part_id,
             auto_publish=auto_publish,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -545,7 +549,8 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
-        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
+        publish_path_part_id: Annotated[Optional[UUID], Field(description="FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -579,7 +584,9 @@ class WorkflowDefinitionsApi:
         :type name: str
         :param selected_skill_ids: JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.
         :type selected_skill_ids: str
-        :param auto_publish: Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).
+        :param publish_path_part_id: FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.
+        :type publish_path_part_id: UUID
+        :param auto_publish: Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).
         :type auto_publish: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -612,6 +619,7 @@ class WorkflowDefinitionsApi:
             user_message=user_message,
             name=name,
             selected_skill_ids=selected_skill_ids,
+            publish_path_part_id=publish_path_part_id,
             auto_publish=auto_publish,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -646,7 +654,8 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
-        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
+        publish_path_part_id: Annotated[Optional[UUID], Field(description="FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -680,7 +689,9 @@ class WorkflowDefinitionsApi:
         :type name: str
         :param selected_skill_ids: JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.
         :type selected_skill_ids: str
-        :param auto_publish: Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).
+        :param publish_path_part_id: FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.
+        :type publish_path_part_id: UUID
+        :param auto_publish: Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).
         :type auto_publish: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -713,6 +724,7 @@ class WorkflowDefinitionsApi:
             user_message=user_message,
             name=name,
             selected_skill_ids=selected_skill_ids,
+            publish_path_part_id=publish_path_part_id,
             auto_publish=auto_publish,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -743,7 +755,8 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
-        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
+        publish_path_part_id: Annotated[Optional[UUID], Field(description="FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -772,6 +785,7 @@ class WorkflowDefinitionsApi:
                 user_message=user_message,
                 name=name,
                 selected_skill_ids=selected_skill_ids,
+                publish_path_part_id=publish_path_part_id,
                 auto_publish=auto_publish,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
@@ -793,7 +807,8 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
-        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
+        publish_path_part_id: Annotated[Optional[UUID], Field(description="FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -822,6 +837,7 @@ class WorkflowDefinitionsApi:
                 user_message=user_message,
                 name=name,
                 selected_skill_ids=selected_skill_ids,
+                publish_path_part_id=publish_path_part_id,
                 auto_publish=auto_publish,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
@@ -843,7 +859,8 @@ class WorkflowDefinitionsApi:
         user_message: Annotated[Optional[StrictStr], Field(description="Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires.")] = None,
         name: Annotated[Optional[StrictStr], Field(description="Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409.")] = None,
         selected_skill_ids: Annotated[Optional[StrictStr], Field(description="JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills.")] = None,
-        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422).")] = None,
+        publish_path_part_id: Annotated[Optional[UUID], Field(description="FOLDER path_part this run's outputs are published into. Omit to start with the workflow's ``default_publish_path_part_id``. A folder sent here is checked as the workflow's is: the caller needs write access to it (403), a trashed or unknown one is a 404, one inside a workflow run, sealed by an approval or otherwise system-managed a 422 ``invalid_publish_destination``, and one in a skill or memory tree a 409 ``managed_path``.")] = None,
+        auto_publish: Annotated[Optional[StrictBool], Field(description="Whether the run publishes its outputs into its publish folder on its own. Omit to use the workflow's ``auto_publish``, off while the workflow has no folder (never set, or purged); an explicit true needs a folder, sent here or the workflow's (422).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -872,6 +889,7 @@ class WorkflowDefinitionsApi:
                 user_message=user_message,
                 name=name,
                 selected_skill_ids=selected_skill_ids,
+                publish_path_part_id=publish_path_part_id,
                 auto_publish=auto_publish,
                 _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
@@ -892,6 +910,7 @@ class WorkflowDefinitionsApi:
         user_message,
         name,
         selected_skill_ids,
+        publish_path_part_id,
         auto_publish,
         _request_auth,
         _content_type,
@@ -934,6 +953,8 @@ class WorkflowDefinitionsApi:
             _form_params.append(('name', name))
         if selected_skill_ids is not None:
             _form_params.append(('selected_skill_ids', selected_skill_ids))
+        if publish_path_part_id is not None:
+            _form_params.append(('publish_path_part_id', publish_path_part_id))
         if auto_publish is not None:
             _form_params.append(('auto_publish', auto_publish))
         # process the body parameter

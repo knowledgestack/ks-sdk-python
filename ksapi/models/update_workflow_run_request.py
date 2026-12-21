@@ -33,8 +33,9 @@ class UpdateWorkflowRunRequest(BaseModel):
     name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = Field(default=None, description="New display name for the run (mirrors path_part.name).")
     auto_start: Optional[StrictBool] = Field(default=None, description="Arm (or disarm) auto-start on a draft run. When set true, the run dispatches itself once its ``inputs/`` uploads finish ingesting (see ``CreateWorkflowRunRequest.auto_start``). Arm a PENDING run after queuing all uploads to avoid a partial-input start. ``null`` leaves the current setting unchanged.")
     user_message: Optional[Annotated[str, Field(strict=True, max_length=4000)]] = Field(default=None, description="Set the note applied when this run auto-starts (see ``CreateWorkflowRunRequest.user_message``). ``null`` leaves the stored message unchanged; send an empty string to clear it.")
-    auto_publish: Optional[StrictBool] = Field(default=None, description="Turn auto-publish on or off for this draft (see ``CreateWorkflowRunRequest.auto_publish``). ``null`` leaves it unchanged. Turning it on needs the workflow's ``default_publish_path_part_id`` (422); restating the run's current value is never refused.")
-    __properties: ClassVar[List[str]] = ["input_scope", "name", "auto_start", "user_message", "auto_publish"]
+    publish_path_part_id: Optional[UUID] = Field(default=None, description="FOLDER path_part this draft's outputs are published into. ``null`` leaves it unchanged. A new folder is checked as on create; restating the run's current one is never refused.")
+    auto_publish: Optional[StrictBool] = Field(default=None, description="Turn auto-publish on or off for this draft (see ``CreateWorkflowRunRequest.auto_publish``). ``null`` leaves it unchanged. Turning it on needs a folder, the run's own or ``publish_path_part_id`` in the same request (422); restating the run's current value is never refused.")
+    __properties: ClassVar[List[str]] = ["input_scope", "name", "auto_start", "user_message", "publish_path_part_id", "auto_publish"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,6 +96,11 @@ class UpdateWorkflowRunRequest(BaseModel):
         if self.user_message is None and "user_message" in self.model_fields_set:
             _dict['user_message'] = None
 
+        # set to None if publish_path_part_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.publish_path_part_id is None and "publish_path_part_id" in self.model_fields_set:
+            _dict['publish_path_part_id'] = None
+
         # set to None if auto_publish (nullable) is None
         # and model_fields_set contains the field
         if self.auto_publish is None and "auto_publish" in self.model_fields_set:
@@ -116,6 +122,7 @@ class UpdateWorkflowRunRequest(BaseModel):
             "name": obj.get("name"),
             "auto_start": obj.get("auto_start"),
             "user_message": obj.get("user_message"),
+            "publish_path_part_id": obj.get("publish_path_part_id"),
             "auto_publish": obj.get("auto_publish")
         })
         return _obj

@@ -57,7 +57,8 @@ class WorkflowRunResponse(BaseModel):
     failure_code: Optional[RunFailureCode] = None
     auto_start: StrictBool = Field(description="Whether the run dispatches itself once its ``inputs/`` uploads finish ingesting, with no separate Start call.")
     auto_start_user_message: Optional[StrictStr] = Field(default=None, description="The note applied when this run auto-starts (set via create / PATCH ``user_message``); null when none was supplied.")
-    auto_publish: StrictBool = Field(description="Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own.")
+    publish_path_part_id: Optional[UUID] = Field(description="FOLDER path_part this run's outputs are published into; it started as the workflow's unless the create request named another, and a later change of the workflow's leaves it alone. Null when none was set, or the folder was purged: the run then publishes nowhere on its own, whatever folder the workflow has.")
+    auto_publish: StrictBool = Field(description="Whether the run publishes its outputs into ``publish_path_part_id`` on its own.")
     auto_publish_warning: Optional[PublishFailureCode] = None
     inputs: RunFolder
     outputs: RunFolder
@@ -69,7 +70,7 @@ class WorkflowRunResponse(BaseModel):
     updated_at: datetime
     pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item; null when they have not. Set by the folder listings (contents, search, /folders), the chat list, /pins and each item's own GET; null on the per-type listings and on mutation responses")
     permissions: Optional[ItemPermissions] = Field(default=None, description="Caller's effective rights; null on mutation responses.")
-    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "workflow_definition_id", "triggered_by", "execution_state", "approval_state", "started_at", "completed_at", "run_snapshot", "error", "failure_code", "auto_start", "auto_start_user_message", "auto_publish", "auto_publish_warning", "inputs", "outputs", "discussions", "excluded_common_files", "run_thread_id", "owner", "created_at", "updated_at", "pinned_at", "permissions"]
+    __properties: ClassVar[List[str]] = ["part_type", "id", "path_part_id", "parent_path_part_id", "materialized_path", "tenant_id", "name", "workflow_definition_id", "triggered_by", "execution_state", "approval_state", "started_at", "completed_at", "run_snapshot", "error", "failure_code", "auto_start", "auto_start_user_message", "publish_path_part_id", "auto_publish", "auto_publish_warning", "inputs", "outputs", "discussions", "excluded_common_files", "run_thread_id", "owner", "created_at", "updated_at", "pinned_at", "permissions"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -177,6 +178,11 @@ class WorkflowRunResponse(BaseModel):
         if self.auto_start_user_message is None and "auto_start_user_message" in self.model_fields_set:
             _dict['auto_start_user_message'] = None
 
+        # set to None if publish_path_part_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.publish_path_part_id is None and "publish_path_part_id" in self.model_fields_set:
+            _dict['publish_path_part_id'] = None
+
         # set to None if run_thread_id (nullable) is None
         # and model_fields_set contains the field
         if self.run_thread_id is None and "run_thread_id" in self.model_fields_set:
@@ -227,6 +233,7 @@ class WorkflowRunResponse(BaseModel):
             "failure_code": obj.get("failure_code"),
             "auto_start": obj.get("auto_start"),
             "auto_start_user_message": obj.get("auto_start_user_message"),
+            "publish_path_part_id": obj.get("publish_path_part_id"),
             "auto_publish": obj.get("auto_publish"),
             "auto_publish_warning": obj.get("auto_publish_warning"),
             "inputs": RunFolder.from_dict(obj["inputs"]) if obj.get("inputs") is not None else None,

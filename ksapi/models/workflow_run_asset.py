@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from ksapi.models.document_type import DocumentType
@@ -42,9 +42,10 @@ class WorkflowRunAsset(BaseModel):
     materialized_path: StrictStr
     approval_state: PathPartApprovalState
     origin: Optional[InputOrigin] = None
-    publication: Optional[OutputPublication] = Field(default=None, description="Where an output was published, or why its automatic publish failed. ``null`` when it has no live copy and no failure, and on input assets. The copy's ids are null when the caller cannot read it.")
+    publication: Optional[OutputPublication] = Field(default=None, description="Where an output was published, or why its automatic publish failed. ``null`` when it has no live copy and no failure, and on input assets. The copy's ids and path are null when the caller cannot read it.")
     status: Optional[OutputStatus] = None
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "name", "part_type", "document_type", "materialized_path", "approval_state", "origin", "publication", "status"]
+    publishes_on_approval: Optional[StrictBool] = Field(default=False, description="Whether approving this output now also publishes it on its own: it is ``PENDING_APPROVAL`` in a ``COMPLETED`` run with ``auto_publish`` and a publish folder, and was neither published nor refused since it was last unapproved. The folder itself is not checked, so the publish may still fail with a ``publication.failure_code``. False on input assets.")
+    __properties: ClassVar[List[str]] = ["id", "path_part_id", "name", "part_type", "document_type", "materialized_path", "approval_state", "origin", "publication", "status", "publishes_on_approval"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -114,7 +115,8 @@ class WorkflowRunAsset(BaseModel):
             "approval_state": obj.get("approval_state"),
             "origin": obj.get("origin"),
             "publication": OutputPublication.from_dict(obj["publication"]) if obj.get("publication") is not None else None,
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "publishes_on_approval": obj.get("publishes_on_approval") if obj.get("publishes_on_approval") is not None else False
         })
         return _obj
 

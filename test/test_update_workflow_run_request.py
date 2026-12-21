@@ -41,6 +41,7 @@ class TestUpdateWorkflowRunRequest(unittest.TestCase):
                 name = '0',
                 auto_start = True,
                 user_message = '',
+                publish_path_part_id = '',
                 auto_publish = True
             )
         else:

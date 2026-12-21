@@ -49,7 +49,8 @@ class TestRunFolder(unittest.TestCase):
                         approval_state = 'not_required', 
                         origin = 'DEFINITION_COMMON', 
                         publication = null, 
-                        status = 'PENDING_APPROVAL', )
+                        status = 'PENDING_APPROVAL', 
+                        publishes_on_approval = True, )
                     ]
             )
         else:
