@@ -4404,7 +4404,7 @@ class WorkflowRunsApi:
     ) -> WorkflowRunResponse:
         """Stop Workflow Run Handler
 
-        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
+        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_stopped`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4473,7 +4473,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[WorkflowRunResponse]:
         """Stop Workflow Run Handler
 
-        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
+        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_stopped`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
 
         :param run_id: (required)
         :type run_id: UUID
@@ -4542,7 +4542,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Stop Workflow Run Handler
 
-        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
+        Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run ``FAILED`` (\"Stopped by user\") with a pure DB write (no Temporal dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost cancel callback), then best-effort revokes the streaming reply's lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the ``mark_run_stopped`` guard + the callback's ``already_terminal`` no-op keep a real completion landing concurrently safe).
 
         :param run_id: (required)
         :type run_id: UUID
