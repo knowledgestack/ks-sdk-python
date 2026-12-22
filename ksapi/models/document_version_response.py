@@ -36,6 +36,7 @@ class DocumentVersionResponse(BaseModel):
     version: StrictInt = Field(description="Version number (0, 1, 2...)")
     name: StrictStr = Field(description="Auto-generated name from path_part (v0, v1, ...)")
     parent_path_id: Optional[UUID] = Field(description="Document's PathPart ID")
+    document_id: Optional[UUID] = Field(default=None, description="Readable parent document ID on a version detail lookup.")
     materialized_path: StrictStr = Field(description="Full materialized path from root")
     system_managed: StrictBool = Field(description="Whether this version is system-managed")
     tenant_id: UUID = Field(description="Tenant ID")
@@ -50,7 +51,7 @@ class DocumentVersionResponse(BaseModel):
     page_screenshot_urls: Optional[List[StrictStr]] = Field(default=None, description="Presigned URLs (6-hour validity) to per-page WEBP screenshots in page order: index 0 is page 1, index N-1 is page N. Populated only when the request includes include_page_screenshots=true; null otherwise.")
     system_metadata: Optional[DocumentVersionMetadata] = None
     usable_as_run_input: Optional[StrictBool] = Field(default=None, description="For a workflow run's output: whether later runs may use this version as an input. True once it is the output's active version, its file is ready, and the output is approved or, needing no approval, its run completed; a dashboard also needs a published version and no unpublished changes. Pinning plays no part. Populated on GET /v1/document_versions/{version_id} and on GET /v1/documents/{document_id}'s active_version, and null on every other response, so null there says nothing. On those two it is null for a version that is no draft at all: one outside every run's outputs, an output ingested in full, or a file output with no pipeline state; later runs take those as any input.")
-    __properties: ClassVar[List[str]] = ["id", "path_part_id", "version", "name", "parent_path_id", "materialized_path", "system_managed", "tenant_id", "uploader", "created_at", "updated_at", "asset_s3_url", "searchable_preview_url", "cited_asset_s3_url", "fast_plaintext_url", "transcript_url", "page_screenshot_urls", "system_metadata", "usable_as_run_input"]
+    __properties: ClassVar[List[str]] = ["id", "path_part_id", "version", "name", "parent_path_id", "document_id", "materialized_path", "system_managed", "tenant_id", "uploader", "created_at", "updated_at", "asset_s3_url", "searchable_preview_url", "cited_asset_s3_url", "fast_plaintext_url", "transcript_url", "page_screenshot_urls", "system_metadata", "usable_as_run_input"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,11 @@ class DocumentVersionResponse(BaseModel):
         # and model_fields_set contains the field
         if self.parent_path_id is None and "parent_path_id" in self.model_fields_set:
             _dict['parent_path_id'] = None
+
+        # set to None if document_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.document_id is None and "document_id" in self.model_fields_set:
+            _dict['document_id'] = None
 
         # set to None if asset_s3_url (nullable) is None
         # and model_fields_set contains the field
@@ -154,6 +160,7 @@ class DocumentVersionResponse(BaseModel):
             "version": obj.get("version"),
             "name": obj.get("name"),
             "parent_path_id": obj.get("parent_path_id"),
+            "document_id": obj.get("document_id"),
             "materialized_path": obj.get("materialized_path"),
             "system_managed": obj.get("system_managed"),
             "tenant_id": obj.get("tenant_id"),

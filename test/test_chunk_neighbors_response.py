@@ -41,6 +41,7 @@ class TestChunkNeighborsResponse(unittest.TestCase):
                 anchor_index = 56,
                 anchor_offset = 56,
                 total = 56,
+                document_id = '',
                 document_version_id = ''
             )
         else:

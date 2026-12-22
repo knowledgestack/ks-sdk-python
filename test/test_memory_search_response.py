@@ -14,10 +14,10 @@
 
 import unittest
 
-from ksapi.models.memory_scope import MemoryScope
+from ksapi.models.memory_search_response import MemorySearchResponse
 
-class TestMemoryScope(unittest.TestCase):
-    """MemoryScope unit test stubs"""
+class TestMemorySearchResponse(unittest.TestCase):
+    """MemorySearchResponse unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,9 +25,62 @@ class TestMemoryScope(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def testMemoryScope(self):
-        """Test MemoryScope"""
-        # inst = MemoryScope()
+    def make_instance(self, include_optional) -> MemorySearchResponse:
+        """Test MemorySearchResponse
+            include_optional is a boolean, when False only required
+            params are included, when True both required and
+            optional params are included """
+        # uncomment below to create an instance of `MemorySearchResponse`
+        """
+        model = MemorySearchResponse()
+        if include_optional:
+            return MemorySearchResponse(
+                items = [
+                    ksapi.models.memory_entry.MemoryEntry(
+                        id = '', 
+                        revision = 56, 
+                        visibility = 'personal', 
+                        text = '', 
+                        needs_verification = True, 
+                        sources = [
+                            ksapi.models.memory_source.MemorySource(
+                                path_part_id = '', 
+                                object_id = '', 
+                                document_id = '', 
+                                version_id = '', 
+                                verified_version_id = '', 
+                                needs_verification = True, )
+                            ], )
+                    ],
+                continuation = '',
+                page_start = ''
+            )
+        else:
+            return MemorySearchResponse(
+                items = [
+                    ksapi.models.memory_entry.MemoryEntry(
+                        id = '', 
+                        revision = 56, 
+                        visibility = 'personal', 
+                        text = '', 
+                        needs_verification = True, 
+                        sources = [
+                            ksapi.models.memory_source.MemorySource(
+                                path_part_id = '', 
+                                object_id = '', 
+                                document_id = '', 
+                                version_id = '', 
+                                verified_version_id = '', 
+                                needs_verification = True, )
+                            ], )
+                    ],
+        )
+        """
+
+    def testMemorySearchResponse(self):
+        """Test MemorySearchResponse"""
+        # inst_req_only = self.make_instance(include_optional=False)
+        # inst_req_and_optional = self.make_instance(include_optional=True)
 
 if __name__ == '__main__':
     unittest.main()

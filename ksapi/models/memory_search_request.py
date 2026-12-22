@@ -17,22 +17,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, Optional
+from typing_extensions import Annotated
 from uuid import UUID
-from ksapi.models.memory_scope import MemoryScope
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class MemoryBodyResponse(BaseModel):
+class MemorySearchRequest(BaseModel):
     """
-    MemoryBodyResponse
+    MemorySearchRequest
     """ # noqa: E501
-    scope: MemoryScope
-    owner_id: UUID
-    body: StrictStr
-    __properties: ClassVar[List[str]] = ["scope", "owner_id", "body"]
+    thread_id: UUID
+    message_id: UUID
+    query: Annotated[str, Field(min_length=1, strict=True, max_length=8000)]
+    limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = 20
+    continuation: Optional[Annotated[str, Field(strict=True, max_length=256)]] = None
+    __properties: ClassVar[List[str]] = ["thread_id", "message_id", "query", "limit", "continuation"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -52,7 +54,7 @@ class MemoryBodyResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of MemoryBodyResponse from a JSON string"""
+        """Create an instance of MemorySearchRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -73,11 +75,16 @@ class MemoryBodyResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if continuation (nullable) is None
+        # and model_fields_set contains the field
+        if self.continuation is None and "continuation" in self.model_fields_set:
+            _dict['continuation'] = None
+
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of MemoryBodyResponse from a dict"""
+        """Create an instance of MemorySearchRequest from a dict"""
         if obj is None:
             return None
 
@@ -85,9 +92,11 @@ class MemoryBodyResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scope": obj.get("scope"),
-            "owner_id": obj.get("owner_id"),
-            "body": obj.get("body")
+            "thread_id": obj.get("thread_id"),
+            "message_id": obj.get("message_id"),
+            "query": obj.get("query"),
+            "limit": obj.get("limit") if obj.get("limit") is not None else 20,
+            "continuation": obj.get("continuation")
         })
         return _obj
 

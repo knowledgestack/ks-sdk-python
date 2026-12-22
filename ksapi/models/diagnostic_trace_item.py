@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, Optional, Union
 from uuid import UUID
 from ksapi.models.diagnostic_trace_failure_reason import DiagnosticTraceFailureReason
@@ -34,6 +34,7 @@ class DiagnosticTraceItem(BaseModel):
     """ # noqa: E501
     status: DiagnosticTraceStatus
     kind: TraceKind
+    memory_review: Optional[StrictBool] = Field(default=False, description="Whether this is a background chat memory review.")
     reason: Optional[DiagnosticTraceFailureReason] = None
     trace_id: Optional[StrictStr]
     run_id: Optional[UUID] = None
@@ -71,7 +72,7 @@ class DiagnosticTraceItem(BaseModel):
     run_label: Optional[StrictStr] = None
     trace_url: Optional[StrictStr] = None
     expires_in_seconds: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["status", "kind", "reason", "trace_id", "run_id", "thread_id", "message_id", "user_id", "started_at", "ended_at", "duration_ms", "model", "generations", "tool_calls", "subagents", "input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens", "max_context", "degenerate_gens", "self_doubt_per_1k", "cache_rate", "reasoning_share", "single_tool_rate", "n_events", "metrics", "trace_complete", "corrupt_results", "backend_version", "schema_version", "title", "path", "workflow_id", "workflow_name", "state", "run_label", "trace_url", "expires_in_seconds"]
+    __properties: ClassVar[List[str]] = ["status", "kind", "memory_review", "reason", "trace_id", "run_id", "thread_id", "message_id", "user_id", "started_at", "ended_at", "duration_ms", "model", "generations", "tool_calls", "subagents", "input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens", "max_context", "degenerate_gens", "self_doubt_per_1k", "cache_rate", "reasoning_share", "single_tool_rate", "n_events", "metrics", "trace_complete", "corrupt_results", "backend_version", "schema_version", "title", "path", "workflow_id", "workflow_name", "state", "run_label", "trace_url", "expires_in_seconds"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -306,6 +307,7 @@ class DiagnosticTraceItem(BaseModel):
         _obj = cls.model_validate({
             "status": obj.get("status"),
             "kind": obj.get("kind"),
+            "memory_review": obj.get("memory_review") if obj.get("memory_review") is not None else False,
             "reason": obj.get("reason"),
             "trace_id": obj.get("trace_id"),
             "run_id": obj.get("run_id"),

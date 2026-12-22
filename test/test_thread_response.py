@@ -36,6 +36,8 @@ class TestThreadResponse(unittest.TestCase):
         if include_optional:
             return ThreadResponse(
                 part_type = 'THREAD',
+                memory_eligible = True,
+                memory_write_eligible = True,
                 active_turn = ksapi.models.active_turn.ActiveTurn(
                     id = '', 
                     can_steer = True, ),

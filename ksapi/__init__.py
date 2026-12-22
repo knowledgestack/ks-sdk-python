@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.53.0"
+__version__ = "3.54.0"
 
 # Define package exports
 __all__ = [
@@ -28,7 +28,6 @@ __all__ = [
     "ThreadsApi",
     "TranscriptionsApi",
     "WorkflowDefinitionsApi",
-    "WorkflowMemoryApi",
     "WorkflowRepositoryApi",
     "WorkflowRunsApi",
     "AdminKbApi",
@@ -92,7 +91,6 @@ __all__ = [
     "ApiConnectionResponse",
     "ApiKeyResponse",
     "AppendEventRequest",
-    "AppendMemoryChunkRequest",
     "Args",
     "AskRequest",
     "AskResponse",
@@ -169,6 +167,7 @@ __all__ = [
     "CreateGroupPermissionRequest",
     "CreateGroupRequest",
     "CreateMailCredentialRequest",
+    "CreateMemoryRequest",
     "CreatePasswordUserRequest",
     "CreatePermissionRequest",
     "CreatePhonePasswordUserRequest",
@@ -285,7 +284,6 @@ __all__ = [
     "DraftConflict",
     "DraftConflictReason",
     "EditDashboardDraftRequest",
-    "EditMemoryChunkRequest",
     "EmailAccessToken",
     "EmailAttachmentError",
     "EmailAttachmentResponse",
@@ -392,10 +390,13 @@ __all__ = [
     "MailIngestionState",
     "MarkAllNotificationsReadResponse",
     "MembershipResponse",
-    "MemoryBodyResponse",
-    "MemoryEntryResponse",
-    "MemoryKind",
-    "MemoryScope",
+    "MemoryEntry",
+    "MemoryLinkInput",
+    "MemoryRevision",
+    "MemorySearchRequest",
+    "MemorySearchResponse",
+    "MemorySource",
+    "MemoryVisibility",
     "MessageRole",
     "MessageUsage",
     "ModelTableRequest",
@@ -432,10 +433,8 @@ __all__ = [
     "PaginatedResponseInviteResponse",
     "PaginatedResponseListedItem",
     "PaginatedResponseMembershipResponse",
-    "PaginatedResponseMemoryEntryResponse",
     "PaginatedResponseNotificationResponse",
     "PaginatedResponsePathPartResponse",
-    "PaginatedResponsePendingMemoryChunkResponse",
     "PaginatedResponsePermissionResponse",
     "PaginatedResponsePlanResponse",
     "PaginatedResponseRepoVersionResponse",
@@ -462,7 +461,6 @@ __all__ = [
     "PathPartApprovalState",
     "PathPartResponse",
     "PathPartTagsResponse",
-    "PendingMemoryChunkResponse",
     "PendingSteer",
     "PermissionAction",
     "PermissionResponse",
@@ -479,7 +477,6 @@ __all__ = [
     "PlanResponse",
     "Polygon",
     "PolygonReference",
-    "ProposeMemoryChunkRequest",
     "PublicationLink",
     "PublishDashboardRequest",
     "PublishFailureCode",
@@ -634,6 +631,7 @@ __all__ = [
     "UpdateGroupRequest",
     "UpdateInviteRequest",
     "UpdateMailCredentialRequest",
+    "UpdateMemoryRequest",
     "UpdateNotificationPreferencesRequest",
     "UpdatePermissionRequest",
     "UpdateSectionRequest",
@@ -699,7 +697,6 @@ from ksapi.api.thread_messages_api import ThreadMessagesApi as ThreadMessagesApi
 from ksapi.api.threads_api import ThreadsApi as ThreadsApi
 from ksapi.api.transcriptions_api import TranscriptionsApi as TranscriptionsApi
 from ksapi.api.workflow_definitions_api import WorkflowDefinitionsApi as WorkflowDefinitionsApi
-from ksapi.api.workflow_memory_api import WorkflowMemoryApi as WorkflowMemoryApi
 from ksapi.api.workflow_repository_api import WorkflowRepositoryApi as WorkflowRepositoryApi
 from ksapi.api.workflow_runs_api import WorkflowRunsApi as WorkflowRunsApi
 from ksapi.api.admin_kb_api import AdminKbApi as AdminKbApi
@@ -767,7 +764,6 @@ from ksapi.models.api_connection_request_response import ApiConnectionRequestRes
 from ksapi.models.api_connection_response import ApiConnectionResponse as ApiConnectionResponse
 from ksapi.models.api_key_response import ApiKeyResponse as ApiKeyResponse
 from ksapi.models.append_event_request import AppendEventRequest as AppendEventRequest
-from ksapi.models.append_memory_chunk_request import AppendMemoryChunkRequest as AppendMemoryChunkRequest
 from ksapi.models.args import Args as Args
 from ksapi.models.ask_request import AskRequest as AskRequest
 from ksapi.models.ask_response import AskResponse as AskResponse
@@ -844,6 +840,7 @@ from ksapi.models.create_folder_request import CreateFolderRequest as CreateFold
 from ksapi.models.create_group_permission_request import CreateGroupPermissionRequest as CreateGroupPermissionRequest
 from ksapi.models.create_group_request import CreateGroupRequest as CreateGroupRequest
 from ksapi.models.create_mail_credential_request import CreateMailCredentialRequest as CreateMailCredentialRequest
+from ksapi.models.create_memory_request import CreateMemoryRequest as CreateMemoryRequest
 from ksapi.models.create_password_user_request import CreatePasswordUserRequest as CreatePasswordUserRequest
 from ksapi.models.create_permission_request import CreatePermissionRequest as CreatePermissionRequest
 from ksapi.models.create_phone_password_user_request import CreatePhonePasswordUserRequest as CreatePhonePasswordUserRequest
@@ -960,7 +957,6 @@ from ksapi.models.download_artifact import DownloadArtifact as DownloadArtifact
 from ksapi.models.draft_conflict import DraftConflict as DraftConflict
 from ksapi.models.draft_conflict_reason import DraftConflictReason as DraftConflictReason
 from ksapi.models.edit_dashboard_draft_request import EditDashboardDraftRequest as EditDashboardDraftRequest
-from ksapi.models.edit_memory_chunk_request import EditMemoryChunkRequest as EditMemoryChunkRequest
 from ksapi.models.email_access_token import EmailAccessToken as EmailAccessToken
 from ksapi.models.email_attachment_error import EmailAttachmentError as EmailAttachmentError
 from ksapi.models.email_attachment_response import EmailAttachmentResponse as EmailAttachmentResponse
@@ -1067,10 +1063,13 @@ from ksapi.models.mail_embed_state import MailEmbedState as MailEmbedState
 from ksapi.models.mail_ingestion_state import MailIngestionState as MailIngestionState
 from ksapi.models.mark_all_notifications_read_response import MarkAllNotificationsReadResponse as MarkAllNotificationsReadResponse
 from ksapi.models.membership_response import MembershipResponse as MembershipResponse
-from ksapi.models.memory_body_response import MemoryBodyResponse as MemoryBodyResponse
-from ksapi.models.memory_entry_response import MemoryEntryResponse as MemoryEntryResponse
-from ksapi.models.memory_kind import MemoryKind as MemoryKind
-from ksapi.models.memory_scope import MemoryScope as MemoryScope
+from ksapi.models.memory_entry import MemoryEntry as MemoryEntry
+from ksapi.models.memory_link_input import MemoryLinkInput as MemoryLinkInput
+from ksapi.models.memory_revision import MemoryRevision as MemoryRevision
+from ksapi.models.memory_search_request import MemorySearchRequest as MemorySearchRequest
+from ksapi.models.memory_search_response import MemorySearchResponse as MemorySearchResponse
+from ksapi.models.memory_source import MemorySource as MemorySource
+from ksapi.models.memory_visibility import MemoryVisibility as MemoryVisibility
 from ksapi.models.message_role import MessageRole as MessageRole
 from ksapi.models.message_usage import MessageUsage as MessageUsage
 from ksapi.models.model_table_request import ModelTableRequest as ModelTableRequest
@@ -1107,10 +1106,8 @@ from ksapi.models.paginated_response_group_response import PaginatedResponseGrou
 from ksapi.models.paginated_response_invite_response import PaginatedResponseInviteResponse as PaginatedResponseInviteResponse
 from ksapi.models.paginated_response_listed_item import PaginatedResponseListedItem as PaginatedResponseListedItem
 from ksapi.models.paginated_response_membership_response import PaginatedResponseMembershipResponse as PaginatedResponseMembershipResponse
-from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse as PaginatedResponseMemoryEntryResponse
 from ksapi.models.paginated_response_notification_response import PaginatedResponseNotificationResponse as PaginatedResponseNotificationResponse
 from ksapi.models.paginated_response_path_part_response import PaginatedResponsePathPartResponse as PaginatedResponsePathPartResponse
-from ksapi.models.paginated_response_pending_memory_chunk_response import PaginatedResponsePendingMemoryChunkResponse as PaginatedResponsePendingMemoryChunkResponse
 from ksapi.models.paginated_response_permission_response import PaginatedResponsePermissionResponse as PaginatedResponsePermissionResponse
 from ksapi.models.paginated_response_plan_response import PaginatedResponsePlanResponse as PaginatedResponsePlanResponse
 from ksapi.models.paginated_response_repo_version_response import PaginatedResponseRepoVersionResponse as PaginatedResponseRepoVersionResponse
@@ -1137,7 +1134,6 @@ from ksapi.models.path_part_approval_response import PathPartApprovalResponse as
 from ksapi.models.path_part_approval_state import PathPartApprovalState as PathPartApprovalState
 from ksapi.models.path_part_response import PathPartResponse as PathPartResponse
 from ksapi.models.path_part_tags_response import PathPartTagsResponse as PathPartTagsResponse
-from ksapi.models.pending_memory_chunk_response import PendingMemoryChunkResponse as PendingMemoryChunkResponse
 from ksapi.models.pending_steer import PendingSteer as PendingSteer
 from ksapi.models.permission_action import PermissionAction as PermissionAction
 from ksapi.models.permission_response import PermissionResponse as PermissionResponse
@@ -1154,7 +1150,6 @@ from ksapi.models.plan_ref import PlanRef as PlanRef
 from ksapi.models.plan_response import PlanResponse as PlanResponse
 from ksapi.models.polygon import Polygon as Polygon
 from ksapi.models.polygon_reference import PolygonReference as PolygonReference
-from ksapi.models.propose_memory_chunk_request import ProposeMemoryChunkRequest as ProposeMemoryChunkRequest
 from ksapi.models.publication_link import PublicationLink as PublicationLink
 from ksapi.models.publish_dashboard_request import PublishDashboardRequest as PublishDashboardRequest
 from ksapi.models.publish_failure_code import PublishFailureCode as PublishFailureCode
@@ -1309,6 +1304,7 @@ from ksapi.models.update_group_permission_request import UpdateGroupPermissionRe
 from ksapi.models.update_group_request import UpdateGroupRequest as UpdateGroupRequest
 from ksapi.models.update_invite_request import UpdateInviteRequest as UpdateInviteRequest
 from ksapi.models.update_mail_credential_request import UpdateMailCredentialRequest as UpdateMailCredentialRequest
+from ksapi.models.update_memory_request import UpdateMemoryRequest as UpdateMemoryRequest
 from ksapi.models.update_notification_preferences_request import UpdateNotificationPreferencesRequest as UpdateNotificationPreferencesRequest
 from ksapi.models.update_permission_request import UpdatePermissionRequest as UpdatePermissionRequest
 from ksapi.models.update_section_request import UpdateSectionRequest as UpdateSectionRequest

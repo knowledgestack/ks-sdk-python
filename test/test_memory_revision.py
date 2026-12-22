@@ -12,26 +12,45 @@
 """  # noqa: E501
 
 
-from __future__ import annotations
-import json
-from enum import Enum
-from typing_extensions import Self
+import unittest
 
+from ksapi.models.memory_revision import MemoryRevision
 
-class MemoryScope(str, Enum):
-    """
-    Owner scope for a memory document.  Lowercase values match the request-schema Literals so no mapping layer is needed. ``user`` resolves to /users/{user_id}; ``workflow`` to the workflow definition's path_part. (Tenant scope is deferred.)
-    """
+class TestMemoryRevision(unittest.TestCase):
+    """MemoryRevision unit test stubs"""
 
-    """
-    allowed enum values
-    """
-    USER = 'user'
-    WORKFLOW = 'workflow'
+    def setUp(self):
+        pass
 
-    @classmethod
-    def from_json(cls, json_str: str) -> Self:
-        """Create an instance of MemoryScope from a JSON string"""
-        return cls(json.loads(json_str))
+    def tearDown(self):
+        pass
 
+    def make_instance(self, include_optional) -> MemoryRevision:
+        """Test MemoryRevision
+            include_optional is a boolean, when False only required
+            params are included, when True both required and
+            optional params are included """
+        # uncomment below to create an instance of `MemoryRevision`
+        """
+        model = MemoryRevision()
+        if include_optional:
+            return MemoryRevision(
+                id = '',
+                revision = 56,
+                visibility = 'personal'
+            )
+        else:
+            return MemoryRevision(
+                id = '',
+                revision = 56,
+                visibility = 'personal',
+        )
+        """
 
+    def testMemoryRevision(self):
+        """Test MemoryRevision"""
+        # inst_req_only = self.make_instance(include_optional=False)
+        # inst_req_and_optional = self.make_instance(include_optional=True)
+
+if __name__ == '__main__':
+    unittest.main()

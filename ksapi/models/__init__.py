@@ -28,7 +28,6 @@ from ksapi.models.api_connection_request_response import ApiConnectionRequestRes
 from ksapi.models.api_connection_response import ApiConnectionResponse
 from ksapi.models.api_key_response import ApiKeyResponse
 from ksapi.models.append_event_request import AppendEventRequest
-from ksapi.models.append_memory_chunk_request import AppendMemoryChunkRequest
 from ksapi.models.args import Args
 from ksapi.models.ask_request import AskRequest
 from ksapi.models.ask_response import AskResponse
@@ -105,6 +104,7 @@ from ksapi.models.create_folder_request import CreateFolderRequest
 from ksapi.models.create_group_permission_request import CreateGroupPermissionRequest
 from ksapi.models.create_group_request import CreateGroupRequest
 from ksapi.models.create_mail_credential_request import CreateMailCredentialRequest
+from ksapi.models.create_memory_request import CreateMemoryRequest
 from ksapi.models.create_password_user_request import CreatePasswordUserRequest
 from ksapi.models.create_permission_request import CreatePermissionRequest
 from ksapi.models.create_phone_password_user_request import CreatePhonePasswordUserRequest
@@ -221,7 +221,6 @@ from ksapi.models.download_artifact import DownloadArtifact
 from ksapi.models.draft_conflict import DraftConflict
 from ksapi.models.draft_conflict_reason import DraftConflictReason
 from ksapi.models.edit_dashboard_draft_request import EditDashboardDraftRequest
-from ksapi.models.edit_memory_chunk_request import EditMemoryChunkRequest
 from ksapi.models.email_access_token import EmailAccessToken
 from ksapi.models.email_attachment_error import EmailAttachmentError
 from ksapi.models.email_attachment_response import EmailAttachmentResponse
@@ -328,10 +327,13 @@ from ksapi.models.mail_embed_state import MailEmbedState
 from ksapi.models.mail_ingestion_state import MailIngestionState
 from ksapi.models.mark_all_notifications_read_response import MarkAllNotificationsReadResponse
 from ksapi.models.membership_response import MembershipResponse
-from ksapi.models.memory_body_response import MemoryBodyResponse
-from ksapi.models.memory_entry_response import MemoryEntryResponse
-from ksapi.models.memory_kind import MemoryKind
-from ksapi.models.memory_scope import MemoryScope
+from ksapi.models.memory_entry import MemoryEntry
+from ksapi.models.memory_link_input import MemoryLinkInput
+from ksapi.models.memory_revision import MemoryRevision
+from ksapi.models.memory_search_request import MemorySearchRequest
+from ksapi.models.memory_search_response import MemorySearchResponse
+from ksapi.models.memory_source import MemorySource
+from ksapi.models.memory_visibility import MemoryVisibility
 from ksapi.models.message_role import MessageRole
 from ksapi.models.message_usage import MessageUsage
 from ksapi.models.model_table_request import ModelTableRequest
@@ -368,10 +370,8 @@ from ksapi.models.paginated_response_group_response import PaginatedResponseGrou
 from ksapi.models.paginated_response_invite_response import PaginatedResponseInviteResponse
 from ksapi.models.paginated_response_listed_item import PaginatedResponseListedItem
 from ksapi.models.paginated_response_membership_response import PaginatedResponseMembershipResponse
-from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse
 from ksapi.models.paginated_response_notification_response import PaginatedResponseNotificationResponse
 from ksapi.models.paginated_response_path_part_response import PaginatedResponsePathPartResponse
-from ksapi.models.paginated_response_pending_memory_chunk_response import PaginatedResponsePendingMemoryChunkResponse
 from ksapi.models.paginated_response_permission_response import PaginatedResponsePermissionResponse
 from ksapi.models.paginated_response_plan_response import PaginatedResponsePlanResponse
 from ksapi.models.paginated_response_repo_version_response import PaginatedResponseRepoVersionResponse
@@ -398,7 +398,6 @@ from ksapi.models.path_part_approval_response import PathPartApprovalResponse
 from ksapi.models.path_part_approval_state import PathPartApprovalState
 from ksapi.models.path_part_response import PathPartResponse
 from ksapi.models.path_part_tags_response import PathPartTagsResponse
-from ksapi.models.pending_memory_chunk_response import PendingMemoryChunkResponse
 from ksapi.models.pending_steer import PendingSteer
 from ksapi.models.permission_action import PermissionAction
 from ksapi.models.permission_response import PermissionResponse
@@ -415,7 +414,6 @@ from ksapi.models.plan_ref import PlanRef
 from ksapi.models.plan_response import PlanResponse
 from ksapi.models.polygon import Polygon
 from ksapi.models.polygon_reference import PolygonReference
-from ksapi.models.propose_memory_chunk_request import ProposeMemoryChunkRequest
 from ksapi.models.publication_link import PublicationLink
 from ksapi.models.publish_dashboard_request import PublishDashboardRequest
 from ksapi.models.publish_failure_code import PublishFailureCode
@@ -570,6 +568,7 @@ from ksapi.models.update_group_permission_request import UpdateGroupPermissionRe
 from ksapi.models.update_group_request import UpdateGroupRequest
 from ksapi.models.update_invite_request import UpdateInviteRequest
 from ksapi.models.update_mail_credential_request import UpdateMailCredentialRequest
+from ksapi.models.update_memory_request import UpdateMemoryRequest
 from ksapi.models.update_notification_preferences_request import UpdateNotificationPreferencesRequest
 from ksapi.models.update_permission_request import UpdatePermissionRequest
 from ksapi.models.update_section_request import UpdateSectionRequest

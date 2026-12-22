@@ -17,19 +17,22 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, StrictInt
 from typing import Any, ClassVar, Dict
-from typing_extensions import Annotated
+from uuid import UUID
+from ksapi.models.memory_visibility import MemoryVisibility
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class EditMemoryChunkRequest(BaseModel):
+class MemoryRevision(BaseModel):
     """
-    EditMemoryChunkRequest
+    MemoryRevision
     """ # noqa: E501
-    body: Annotated[str, Field(min_length=1, strict=True, max_length=16384)]
-    __properties: ClassVar[List[str]] = ["body"]
+    id: UUID
+    revision: StrictInt
+    visibility: MemoryVisibility
+    __properties: ClassVar[List[str]] = ["id", "revision", "visibility"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -49,7 +52,7 @@ class EditMemoryChunkRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of EditMemoryChunkRequest from a JSON string"""
+        """Create an instance of MemoryRevision from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,7 +77,7 @@ class EditMemoryChunkRequest(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of EditMemoryChunkRequest from a dict"""
+        """Create an instance of MemoryRevision from a dict"""
         if obj is None:
             return None
 
@@ -82,7 +85,9 @@ class EditMemoryChunkRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "body": obj.get("body")
+            "id": obj.get("id"),
+            "revision": obj.get("revision"),
+            "visibility": obj.get("visibility")
         })
         return _obj
 

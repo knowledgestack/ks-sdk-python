@@ -18,26 +18,26 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, Optional
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
-from ksapi.models.memory_kind import MemoryKind
-from ksapi.models.memory_scope import MemoryScope
+from ksapi.models.memory_link_input import MemoryLinkInput
+from ksapi.models.memory_visibility import MemoryVisibility
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class ProposeMemoryChunkRequest(BaseModel):
+class CreateMemoryRequest(BaseModel):
     """
-    ProposeMemoryChunkRequest
+    CreateMemoryRequest
     """ # noqa: E501
-    scope: MemoryScope
-    scope_owner_id: UUID
-    content: Annotated[str, Field(min_length=1, strict=True, max_length=16384)]
-    rationale: Annotated[str, Field(min_length=1, strict=True, max_length=4096)]
-    kind: Optional[MemoryKind] = None
-    run_id: Optional[UUID] = None
-    __properties: ClassVar[List[str]] = ["scope", "scope_owner_id", "content", "rationale", "kind", "run_id"]
+    thread_id: UUID
+    message_id: UUID
+    operation_id: UUID
+    text: Annotated[str, Field(min_length=1, strict=True, max_length=4000)] = Field(description="Must contain a non-whitespace character.")
+    links: Optional[List[MemoryLinkInput]] = None
+    visibility: Optional[MemoryVisibility] = None
+    __properties: ClassVar[List[str]] = ["thread_id", "message_id", "operation_id", "text", "links", "visibility"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -57,7 +57,7 @@ class ProposeMemoryChunkRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ProposeMemoryChunkRequest from a JSON string"""
+        """Create an instance of CreateMemoryRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -78,16 +78,17 @@ class ProposeMemoryChunkRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if run_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.run_id is None and "run_id" in self.model_fields_set:
-            _dict['run_id'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of each item in links (list)
+        _items = []
+        if self.links:
+            for _item_links in self.links:
+                _items.append(_item_links.to_dict() if _item_links is not None else None)
+            _dict['links'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ProposeMemoryChunkRequest from a dict"""
+        """Create an instance of CreateMemoryRequest from a dict"""
         if obj is None:
             return None
 
@@ -95,12 +96,12 @@ class ProposeMemoryChunkRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scope": obj.get("scope"),
-            "scope_owner_id": obj.get("scope_owner_id"),
-            "content": obj.get("content"),
-            "rationale": obj.get("rationale"),
-            "kind": obj.get("kind"),
-            "run_id": obj.get("run_id")
+            "thread_id": obj.get("thread_id"),
+            "message_id": obj.get("message_id"),
+            "operation_id": obj.get("operation_id"),
+            "text": obj.get("text"),
+            "links": [MemoryLinkInput.from_dict(_item) for _item in obj["links"]] if obj.get("links") is not None else None,
+            "visibility": obj.get("visibility")
         })
         return _obj
 

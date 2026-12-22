@@ -14,10 +14,10 @@
 
 import unittest
 
-from ksapi.models.edit_memory_chunk_request import EditMemoryChunkRequest
+from ksapi.models.create_memory_request import CreateMemoryRequest
 
-class TestEditMemoryChunkRequest(unittest.TestCase):
-    """EditMemoryChunkRequest unit test stubs"""
+class TestCreateMemoryRequest(unittest.TestCase):
+    """CreateMemoryRequest unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,26 +25,38 @@ class TestEditMemoryChunkRequest(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> EditMemoryChunkRequest:
-        """Test EditMemoryChunkRequest
+    def make_instance(self, include_optional) -> CreateMemoryRequest:
+        """Test CreateMemoryRequest
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `EditMemoryChunkRequest`
+        # uncomment below to create an instance of `CreateMemoryRequest`
         """
-        model = EditMemoryChunkRequest()
+        model = CreateMemoryRequest()
         if include_optional:
-            return EditMemoryChunkRequest(
-                body = '0'
+            return CreateMemoryRequest(
+                thread_id = '',
+                message_id = '',
+                operation_id = '',
+                text = '0',
+                links = [
+                    ksapi.models.memory_link_input.MemoryLinkInput(
+                        path_part_id = '', 
+                        version_id = '', )
+                    ],
+                visibility = 'personal'
             )
         else:
-            return EditMemoryChunkRequest(
-                body = '0',
+            return CreateMemoryRequest(
+                thread_id = '',
+                message_id = '',
+                operation_id = '',
+                text = '0',
         )
         """
 
-    def testEditMemoryChunkRequest(self):
-        """Test EditMemoryChunkRequest"""
+    def testCreateMemoryRequest(self):
+        """Test CreateMemoryRequest"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

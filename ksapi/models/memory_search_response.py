@@ -17,23 +17,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
-from ksapi.models.pending_memory_chunk_response import PendingMemoryChunkResponse
+from pydantic import BaseModel, ConfigDict, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from ksapi.models.memory_entry import MemoryEntry
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class PaginatedResponsePendingMemoryChunkResponse(BaseModel):
+class MemorySearchResponse(BaseModel):
     """
-    PaginatedResponsePendingMemoryChunkResponse
+    MemorySearchResponse
     """ # noqa: E501
-    items: List[PendingMemoryChunkResponse] = Field(description="List of items")
-    total: Annotated[int, Field(strict=True, ge=0)] = Field(description="Total number of items")
-    limit: Annotated[int, Field(strict=True, ge=1)] = Field(description="Number of items per page")
-    offset: Annotated[int, Field(strict=True, ge=0)] = Field(description="Number of items to skip")
-    __properties: ClassVar[List[str]] = ["items", "total", "limit", "offset"]
+    items: List[MemoryEntry]
+    continuation: Optional[StrictStr] = None
+    page_start: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["items", "continuation", "page_start"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -53,7 +51,7 @@ class PaginatedResponsePendingMemoryChunkResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PaginatedResponsePendingMemoryChunkResponse from a JSON string"""
+        """Create an instance of MemorySearchResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -80,11 +78,21 @@ class PaginatedResponsePendingMemoryChunkResponse(BaseModel):
             for _item_items in self.items:
                 _items.append(_item_items.to_dict() if _item_items is not None else None)
             _dict['items'] = _items
+        # set to None if continuation (nullable) is None
+        # and model_fields_set contains the field
+        if self.continuation is None and "continuation" in self.model_fields_set:
+            _dict['continuation'] = None
+
+        # set to None if page_start (nullable) is None
+        # and model_fields_set contains the field
+        if self.page_start is None and "page_start" in self.model_fields_set:
+            _dict['page_start'] = None
+
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PaginatedResponsePendingMemoryChunkResponse from a dict"""
+        """Create an instance of MemorySearchResponse from a dict"""
         if obj is None:
             return None
 
@@ -92,10 +100,9 @@ class PaginatedResponsePendingMemoryChunkResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "items": [PendingMemoryChunkResponse.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
-            "total": obj.get("total"),
-            "limit": obj.get("limit"),
-            "offset": obj.get("offset")
+            "items": [MemoryEntry.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
+            "continuation": obj.get("continuation"),
+            "page_start": obj.get("page_start")
         })
         return _obj
 

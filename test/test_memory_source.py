@@ -14,10 +14,10 @@
 
 import unittest
 
-from ksapi.models.propose_memory_chunk_request import ProposeMemoryChunkRequest
+from ksapi.models.memory_source import MemorySource
 
-class TestProposeMemoryChunkRequest(unittest.TestCase):
-    """ProposeMemoryChunkRequest unit test stubs"""
+class TestMemorySource(unittest.TestCase):
+    """MemorySource unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,34 +25,32 @@ class TestProposeMemoryChunkRequest(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> ProposeMemoryChunkRequest:
-        """Test ProposeMemoryChunkRequest
+    def make_instance(self, include_optional) -> MemorySource:
+        """Test MemorySource
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `ProposeMemoryChunkRequest`
+        # uncomment below to create an instance of `MemorySource`
         """
-        model = ProposeMemoryChunkRequest()
+        model = MemorySource()
         if include_optional:
-            return ProposeMemoryChunkRequest(
-                scope = 'user',
-                scope_owner_id = '',
-                content = '0',
-                rationale = '0',
-                kind = 'CORRECTION',
-                run_id = ''
+            return MemorySource(
+                path_part_id = '',
+                object_id = '',
+                document_id = '',
+                version_id = '',
+                verified_version_id = '',
+                needs_verification = True
             )
         else:
-            return ProposeMemoryChunkRequest(
-                scope = 'user',
-                scope_owner_id = '',
-                content = '0',
-                rationale = '0',
+            return MemorySource(
+                path_part_id = '',
+                object_id = '',
         )
         """
 
-    def testProposeMemoryChunkRequest(self):
-        """Test ProposeMemoryChunkRequest"""
+    def testMemorySource(self):
+        """Test MemorySource"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

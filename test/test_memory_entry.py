@@ -14,10 +14,10 @@
 
 import unittest
 
-from ksapi.models.memory_entry_response import MemoryEntryResponse
+from ksapi.models.memory_entry import MemoryEntry
 
-class TestMemoryEntryResponse(unittest.TestCase):
-    """MemoryEntryResponse unit test stubs"""
+class TestMemoryEntry(unittest.TestCase):
+    """MemoryEntry unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,30 +25,52 @@ class TestMemoryEntryResponse(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> MemoryEntryResponse:
-        """Test MemoryEntryResponse
+    def make_instance(self, include_optional) -> MemoryEntry:
+        """Test MemoryEntry
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `MemoryEntryResponse`
+        # uncomment below to create an instance of `MemoryEntry`
         """
-        model = MemoryEntryResponse()
+        model = MemoryEntry()
         if include_optional:
-            return MemoryEntryResponse(
-                chunk_id = '',
-                kind = 'CORRECTION',
-                body = ''
+            return MemoryEntry(
+                id = '',
+                revision = 56,
+                visibility = 'personal',
+                text = '',
+                needs_verification = True,
+                sources = [
+                    ksapi.models.memory_source.MemorySource(
+                        path_part_id = '', 
+                        object_id = '', 
+                        document_id = '', 
+                        version_id = '', 
+                        verified_version_id = '', 
+                        needs_verification = True, )
+                    ]
             )
         else:
-            return MemoryEntryResponse(
-                chunk_id = '',
-                kind = 'CORRECTION',
-                body = '',
+            return MemoryEntry(
+                id = '',
+                revision = 56,
+                visibility = 'personal',
+                text = '',
+                needs_verification = True,
+                sources = [
+                    ksapi.models.memory_source.MemorySource(
+                        path_part_id = '', 
+                        object_id = '', 
+                        document_id = '', 
+                        version_id = '', 
+                        verified_version_id = '', 
+                        needs_verification = True, )
+                    ],
         )
         """
 
-    def testMemoryEntryResponse(self):
-        """Test MemoryEntryResponse"""
+    def testMemoryEntry(self):
+        """Test MemoryEntry"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

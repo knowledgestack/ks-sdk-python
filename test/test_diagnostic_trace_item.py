@@ -37,6 +37,7 @@ class TestDiagnosticTraceItem(unittest.TestCase):
             return DiagnosticTraceItem(
                 status = 'ready',
                 kind = 'workflow_run',
+                memory_review = True,
                 reason = 'too_large',
                 trace_id = '',
                 run_id = '',

@@ -26,73 +26,73 @@ class TestMemoryApi(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self) -> None:
         await self.api.api_client.close()
 
-    async def test_approve_memory_proposal(self) -> None:
-        """Test case for approve_memory_proposal
+    async def test_create_memory_entry(self) -> None:
+        """Test case for create_memory_entry
 
-        Approve Memory Proposal Handler
+        Create Memory Entry Handler
         """
         pass
 
-    def test_approve_memory_proposal_sync(self) -> None:
-        """Test case for approve_memory_proposal (synchronous)
+    def test_create_memory_entry_sync(self) -> None:
+        """Test case for create_memory_entry (synchronous)
 
-        Approve Memory Proposal Handler
+        Create Memory Entry Handler
         """
         pass
 
-    async def test_get_memory_body(self) -> None:
-        """Test case for get_memory_body
+    async def test_forget_memory_entry(self) -> None:
+        """Test case for forget_memory_entry
 
-        Get Memory Body Handler
+        Forget Memory Entry Handler
         """
         pass
 
-    def test_get_memory_body_sync(self) -> None:
-        """Test case for get_memory_body (synchronous)
+    def test_forget_memory_entry_sync(self) -> None:
+        """Test case for forget_memory_entry (synchronous)
 
-        Get Memory Body Handler
+        Forget Memory Entry Handler
         """
         pass
 
-    async def test_list_memory_proposals(self) -> None:
-        """Test case for list_memory_proposals
+    async def test_get_memory_entry(self) -> None:
+        """Test case for get_memory_entry
 
-        List Memory Proposals Handler
+        Get Memory Entry Handler
         """
         pass
 
-    def test_list_memory_proposals_sync(self) -> None:
-        """Test case for list_memory_proposals (synchronous)
+    def test_get_memory_entry_sync(self) -> None:
+        """Test case for get_memory_entry (synchronous)
 
-        List Memory Proposals Handler
+        Get Memory Entry Handler
         """
         pass
 
-    async def test_propose_memory_chunk(self) -> None:
-        """Test case for propose_memory_chunk
+    async def test_search_memories(self) -> None:
+        """Test case for search_memories
 
-        Propose Memory Chunk Handler
+        Search Memories Handler
         """
         pass
 
-    def test_propose_memory_chunk_sync(self) -> None:
-        """Test case for propose_memory_chunk (synchronous)
+    def test_search_memories_sync(self) -> None:
+        """Test case for search_memories (synchronous)
 
-        Propose Memory Chunk Handler
+        Search Memories Handler
         """
         pass
 
-    async def test_reject_memory_proposal(self) -> None:
-        """Test case for reject_memory_proposal
+    async def test_update_memory_entry(self) -> None:
+        """Test case for update_memory_entry
 
-        Reject Memory Proposal Handler
+        Update Memory Entry Handler
         """
         pass
 
-    def test_reject_memory_proposal_sync(self) -> None:
-        """Test case for reject_memory_proposal (synchronous)
+    def test_update_memory_entry_sync(self) -> None:
+        """Test case for update_memory_entry (synchronous)
 
-        Reject Memory Proposal Handler
+        Update Memory Entry Handler
         """
         pass
 

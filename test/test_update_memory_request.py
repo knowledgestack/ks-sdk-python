@@ -14,10 +14,10 @@
 
 import unittest
 
-from ksapi.models.memory_body_response import MemoryBodyResponse
+from ksapi.models.update_memory_request import UpdateMemoryRequest
 
-class TestMemoryBodyResponse(unittest.TestCase):
-    """MemoryBodyResponse unit test stubs"""
+class TestUpdateMemoryRequest(unittest.TestCase):
+    """UpdateMemoryRequest unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,30 +25,39 @@ class TestMemoryBodyResponse(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> MemoryBodyResponse:
-        """Test MemoryBodyResponse
+    def make_instance(self, include_optional) -> UpdateMemoryRequest:
+        """Test UpdateMemoryRequest
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `MemoryBodyResponse`
+        # uncomment below to create an instance of `UpdateMemoryRequest`
         """
-        model = MemoryBodyResponse()
+        model = UpdateMemoryRequest()
         if include_optional:
-            return MemoryBodyResponse(
-                scope = 'user',
-                owner_id = '',
-                body = ''
+            return UpdateMemoryRequest(
+                thread_id = '',
+                message_id = '',
+                operation_id = '',
+                revision = 1.0,
+                text = '0',
+                links = [
+                    ksapi.models.memory_link_input.MemoryLinkInput(
+                        path_part_id = '', 
+                        version_id = '', )
+                    ],
+                visibility = 'personal'
             )
         else:
-            return MemoryBodyResponse(
-                scope = 'user',
-                owner_id = '',
-                body = '',
+            return UpdateMemoryRequest(
+                thread_id = '',
+                message_id = '',
+                operation_id = '',
+                revision = 1.0,
         )
         """
 
-    def testMemoryBodyResponse(self):
-        """Test MemoryBodyResponse"""
+    def testUpdateMemoryRequest(self):
+        """Test UpdateMemoryRequest"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

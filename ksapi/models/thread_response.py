@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from uuid import UUID
 from ksapi.models.active_turn import ActiveTurn
@@ -32,6 +32,8 @@ class ThreadResponse(BaseModel):
     Thread response; ``part_type`` is the listed-item discriminator.
     """ # noqa: E501
     part_type: Optional[StrictStr] = Field(default='THREAD', description="Path part type")
+    memory_eligible: Optional[StrictBool] = Field(default=False, description="Whether the assumed caller can recall chat memories.")
+    memory_write_eligible: Optional[StrictBool] = Field(default=False, description="Whether the assumed caller can write memories and run reviews.")
     active_turn: Optional[ActiveTurn] = None
     id: UUID = Field(description="Thread ID")
     path_part_id: UUID = Field(description="PathPart ID")
@@ -43,7 +45,7 @@ class ThreadResponse(BaseModel):
     created_at: datetime = Field(description="Creation timestamp")
     updated_at: datetime = Field(description="Last update timestamp")
     pinned_at: Optional[datetime] = Field(default=None, description="When the caller pinned this item; null when they have not. Set by the folder listings (contents, search, /folders), the chat list, /pins and each item's own GET; null on the per-type listings and on mutation responses")
-    __properties: ClassVar[List[str]] = ["part_type", "active_turn", "id", "path_part_id", "title", "parent_thread_id", "materialized_path", "tenant_id", "owner", "created_at", "updated_at", "pinned_at"]
+    __properties: ClassVar[List[str]] = ["part_type", "memory_eligible", "memory_write_eligible", "active_turn", "id", "path_part_id", "title", "parent_thread_id", "materialized_path", "tenant_id", "owner", "created_at", "updated_at", "pinned_at"]
 
     @field_validator('part_type')
     def part_type_validate_enum(cls, value):
@@ -133,6 +135,8 @@ class ThreadResponse(BaseModel):
 
         _obj = cls.model_validate({
             "part_type": obj.get("part_type") if obj.get("part_type") is not None else 'THREAD',
+            "memory_eligible": obj.get("memory_eligible") if obj.get("memory_eligible") is not None else False,
+            "memory_write_eligible": obj.get("memory_write_eligible") if obj.get("memory_write_eligible") is not None else False,
             "active_turn": ActiveTurn.from_dict(obj["active_turn"]) if obj.get("active_turn") is not None else None,
             "id": obj.get("id"),
             "path_part_id": obj.get("path_part_id"),

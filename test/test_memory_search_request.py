@@ -14,88 +14,45 @@
 
 import unittest
 
-from ksapi.api.workflow_memory_api import WorkflowMemoryApi
+from ksapi.models.memory_search_request import MemorySearchRequest
 
+class TestMemorySearchRequest(unittest.TestCase):
+    """MemorySearchRequest unit test stubs"""
 
-class TestWorkflowMemoryApi(unittest.IsolatedAsyncioTestCase):
-    """WorkflowMemoryApi unit test stubs"""
-
-    async def asyncSetUp(self) -> None:
-        self.api = WorkflowMemoryApi()
-
-    async def asyncTearDown(self) -> None:
-        await self.api.api_client.close()
-
-    async def test_append_workflow_memory_chunk(self) -> None:
-        """Test case for append_workflow_memory_chunk
-
-        Append Workflow Memory Chunk Handler
-        """
+    def setUp(self):
         pass
 
-    def test_append_workflow_memory_chunk_sync(self) -> None:
-        """Test case for append_workflow_memory_chunk (synchronous)
-
-        Append Workflow Memory Chunk Handler
-        """
+    def tearDown(self):
         pass
 
-    async def test_edit_workflow_memory_chunk(self) -> None:
-        """Test case for edit_workflow_memory_chunk
-
-        Edit Workflow Memory Chunk Handler
+    def make_instance(self, include_optional) -> MemorySearchRequest:
+        """Test MemorySearchRequest
+            include_optional is a boolean, when False only required
+            params are included, when True both required and
+            optional params are included """
+        # uncomment below to create an instance of `MemorySearchRequest`
         """
-        pass
-
-    def test_edit_workflow_memory_chunk_sync(self) -> None:
-        """Test case for edit_workflow_memory_chunk (synchronous)
-
-        Edit Workflow Memory Chunk Handler
+        model = MemorySearchRequest()
+        if include_optional:
+            return MemorySearchRequest(
+                thread_id = '',
+                message_id = '',
+                query = '0',
+                limit = 1.0,
+                continuation = ''
+            )
+        else:
+            return MemorySearchRequest(
+                thread_id = '',
+                message_id = '',
+                query = '0',
+        )
         """
-        pass
 
-    async def test_forget_workflow_memory_chunk(self) -> None:
-        """Test case for forget_workflow_memory_chunk
-
-        Forget Workflow Memory Chunk Handler
-        """
-        pass
-
-    def test_forget_workflow_memory_chunk_sync(self) -> None:
-        """Test case for forget_workflow_memory_chunk (synchronous)
-
-        Forget Workflow Memory Chunk Handler
-        """
-        pass
-
-    async def test_get_workflow_memory_chunk(self) -> None:
-        """Test case for get_workflow_memory_chunk
-
-        Get Workflow Memory Chunk Handler
-        """
-        pass
-
-    def test_get_workflow_memory_chunk_sync(self) -> None:
-        """Test case for get_workflow_memory_chunk (synchronous)
-
-        Get Workflow Memory Chunk Handler
-        """
-        pass
-
-    async def test_list_workflow_memory_chunks(self) -> None:
-        """Test case for list_workflow_memory_chunks
-
-        List Workflow Memory Chunks Handler
-        """
-        pass
-
-    def test_list_workflow_memory_chunks_sync(self) -> None:
-        """Test case for list_workflow_memory_chunks (synchronous)
-
-        List Workflow Memory Chunks Handler
-        """
-        pass
-
+    def testMemorySearchRequest(self):
+        """Test MemorySearchRequest"""
+        # inst_req_only = self.make_instance(include_optional=False)
+        # inst_req_and_optional = self.make_instance(include_optional=True)
 
 if __name__ == '__main__':
     unittest.main()

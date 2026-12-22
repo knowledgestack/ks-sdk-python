@@ -38,6 +38,8 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
                 items = [
                     ksapi.models.thread_response.ThreadResponse(
                         part_type = 'THREAD', 
+                        memory_eligible = True, 
+                        memory_write_eligible = True, 
                         active_turn = null, 
                         id = '', 
                         path_part_id = '', 
@@ -59,6 +61,8 @@ class TestPaginatedResponseThreadResponse(unittest.TestCase):
                 items = [
                     ksapi.models.thread_response.ThreadResponse(
                         part_type = 'THREAD', 
+                        memory_eligible = True, 
+                        memory_write_eligible = True, 
                         active_turn = null, 
                         id = '', 
                         path_part_id = '', 

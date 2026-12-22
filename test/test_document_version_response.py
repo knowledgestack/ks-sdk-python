@@ -40,6 +40,7 @@ class TestDocumentVersionResponse(unittest.TestCase):
                 version = 56,
                 name = '',
                 parent_path_id = '',
+                document_id = '',
                 materialized_path = '',
                 system_managed = True,
                 tenant_id = '',

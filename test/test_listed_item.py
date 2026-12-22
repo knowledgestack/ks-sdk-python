@@ -77,6 +77,7 @@ class TestListedItem(unittest.TestCase):
                     version = 56, 
                     name = '', 
                     parent_path_id = '', 
+                    document_id = '', 
                     materialized_path = '', 
                     system_managed = True, 
                     tenant_id = '', 
@@ -405,6 +406,8 @@ class TestListedItem(unittest.TestCase):
                         document_type = 'PDF', 
                         created_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
+                memory_eligible = True,
+                memory_write_eligible = True,
                 active_turn = ksapi.models.active_turn.ActiveTurn(
                     id = '', 
                     can_steer = True, ),
@@ -439,6 +442,7 @@ class TestListedItem(unittest.TestCase):
                     version = 56, 
                     name = '', 
                     parent_path_id = '', 
+                    document_id = '', 
                     materialized_path = '', 
                     system_managed = True, 
                     tenant_id = '', 

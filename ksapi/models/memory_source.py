@@ -17,23 +17,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
-from typing_extensions import Annotated
-from ksapi.models.memory_entry_response import MemoryEntryResponse
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from typing import Any, ClassVar, Dict, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class PaginatedResponseMemoryEntryResponse(BaseModel):
+class MemorySource(BaseModel):
     """
-    PaginatedResponseMemoryEntryResponse
+    MemorySource
     """ # noqa: E501
-    items: List[MemoryEntryResponse] = Field(description="List of items")
-    total: Annotated[int, Field(strict=True, ge=0)] = Field(description="Total number of items")
-    limit: Annotated[int, Field(strict=True, ge=1)] = Field(description="Number of items per page")
-    offset: Annotated[int, Field(strict=True, ge=0)] = Field(description="Number of items to skip")
-    __properties: ClassVar[List[str]] = ["items", "total", "limit", "offset"]
+    path_part_id: UUID
+    object_id: UUID
+    document_id: Optional[UUID] = None
+    version_id: Optional[UUID] = None
+    verified_version_id: Optional[UUID] = Field(default=None, description="The version that last supported the memory, when it still exists and the caller can read it.")
+    needs_verification: Optional[StrictBool] = False
+    __properties: ClassVar[List[str]] = ["path_part_id", "object_id", "document_id", "version_id", "verified_version_id", "needs_verification"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -53,7 +54,7 @@ class PaginatedResponseMemoryEntryResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PaginatedResponseMemoryEntryResponse from a JSON string"""
+        """Create an instance of MemorySource from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,17 +75,26 @@ class PaginatedResponseMemoryEntryResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in items (list)
-        _items = []
-        if self.items:
-            for _item_items in self.items:
-                _items.append(_item_items.to_dict() if _item_items is not None else None)
-            _dict['items'] = _items
+        # set to None if document_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.document_id is None and "document_id" in self.model_fields_set:
+            _dict['document_id'] = None
+
+        # set to None if version_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.version_id is None and "version_id" in self.model_fields_set:
+            _dict['version_id'] = None
+
+        # set to None if verified_version_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.verified_version_id is None and "verified_version_id" in self.model_fields_set:
+            _dict['verified_version_id'] = None
+
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PaginatedResponseMemoryEntryResponse from a dict"""
+        """Create an instance of MemorySource from a dict"""
         if obj is None:
             return None
 
@@ -92,10 +102,12 @@ class PaginatedResponseMemoryEntryResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "items": [MemoryEntryResponse.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
-            "total": obj.get("total"),
-            "limit": obj.get("limit"),
-            "offset": obj.get("offset")
+            "path_part_id": obj.get("path_part_id"),
+            "object_id": obj.get("object_id"),
+            "document_id": obj.get("document_id"),
+            "version_id": obj.get("version_id"),
+            "verified_version_id": obj.get("verified_version_id"),
+            "needs_verification": obj.get("needs_verification") if obj.get("needs_verification") is not None else False
         })
         return _obj
 

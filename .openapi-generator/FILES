@@ -24,7 +24,6 @@ docs/ApiConnectionsApi.md
 docs/ApiKeyResponse.md
 docs/ApiKeysApi.md
 docs/AppendEventRequest.md
-docs/AppendMemoryChunkRequest.md
 docs/Args.md
 docs/AskRequest.md
 docs/AskResponse.md
@@ -109,6 +108,7 @@ docs/CreateFolderRequest.md
 docs/CreateGroupPermissionRequest.md
 docs/CreateGroupRequest.md
 docs/CreateMailCredentialRequest.md
+docs/CreateMemoryRequest.md
 docs/CreatePasswordUserRequest.md
 docs/CreatePermissionRequest.md
 docs/CreatePhonePasswordUserRequest.md
@@ -232,7 +232,6 @@ docs/DownloadArtifact.md
 docs/DraftConflict.md
 docs/DraftConflictReason.md
 docs/EditDashboardDraftRequest.md
-docs/EditMemoryChunkRequest.md
 docs/EmailAccessToken.md
 docs/EmailAttachmentError.md
 docs/EmailAttachmentResponse.md
@@ -349,10 +348,13 @@ docs/MailIngestionState.md
 docs/MarkAllNotificationsReadResponse.md
 docs/MembershipResponse.md
 docs/MemoryApi.md
-docs/MemoryBodyResponse.md
-docs/MemoryEntryResponse.md
-docs/MemoryKind.md
-docs/MemoryScope.md
+docs/MemoryEntry.md
+docs/MemoryLinkInput.md
+docs/MemoryRevision.md
+docs/MemorySearchRequest.md
+docs/MemorySearchResponse.md
+docs/MemorySource.md
+docs/MemoryVisibility.md
 docs/MessageRole.md
 docs/MessageUsage.md
 docs/ModelTableRequest.md
@@ -390,10 +392,8 @@ docs/PaginatedResponseGroupResponse.md
 docs/PaginatedResponseInviteResponse.md
 docs/PaginatedResponseListedItem.md
 docs/PaginatedResponseMembershipResponse.md
-docs/PaginatedResponseMemoryEntryResponse.md
 docs/PaginatedResponseNotificationResponse.md
 docs/PaginatedResponsePathPartResponse.md
-docs/PaginatedResponsePendingMemoryChunkResponse.md
 docs/PaginatedResponsePermissionResponse.md
 docs/PaginatedResponsePlanResponse.md
 docs/PaginatedResponseRepoVersionResponse.md
@@ -422,7 +422,6 @@ docs/PathPartApprovalsApi.md
 docs/PathPartResponse.md
 docs/PathPartTagsResponse.md
 docs/PathPartsApi.md
-docs/PendingMemoryChunkResponse.md
 docs/PendingSteer.md
 docs/PermissionAction.md
 docs/PermissionResponse.md
@@ -440,7 +439,6 @@ docs/PlanRef.md
 docs/PlanResponse.md
 docs/Polygon.md
 docs/PolygonReference.md
-docs/ProposeMemoryChunkRequest.md
 docs/PublicationLink.md
 docs/PublishDashboardRequest.md
 docs/PublishFailureCode.md
@@ -605,6 +603,7 @@ docs/UpdateGroupPermissionRequest.md
 docs/UpdateGroupRequest.md
 docs/UpdateInviteRequest.md
 docs/UpdateMailCredentialRequest.md
+docs/UpdateMemoryRequest.md
 docs/UpdateNotificationPreferencesRequest.md
 docs/UpdatePermissionRequest.md
 docs/UpdateSectionRequest.md
@@ -641,7 +640,6 @@ docs/WorkflowDefinitionsApi.md
 docs/WorkflowDetailResponse.md
 docs/WorkflowExecutionState.md
 docs/WorkflowLeaderboardResponse.md
-docs/WorkflowMemoryApi.md
 docs/WorkflowOutputStatsResponse.md
 docs/WorkflowRepoResponse.md
 docs/WorkflowRepositoryApi.md
@@ -713,7 +711,6 @@ ksapi/api/trash_api.py
 ksapi/api/user_permissions_api.py
 ksapi/api/users_api.py
 ksapi/api/workflow_definitions_api.py
-ksapi/api/workflow_memory_api.py
 ksapi/api/workflow_repository_api.py
 ksapi/api/workflow_runs_api.py
 ksapi/api_client.py
@@ -736,7 +733,6 @@ ksapi/models/api_connection_request_response.py
 ksapi/models/api_connection_response.py
 ksapi/models/api_key_response.py
 ksapi/models/append_event_request.py
-ksapi/models/append_memory_chunk_request.py
 ksapi/models/args.py
 ksapi/models/ask_request.py
 ksapi/models/ask_response.py
@@ -813,6 +809,7 @@ ksapi/models/create_folder_request.py
 ksapi/models/create_group_permission_request.py
 ksapi/models/create_group_request.py
 ksapi/models/create_mail_credential_request.py
+ksapi/models/create_memory_request.py
 ksapi/models/create_password_user_request.py
 ksapi/models/create_permission_request.py
 ksapi/models/create_phone_password_user_request.py
@@ -929,7 +926,6 @@ ksapi/models/download_artifact.py
 ksapi/models/draft_conflict.py
 ksapi/models/draft_conflict_reason.py
 ksapi/models/edit_dashboard_draft_request.py
-ksapi/models/edit_memory_chunk_request.py
 ksapi/models/email_access_token.py
 ksapi/models/email_attachment_error.py
 ksapi/models/email_attachment_response.py
@@ -1036,10 +1032,13 @@ ksapi/models/mail_embed_state.py
 ksapi/models/mail_ingestion_state.py
 ksapi/models/mark_all_notifications_read_response.py
 ksapi/models/membership_response.py
-ksapi/models/memory_body_response.py
-ksapi/models/memory_entry_response.py
-ksapi/models/memory_kind.py
-ksapi/models/memory_scope.py
+ksapi/models/memory_entry.py
+ksapi/models/memory_link_input.py
+ksapi/models/memory_revision.py
+ksapi/models/memory_search_request.py
+ksapi/models/memory_search_response.py
+ksapi/models/memory_source.py
+ksapi/models/memory_visibility.py
 ksapi/models/message_role.py
 ksapi/models/message_usage.py
 ksapi/models/model_table_request.py
@@ -1076,10 +1075,8 @@ ksapi/models/paginated_response_group_response.py
 ksapi/models/paginated_response_invite_response.py
 ksapi/models/paginated_response_listed_item.py
 ksapi/models/paginated_response_membership_response.py
-ksapi/models/paginated_response_memory_entry_response.py
 ksapi/models/paginated_response_notification_response.py
 ksapi/models/paginated_response_path_part_response.py
-ksapi/models/paginated_response_pending_memory_chunk_response.py
 ksapi/models/paginated_response_permission_response.py
 ksapi/models/paginated_response_plan_response.py
 ksapi/models/paginated_response_repo_version_response.py
@@ -1106,7 +1103,6 @@ ksapi/models/path_part_approval_response.py
 ksapi/models/path_part_approval_state.py
 ksapi/models/path_part_response.py
 ksapi/models/path_part_tags_response.py
-ksapi/models/pending_memory_chunk_response.py
 ksapi/models/pending_steer.py
 ksapi/models/permission_action.py
 ksapi/models/permission_response.py
@@ -1123,7 +1119,6 @@ ksapi/models/plan_ref.py
 ksapi/models/plan_response.py
 ksapi/models/polygon.py
 ksapi/models/polygon_reference.py
-ksapi/models/propose_memory_chunk_request.py
 ksapi/models/publication_link.py
 ksapi/models/publish_dashboard_request.py
 ksapi/models/publish_failure_code.py
@@ -1278,6 +1273,7 @@ ksapi/models/update_group_permission_request.py
 ksapi/models/update_group_request.py
 ksapi/models/update_invite_request.py
 ksapi/models/update_mail_credential_request.py
+ksapi/models/update_memory_request.py
 ksapi/models/update_notification_preferences_request.py
 ksapi/models/update_permission_request.py
 ksapi/models/update_section_request.py
@@ -1359,7 +1355,6 @@ test/test_api_connections_api.py
 test/test_api_key_response.py
 test/test_api_keys_api.py
 test/test_append_event_request.py
-test/test_append_memory_chunk_request.py
 test/test_args.py
 test/test_ask_request.py
 test/test_ask_response.py
@@ -1444,6 +1439,7 @@ test/test_create_folder_request.py
 test/test_create_group_permission_request.py
 test/test_create_group_request.py
 test/test_create_mail_credential_request.py
+test/test_create_memory_request.py
 test/test_create_password_user_request.py
 test/test_create_permission_request.py
 test/test_create_phone_password_user_request.py
@@ -1567,7 +1563,6 @@ test/test_download_artifact.py
 test/test_draft_conflict.py
 test/test_draft_conflict_reason.py
 test/test_edit_dashboard_draft_request.py
-test/test_edit_memory_chunk_request.py
 test/test_email_access_token.py
 test/test_email_attachment_error.py
 test/test_email_attachment_response.py
@@ -1684,10 +1679,13 @@ test/test_mail_ingestion_state.py
 test/test_mark_all_notifications_read_response.py
 test/test_membership_response.py
 test/test_memory_api.py
-test/test_memory_body_response.py
-test/test_memory_entry_response.py
-test/test_memory_kind.py
-test/test_memory_scope.py
+test/test_memory_entry.py
+test/test_memory_link_input.py
+test/test_memory_revision.py
+test/test_memory_search_request.py
+test/test_memory_search_response.py
+test/test_memory_source.py
+test/test_memory_visibility.py
 test/test_message_role.py
 test/test_message_usage.py
 test/test_model_table_request.py
@@ -1725,10 +1723,8 @@ test/test_paginated_response_group_response.py
 test/test_paginated_response_invite_response.py
 test/test_paginated_response_listed_item.py
 test/test_paginated_response_membership_response.py
-test/test_paginated_response_memory_entry_response.py
 test/test_paginated_response_notification_response.py
 test/test_paginated_response_path_part_response.py
-test/test_paginated_response_pending_memory_chunk_response.py
 test/test_paginated_response_permission_response.py
 test/test_paginated_response_plan_response.py
 test/test_paginated_response_repo_version_response.py
@@ -1757,7 +1753,6 @@ test/test_path_part_approvals_api.py
 test/test_path_part_response.py
 test/test_path_part_tags_response.py
 test/test_path_parts_api.py
-test/test_pending_memory_chunk_response.py
 test/test_pending_steer.py
 test/test_permission_action.py
 test/test_permission_response.py
@@ -1775,7 +1770,6 @@ test/test_plan_ref.py
 test/test_plan_response.py
 test/test_polygon.py
 test/test_polygon_reference.py
-test/test_propose_memory_chunk_request.py
 test/test_publication_link.py
 test/test_publish_dashboard_request.py
 test/test_publish_failure_code.py
@@ -1940,6 +1934,7 @@ test/test_update_group_permission_request.py
 test/test_update_group_request.py
 test/test_update_invite_request.py
 test/test_update_mail_credential_request.py
+test/test_update_memory_request.py
 test/test_update_notification_preferences_request.py
 test/test_update_permission_request.py
 test/test_update_section_request.py
@@ -1976,7 +1971,6 @@ test/test_workflow_definitions_api.py
 test/test_workflow_detail_response.py
 test/test_workflow_execution_state.py
 test/test_workflow_leaderboard_response.py
-test/test_workflow_memory_api.py
 test/test_workflow_output_stats_response.py
 test/test_workflow_repo_response.py
 test/test_workflow_repository_api.py

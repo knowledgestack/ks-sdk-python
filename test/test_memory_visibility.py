@@ -14,10 +14,10 @@
 
 import unittest
 
-from ksapi.models.paginated_response_memory_entry_response import PaginatedResponseMemoryEntryResponse
+from ksapi.models.memory_visibility import MemoryVisibility
 
-class TestPaginatedResponseMemoryEntryResponse(unittest.TestCase):
-    """PaginatedResponseMemoryEntryResponse unit test stubs"""
+class TestMemoryVisibility(unittest.TestCase):
+    """MemoryVisibility unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,44 +25,9 @@ class TestPaginatedResponseMemoryEntryResponse(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> PaginatedResponseMemoryEntryResponse:
-        """Test PaginatedResponseMemoryEntryResponse
-            include_optional is a boolean, when False only required
-            params are included, when True both required and
-            optional params are included """
-        # uncomment below to create an instance of `PaginatedResponseMemoryEntryResponse`
-        """
-        model = PaginatedResponseMemoryEntryResponse()
-        if include_optional:
-            return PaginatedResponseMemoryEntryResponse(
-                items = [
-                    ksapi.models.memory_entry_response.MemoryEntryResponse(
-                        chunk_id = '', 
-                        kind = 'CORRECTION', 
-                        body = '', )
-                    ],
-                total = 0.0,
-                limit = 1.0,
-                offset = 0.0
-            )
-        else:
-            return PaginatedResponseMemoryEntryResponse(
-                items = [
-                    ksapi.models.memory_entry_response.MemoryEntryResponse(
-                        chunk_id = '', 
-                        kind = 'CORRECTION', 
-                        body = '', )
-                    ],
-                total = 0.0,
-                limit = 1.0,
-                offset = 0.0,
-        )
-        """
-
-    def testPaginatedResponseMemoryEntryResponse(self):
-        """Test PaginatedResponseMemoryEntryResponse"""
-        # inst_req_only = self.make_instance(include_optional=False)
-        # inst_req_and_optional = self.make_instance(include_optional=True)
+    def testMemoryVisibility(self):
+        """Test MemoryVisibility"""
+        # inst = MemoryVisibility()
 
 if __name__ == '__main__':
     unittest.main()

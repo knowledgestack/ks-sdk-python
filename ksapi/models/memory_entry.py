@@ -17,22 +17,26 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
-from ksapi.models.memory_kind import MemoryKind
+from ksapi.models.memory_source import MemorySource
+from ksapi.models.memory_visibility import MemoryVisibility
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class MemoryEntryResponse(BaseModel):
+class MemoryEntry(BaseModel):
     """
-    MemoryEntryResponse
+    MemoryEntry
     """ # noqa: E501
-    chunk_id: UUID
-    kind: MemoryKind
-    body: StrictStr
-    __properties: ClassVar[List[str]] = ["chunk_id", "kind", "body"]
+    id: UUID
+    revision: StrictInt
+    visibility: MemoryVisibility
+    text: Optional[StrictStr]
+    needs_verification: StrictBool
+    sources: List[MemorySource]
+    __properties: ClassVar[List[str]] = ["id", "revision", "visibility", "text", "needs_verification", "sources"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -52,7 +56,7 @@ class MemoryEntryResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of MemoryEntryResponse from a JSON string"""
+        """Create an instance of MemoryEntry from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -73,11 +77,22 @@ class MemoryEntryResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in sources (list)
+        _items = []
+        if self.sources:
+            for _item_sources in self.sources:
+                _items.append(_item_sources.to_dict() if _item_sources is not None else None)
+            _dict['sources'] = _items
+        # set to None if text (nullable) is None
+        # and model_fields_set contains the field
+        if self.text is None and "text" in self.model_fields_set:
+            _dict['text'] = None
+
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of MemoryEntryResponse from a dict"""
+        """Create an instance of MemoryEntry from a dict"""
         if obj is None:
             return None
 
@@ -85,9 +100,12 @@ class MemoryEntryResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "chunk_id": obj.get("chunk_id"),
-            "kind": obj.get("kind"),
-            "body": obj.get("body")
+            "id": obj.get("id"),
+            "revision": obj.get("revision"),
+            "visibility": obj.get("visibility"),
+            "text": obj.get("text"),
+            "needs_verification": obj.get("needs_verification"),
+            "sources": [MemorySource.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None
         })
         return _obj
 

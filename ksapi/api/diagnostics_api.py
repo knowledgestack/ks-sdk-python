@@ -56,7 +56,7 @@ class DiagnosticsApi:
     ) -> DiagnosticsResponse:
         """Compute Thread Diagnostics Handler
 
-        Stats and trace links for every turn; a run's thread answers as its run.
+        Trace links for chat turns and the sender's memory reviews.  A workflow run's thread returns that run's diagnostics.
 
         :param thread_id: (required)
         :type thread_id: UUID
@@ -125,7 +125,7 @@ class DiagnosticsApi:
     ) -> ApiResponse[DiagnosticsResponse]:
         """Compute Thread Diagnostics Handler
 
-        Stats and trace links for every turn; a run's thread answers as its run.
+        Trace links for chat turns and the sender's memory reviews.  A workflow run's thread returns that run's diagnostics.
 
         :param thread_id: (required)
         :type thread_id: UUID
@@ -194,7 +194,7 @@ class DiagnosticsApi:
     ) -> RESTResponseType:
         """Compute Thread Diagnostics Handler
 
-        Stats and trace links for every turn; a run's thread answers as its run.
+        Trace links for chat turns and the sender's memory reviews.  A workflow run's thread returns that run's diagnostics.
 
         :param thread_id: (required)
         :type thread_id: UUID
